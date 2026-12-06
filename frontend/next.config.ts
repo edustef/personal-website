@@ -4,6 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  skipProxyUrlNormalize: true,
+  outputFileTracingExcludes: { "/*": ["./content/fixtures/**/*"] },
 
   turbopack: {
     root: path.join(__dirname, ".."),

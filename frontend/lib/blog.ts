@@ -26,6 +26,7 @@ export type BlogPost = {
 };
 
 export async function getBlogPosts(locale: string): Promise<BlogPost[]> {
+  if (locale !== "en" && locale !== "ro") return [];
   const localeDir = path.join(BLOG_DIR, locale);
 
   if (!fs.existsSync(localeDir)) {
@@ -36,6 +37,11 @@ export async function getBlogPosts(locale: string): Promise<BlogPost[]> {
 
   const posts = files
     .filter((file) => file.endsWith(".mdx"))
+    .filter(
+      (file) =>
+        matter(fs.readFileSync(path.join(localeDir, file), "utf8")).data
+          .publication === "published"
+    )
     .map((file) => {
       const filePath = path.join(localeDir, file);
       const fileContent = fs.readFileSync(filePath, "utf8");
@@ -65,28 +71,10 @@ export async function getBlogPost(
   slug: string,
   locale: string
 ): Promise<BlogPost | null> {
-  const filePath = path.join(BLOG_DIR, locale, `${slug}.mdx`);
-
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-
-  const fileContent = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(fileContent);
-
-  return {
-    id: data.id || slug,
-    slug,
-    title: data.title,
-    description: data.description,
-    date: data.date,
-    content,
-    locale,
-    tags: data.tags || [],
-    coverImage: data.coverImage,
-    author: data.author,
-    readTime: calculateReadTime(content),
-  };
+  if (locale !== "en" && locale !== "ro") return null;
+  return (
+    (await getBlogPosts(locale)).find((post) => post.slug === slug) ?? null
+  );
 }
 
 export type BlogPostWithTranslations = BlogPost & {
@@ -96,7 +84,7 @@ export type BlogPostWithTranslations = BlogPost & {
 export async function getAllPostsWithTranslations(): Promise<
   BlogPostWithTranslations[]
 > {
-  const locales = ["en", "es", "ro"];
+  const locales = ["en", "ro"];
   const allPostsByLocale: Record<string, BlogPost[]> = {};
 
   for (const locale of locales) {

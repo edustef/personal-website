@@ -2,14 +2,13 @@ import "../globals.css";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { DM_Mono, Manrope } from "next/font/google";
+import { Cardo, DM_Mono, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 
 import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { CookieBanner } from "@/components/cookie-banner";
 import { FacebookPixel } from "@/components/facebook-pixel";
-import { ScrollRestoration } from "@/components/scroll-restoration";
 import { ThemeProvider } from "@/components/theme-provider";
 import { MobileProvider } from "@/contexts/mobile-context";
 import { locales } from "@/i18n/routing";
@@ -23,9 +22,9 @@ import {
   createWebSiteSchema,
   sanitizeJsonLd,
 } from "@/lib/structured-data";
-import { NextIntlClientProvider } from "next-intl";
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import Script from "next/script";
 
 type MetadataProps = {
@@ -94,6 +93,12 @@ const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
 });
+const cardo = Cardo({
+  weight: ["400", "700"],
+  variable: "--font-cardo",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
 const dmMono = DM_Mono({
   weight: ["300", "400", "500"],
   variable: "--font-dm-mono",
@@ -120,6 +125,25 @@ export default async function LocaleLayout(props: Props) {
     getTranslations({ locale: params.locale, namespace: "profile" }),
     getTranslations({ locale: params.locale, namespace: "settings" }),
   ]);
+
+  const messages = await getMessages();
+  const portfolioMessages = messages.portfolioSite as AbstractIntlMessages;
+  const clientMessages = {
+    booking: messages.booking,
+    blog: messages.blog,
+    cookieBanner: messages.cookieBanner,
+    portfolioSite: Object.fromEntries(
+      [
+        "home",
+        "skip",
+        "navigation",
+        "caseStudies",
+        "about",
+        "theme",
+        "contents",
+      ].map((key) => [key, portfolioMessages[key]])
+    ),
+  };
 
   const socialLinks = profileT.raw("socialLinks") as Array<{
     name: string;
@@ -148,7 +172,7 @@ export default async function LocaleLayout(props: Props) {
     <html
       data-scroll-behavior="smooth"
       lang={params.locale}
-      className={`${manrope.variable} ${dmMono.variable} bg-background text-foreground`}
+      className={`${manrope.variable} ${cardo.variable} ${dmMono.variable} bg-background text-foreground`}
       suppressHydrationWarning
     >
       <body className="isolate">
@@ -171,14 +195,13 @@ export default async function LocaleLayout(props: Props) {
           }}
         />
         <MobileProvider>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={clientMessages}>
             <ConvexClientProvider>
               <ThemeProvider
                 attribute="class"
                 defaultTheme="light"
                 enableSystem
               >
-                <ScrollRestoration />
                 <Toaster />
                 <FacebookPixel />
                 <CookieBanner />

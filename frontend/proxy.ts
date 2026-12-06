@@ -1,28 +1,18 @@
 import createMiddleware from "next-intl/middleware";
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { getLegacyRedirect } from "./lib/route-contract";
 
 const handleI18nRouting = createMiddleware(routing);
-
-const pathRedirects: Record<string, string> = {
-  "/ro/politică-de-confidențialitate": "/ro/politica-de-confidentialitate",
-  "/es/política-de-privacidad": "/es/politica-de-privacidad",
-};
-
 export default function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-
-  if (pathRedirects[pathname]) {
+  const redirect = getLegacyRedirect(request.nextUrl.pathname);
+  if (redirect) {
     const url = request.nextUrl.clone();
-    url.pathname = pathRedirects[pathname];
+    url.pathname = redirect;
     return NextResponse.redirect(url, 308);
   }
-
-  return handleI18nRouting(
-    request as unknown as Parameters<typeof handleI18nRouting>[0]
-  );
+  return handleI18nRouting(request);
 }
-
 export const config = {
   matcher: "/((?!api|static|.*\\..*|_next|magical-app).*)",
 };

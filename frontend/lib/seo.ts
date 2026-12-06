@@ -1,6 +1,3 @@
-import homeOpengraphEn from "@/assets/images/home-opengraph-en.png";
-import homeOpengraphEs from "@/assets/images/home-opengraph-es.png";
-import homeOpengraphRo from "@/assets/images/home-opengraph-ro.png";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getBaseUrl } from "@/lib/utils";
@@ -19,12 +16,6 @@ export type LocalizedSettingsMetadata = {
   metadataBase?: URL;
 };
 
-const ogImages = {
-  en: homeOpengraphEn,
-  es: homeOpengraphEs,
-  ro: homeOpengraphRo,
-};
-
 export async function getLocalizedSettingsMetadata(
   locale: string
 ): Promise<LocalizedSettingsMetadata> {
@@ -32,15 +23,14 @@ export async function getLocalizedSettingsMetadata(
 
   const title = t("title");
   const description = t("description");
-  const ogImage = ogImages[locale as keyof typeof ogImages] || ogImages.en;
 
   return {
     title,
     description,
     ogImage: {
-      url: ogImage.src,
-      width: ogImage.width,
-      height: ogImage.height,
+      url: `${getBaseUrl()}/${locale}/opengraph-image`,
+      width: 1200,
+      height: 630,
       alt: description || title,
     },
     metadataBase: new URL(getBaseUrl()),
@@ -62,7 +52,10 @@ export function getCanonicalUrl(locale: string, path = ""): string {
   return `${baseUrl}/${locale}${cleanPath}`;
 }
 
-type StaticHref = Exclude<keyof typeof routing.pathnames, "/blog/[slug]">;
+type StaticHref = Exclude<
+  keyof typeof routing.pathnames,
+  "/blog/[slug]" | "/case-studies/[slug]"
+>;
 
 export function getLocalizedUrl(href: StaticHref, locale: string): string {
   return (

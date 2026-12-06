@@ -1,0 +1,76 @@
+.header .storyPrimary {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem 1.25rem;
+  }
+
+  .header .identity,
+  .header .storyNavigation {
+    display: none;
+  }
+
+  .header .leftRail {
+    display: contents;
+  }
+
+  .header .navigation {
+    position: static;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .header .navigation a {
+    max-width: none;
+    min-height: 44px;
+    font-size: .8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .header .rightRail {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    height: auto;
+    align-items: center;
+    gap: .25rem;
+    padding: 0;
+  }
+
+  .header .rightRail button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: .5rem;
+    font-size: .75rem;
+  }
+}
+
+.header a[aria-current="page"],
+.header a[aria-current="location"] {
+  color: var(--palette-brain-orange);
+}
+
+.header .name {
+  font-weight: 700;
+}
+
+.header a[class~="portfolio-nav-link"]:not([aria-current]) {
+  color: var(--portfolio-label-color);
+}

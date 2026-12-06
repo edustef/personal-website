@@ -7,39 +7,53 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --editorial-dark: #11110f;
-  --editorial-dark-raised: #181412;
-  --editorial-dark-foreground: #f2ece2;
-  --editorial-dark-muted: rgb(238 231 220 / 0.72);
-  --editorial-dark-subtle: rgb(238 231 220 / 0.58);
-  --editorial-dark-rule: rgb(255 255 255 / 0.14);
-  --editorial-dark-rule-strong: rgb(255 255 255 / 0.24);
-  --editorial-paper: hsl(43 24% 91%);
-  --editorial-paper-raised: hsl(42 24% 94%);
-  --editorial-ink: hsl(60 6% 9%);
+  /* Shared palette supplied by Eduard. */
+  --palette-black: #000;
+  --palette-white: #fff;
+  --palette-off-white: #f8f8f7;
+  --palette-off-black: #140700;
+  --palette-mid-white: #d0d0c8;
+  --palette-mid-black: #5e5855;
+  --palette-grey-10: #1d1d1d;
+  --palette-grey-30: #4c4c4c;
+  --palette-grey-60: #7a7a7a;
+  --palette-grey-80: #ccc;
+  --palette-grey-97: #f7f7f7;
+  --palette-brain-orange: #ff7600;
+
+  --editorial-dark: var(--palette-off-black);
+  --editorial-dark-raised: var(--palette-grey-10);
+  --editorial-dark-foreground: var(--palette-off-white);
+  --editorial-dark-muted: var(--palette-mid-white);
+  --editorial-dark-subtle: var(--palette-grey-80);
+  --editorial-dark-rule: var(--palette-grey-30);
+  --editorial-dark-rule-strong: var(--palette-grey-60);
+  --editorial-paper: var(--palette-off-white);
+  --editorial-paper-raised: var(--palette-white);
+  --editorial-ink: var(--palette-off-black);
   --editorial-clay: #a96f52;
   --editorial-clay-dark: #281c18;
   --dark-background: var(--editorial-dark);
-  --background: hsl(43 24% 91%);
-  --foreground: hsl(60 6% 9%);
-  --card: hsl(42 24% 94%);
-  --card-foreground: hsl(60 6% 9%);
-  --popover: hsl(223.8136 -172.5242% 100.0000%);
-  --popover-foreground: hsl(223.8136 0.0000% 3.9388%);
-  --primary: hsl(72 88% 57%);
+  --background: var(--palette-off-white);
+  --foreground: var(--palette-off-black);
+  --card: var(--palette-white);
+  --card-foreground: var(--palette-off-black);
+  --popover: var(--palette-white);
+  --popover-foreground: var(--palette-off-black);
+  --primary: var(--palette-brain-orange);
   --primary-text: var(--editorial-ink);
-  --primary-foreground: var(--editorial-ink);
-  --secondary: hsl(23 34% 49%);
-  --secondary-foreground: hsl(223.8136 0.0000% 9.0527%);
-  --muted: hsl(38 16% 84%);
-  --muted-foreground: hsl(35 7% 34%);
-  --accent: hsl(223.8136 0.0002% 96.0587%);
-  --accent-foreground: hsl(223.8136 0.0000% 9.0527%);
+  --primary-foreground: var(--palette-off-black);
+  --secondary: var(--palette-mid-white);
+  --secondary-foreground: var(--palette-off-black);
+  --muted: var(--palette-grey-97);
+  --muted-foreground: var(--palette-mid-black);
+  --accent: var(--palette-mid-white);
+  --accent-foreground: var(--palette-off-black);
   --destructive: hsl(351.7303 123.6748% 40.5257%);
   --destructive-foreground: hsl(223.8136 -172.5242% 100.0000%);
-  --border: hsl(40 8% 59%);
-  --input: hsl(223.8136 0.0001% 89.8161%);
-  --ring: hsl(223.8136 0.0000% 63.0163%);
+  --border: var(--palette-mid-white);
+  --input: var(--palette-grey-80);
+  --ring: var(--palette-off-black);
   --chart-1: hsl(211.788 101.9718% 78.6759%);
   --chart-2: hsl(217.4076 91.3672% 59.5787%);
   --chart-3: hsl(221.4336 86.3731% 54.0624%);
@@ -64,7 +78,7 @@
   --sidebar-border: hsl(223.8136 0.0001% 89.8161%);
   --sidebar-ring: hsl(223.8136 0.0000% 63.0163%);
   --font-sans: var(--font-manrope), sans-serif;
-  --font-serif: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-cardo), Georgia, serif;
   --font-mono: var(--font-dm-mono), monospace;
   --radius: 0.375rem;
   --shadow-x: 0;
@@ -92,26 +106,26 @@
 }
 
 .dark {
-  --background: var(--dark-background);
-  --foreground: hsl(42 24% 93%);
-  --card: hsl(223.8136 0.0000% 9.0527%);
-  --card-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --popover: hsl(223.8136 0.0000% 14.9382%);
-  --popover-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --primary: hsl(72 88% 61%);
+  --background: var(--palette-off-black);
+  --foreground: var(--palette-off-white);
+  --card: var(--palette-grey-10);
+  --card-foreground: var(--palette-off-white);
+  --popover: var(--palette-grey-10);
+  --popover-foreground: var(--palette-off-white);
+  --primary: var(--palette-brain-orange);
   --primary-text: var(--primary);
-  --primary-foreground: hsl(60 6% 9%);
-  --secondary: hsl(223.8136 0.0000% 14.9382%);
-  --secondary-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --muted: hsl(223.8136 0.0000% 14.9382%);
-  --muted-foreground: hsl(223.8136 0.0000% 83.0163%);
-  --accent: hsl(223.8136 0.0000% 25.0471%);
-  --accent-foreground: hsl(223.8136 0.0004% 98.0256%);
+  --primary-foreground: var(--palette-off-black);
+  --secondary: var(--palette-grey-30);
+  --secondary-foreground: var(--palette-off-white);
+  --muted: var(--palette-grey-10);
+  --muted-foreground: var(--palette-mid-white);
+  --accent: var(--palette-grey-30);
+  --accent-foreground: var(--palette-off-white);
   --destructive: hsl(358.7594 101.8439% 69.8357%);
   --destructive-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --border: hsl(223.8136 0.0000% 15.5096%);
-  --input: hsl(223.8136 0.0000% 20.3885%);
-  --ring: hsl(223.8136 0.0000% 45.1519%);
+  --border: var(--palette-grey-30);
+  --input: var(--palette-grey-30);
+  --ring: var(--palette-off-white);
   --chart-1: hsl(211.788 101.9718% 78.6759%);
   --chart-2: hsl(217.4076 91.3672% 59.5787%);
   --chart-3: hsl(221.4336 86.3731% 54.0624%);
@@ -136,7 +150,7 @@
   --sidebar-border: hsl(223.8136 0.0000% 15.5096%);
   --sidebar-ring: hsl(223.8136 0.0000% 32.1993%);
   --font-sans: var(--font-manrope), sans-serif;
-  --font-serif: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-cardo), Georgia, serif;
   --font-mono: var(--font-dm-mono), monospace;
   --radius: 0.375rem;
   --shadow-x: 0;
@@ -844,4 +858,230 @@ html.theme-changing *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Transparent side rails remain in view without framing the page. */
+.portfolio-layout {
+  --portfolio-rail-width: clamp(14rem, 20vw, 22rem);
+  margin-inline: var(--portfolio-rail-width);
+}
+header.portfolio-header {
+  position: static;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.portfolio-left-rail,
+.portfolio-right-rail {
+  position: fixed;
+  top: 0;
+  height: 100svh;
+  z-index: 40;
+  background: transparent;
+  border: 0;
+}
+.portfolio-left-rail {
+  left: 0;
+  width: var(--portfolio-rail-width, clamp(14rem, 20vw, 22rem));
+  padding: 2.5rem 0 2.5rem 2rem;
+}
+.portfolio-name {
+  display: block;
+  width: fit-content;
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.portfolio-side-nav {
+  position: absolute;
+  top: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.portfolio-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: .875rem;
+  color: var(--muted-foreground);
+  transition: color 160ms;
+}
+.portfolio-nav-link:hover {
+  color: var(--foreground);
+}
+.portfolio-nav-marker {
+  position: absolute;
+  left: -1rem;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  opacity: 0;
+}
+.portfolio-nav-link.is-active .portfolio-nav-marker {
+  opacity: 1;
+}
+.portfolio-name:focus-visible,
+.portfolio-nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.portfolio-right-rail {
+  right: 0;
+  width: var(--portfolio-rail-width, clamp(14rem, 20vw, 22rem));
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: 2rem 2rem 2rem 0;
+}
+.portfolio-right-rail button {
+  font-size: .75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 79.99rem) {
+  .portfolio-layout {
+    --portfolio-rail-width: 10rem;
+  }
+  .portfolio-left-rail {
+    padding: 2.5rem 0 2.5rem 1.5rem;
+  }
+  .portfolio-right-rail {
+    padding-right: 1.5rem;
+  }
+  .portfolio-nav-link {
+    font-size: .8125rem;
+  }
+}
+@media (max-width: 1024px) {
+  .portfolio-layout {
+    --portfolio-rail-width: 0rem;
+    margin-inline: 0;
+  }
+  .portfolio-left-rail {
+    padding: 1.5rem 0 1.5rem .75rem;
+  }
+  .portfolio-name {
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+  .portfolio-nav-link {
+    font-size: .6875rem;
+    max-width: 4rem;
+    line-height: 1.4;
+  }
+  .portfolio-nav-marker {
+    left: -.5rem;
+    width: 3px;
+    height: 3px;
+  }
+  .portfolio-right-rail {
+    padding: 1rem 0;
+    gap: 0;
+  }
+  .portfolio-right-rail button {
+    font-size: .6875rem;
+    padding-inline: .25rem;
+  }
+  .portfolio-layout .editorial-shell {
+    padding-inline: .75rem;
+  }
+  .portfolio-intro h1 {
+    font-size: clamp(1.6rem, 5vw, 2rem);
+  }
+  .portfolio-layout main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .portfolio-layout footer a {
+    overflow-wrap: anywhere;
+  }
+}
+
+.portfolio-layout main :is(h1, h2, h3) {
+  font-family: var(--font-cardo), Georgia, serif;
+  letter-spacing: -0.025em;
+}
+.portfolio-intro h1 {
+  line-height: 1.08;
+}
+
+.portfolio-story-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .5rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.portfolio-story-breadcrumb .portfolio-name {
+  font-size: inherit;
+}
+.portfolio-side-nav {
+  left: 2rem;
+  right: 0;
+  max-height: calc(100svh - 15rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-left: 1rem;
+  margin-left: -1rem;
+}
+.portfolio-side-nav .portfolio-nav-link {
+  flex-shrink: 0;
+  padding-block: .2rem;
+  line-height: 1.4;
+}
+@media (max-width: 79.99rem) {
+  .portfolio-side-nav {
+    left: 1.5rem;
+    right: 0;
+  }
+}
+@media (max-width: 1024px) {
+  .portfolio-story-breadcrumb {
+    font-size: .625rem;
+    gap: .25rem;
+    overflow-wrap: anywhere;
+  }
+  .portfolio-side-nav {
+    left: .75rem;
+    right: 0;
+    top: 11rem;
+    max-height: calc(100svh - 12rem);
+  }
+}
+
+:root {
+  --portfolio-label-color: var(--palette-mid-black);
+}
+.dark {
+  --portfolio-label-color: var(--palette-mid-white);
+}
+.portfolio-name,
+.portfolio-nav-link,
+.portfolio-story-breadcrumb,
+.portfolio-right-rail button,
+.portfolio-layout .portfolio-meta-label,
+.portfolio-layout .editorial-label,
+.portfolio-layout dt {
+  color: var(--portfolio-label-color);
+}
+
+.portfolio-left-rail {
+  padding-right: 0;
+}
+.portfolio-side-nav {
+  right: 0;
+}
+.portfolio-right-rail {
+  padding-left: 0;
+}
+
+.portfolio-nav-link.is-active {
+  color: var(--primary);
 }

@@ -183,7 +183,7 @@
     "name": "Eduard Sergiu Stefan",
     "email": "contact@eduardstefan.dev",
     "phone": "+40770378214",
-    "about": "Despre mine",
+    "about": "Sunt dezvoltator web în Oradea, România. Lucrez la intersecția dintre dezvoltarea front-end, sistemele de conținut și interfețele atent construite.",
     "location": "Oradea, România",
     "workPreference": "Remote",
     "socialLinks": [
@@ -199,7 +199,7 @@
   },
   "settings": {
     "title": "Eduard Stefan",
-    "description": "Site-uri de marketing și platforme web conectate pentru echipe mature de produs și marketing.",
+    "description": "Site-uri, sisteme de conținut și detaliile care le fac plăcute de folosit.",
     "header": {
       "cta": {
         "text": "Discută proiectul"
@@ -220,8 +220,8 @@
       }
     },
     "seo": {
-      "title": "Eduard Stefan | Platforme web pentru produs și marketing",
-      "description": "Construiesc site-uri de marketing, platforme de conținut, dashboard-uri și integrări pentru echipe mature. Inginerie front-end senior și expertiză Sanity CMS."
+      "title": "Eduard Stefan | Dezvoltator",
+      "description": "Sunt dezvoltator web în Oradea, România. Lucrez la intersecția dintre dezvoltarea front-end, sistemele de conținut și interfețele atent construite."
     }
   },
   "skills": {
@@ -848,6 +848,64 @@
       "headline": "Construiește o platformă de conținut cu care echipa ta poate continua să avanseze.",
       "description": "Trimite-mi setup-ul actual, fluxurile care dor și ce trebuie să se schimbe. Îți răspund cu întrebările și pasul următor care contează.",
       "cta": "Discută platforma ta Sanity"
+    }
+  },
+  "portfolioSite": {
+    "caseStudies": "Studii de caz",
+    "about": "Despre",
+    "home": "Eduard Stefan — pagina principală",
+    "navigation": "Navigare principală",
+    "supporting": "Mai multe de la mine",
+    "skip": "Sari la conținut",
+    "blog": "Blog",
+    "booking": "Programează un apel",
+    "resume": "Descarcă CV-ul",
+    "eyebrow": "Dezvoltator · Oradea, România",
+    "introStart": "Construiesc",
+    "introEnd": "produse digitale cu grijă.",
+    "intro": "Site-uri, sisteme de conținut și detaliile care le fac plăcute de folosit.",
+    "currently": "În prezent",
+    "currentRole": "Dezvoltator web <company>@Agile Freaks</company>",
+    "previously": "Anterior",
+    "previousRoles": "Dezvoltator web <swissborg>@SwissBorg</swissborg> și <cosentino>@Cosentino</cosentino>",
+    "selected": "Proiecte selectate",
+    "selectionNote": "Proiecte din echipe, proiecte independente și experimente. Un loc pentru a le descoperi în detaliu.",
+    "readStory": "Descoperă studiul de caz",
+    "preview": "Previzualizare de dezvoltare",
+    "previewNote": "Acest exemplu permite explorarea noului portofoliu. Nu apare în producție; poveștile reale sunt încă în pregătire.",
+    "empty": "Poveștile prind contur.",
+    "emptyNote": "Studiile de caz vor apărea aici când proiectele, textele și imaginile sunt gata de publicare.",
+    "back": "Înapoi la studiile de caz",
+    "role": "Rol",
+    "year": "An",
+    "builtWith": "Tehnologii",
+    "contents": "În acest studiu",
+    "next": "Următorul studiu de caz",
+    "aboutTitle": "Un dezvoltator atent la imaginea de ansamblu.",
+    "aboutIntro": "Sunt dezvoltator web în Oradea, România. Lucrez la intersecția dintre dezvoltarea front-end, sistemele de conținut și interfețele atent construite.",
+    "experience": "Experiență",
+    "present": "Prezent",
+    "contact": "Contact",
+    "aboutNote": "Îmbin detaliile unei interfețe cu sistemele din spatele ei, punând accent pe software clar și ușor de întreținut.",
+    "lifecycle": {
+      "shipped": "Lansat",
+      "in-progress": "În lucru",
+      "concept": "Concept"
+    },
+    "context": {
+      "employment": "În cadrul unei echipe",
+      "independent": "Independent",
+      "personal": "Proiect personal",
+      "experiment": "Experiment"
+    },
+    "notFoundTitle": "Pagina nu este aici.",
+    "notFoundNote": "Poate a fost mutată sau încă nu este gata de publicare.",
+    "theme": {
+      "light": "luminoasă",
+      "dark": "întunecată",
+      "system": "sistem",
+      "change": "Tema curentă: {current}. Schimbă în {next}.",
+      "systemStatus": "Tema sistemului: {current}."
     }
   }
 }

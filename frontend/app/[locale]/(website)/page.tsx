@@ -1,116 +1,96 @@
-import { FloatingContactButton } from "@/components/contact-button-observer";
-import FAQSection from "@/components/faq-section";
-import HeroSection from "@/components/hero-section";
-import AboutMeSection from "@/components/sections/about-me-section";
-import ContactSection from "@/components/sections/contact-section";
-// import PortfolioSection from "@/components/sections/portfolio-section";
-import SanitySpotlightSection from "@/components/sections/sanity-spotlight-section";
-import ServicesSection from "@/components/sections/services-section";
-import WaysToWorkTogetherSection from "@/components/sections/ways-to-work-together-section";
-import WorkSection from "@/components/sections/work-section";
-// import { InteractiveNebulaShader } from "@/components/ui/liquid-shader";
-import { routing } from "@/i18n/routing";
-import { faqs } from "@/lib/data/faqs";
-import { services } from "@/lib/data/services";
-import {
-  getCanonicalUrl,
-  getLocalizedAlternates,
-  getLocalizedUrl,
-} from "@/lib/seo";
-import {
-  createFAQPageSchema,
-  createServiceSchema,
-  sanitizeJsonLd,
-} from "@/lib/structured-data";
+import { CaseStudyGallery } from "@/components/portfolio/gallery";
+import { getLocalizedAlternates, getLocalizedUrl } from "@/lib/seo";
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-import Script from "next/script";
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
-
-export async function generateMetadata(props: Props): Promise<Metadata> {
-  const params = await props.params;
-  const { locale } = params;
-
+type Props = { params: Promise<{ locale: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "portfolioSite" });
   return {
+    title: {
+      absolute: `Eduard Stefan — ${locale === "ro" ? "Dezvoltator" : "Developer"}`,
+    },
+    description: t("intro"),
     alternates: {
       canonical: getLocalizedUrl("/", locale),
       languages: getLocalizedAlternates("/"),
     },
+    robots:
+      process.env.NODE_ENV === "development"
+        ? { index: false, follow: false }
+        : undefined,
   };
 }
-
-export default async function Page(props: Props) {
-  const params = await props.params;
-  const { locale } = params;
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
   setRequestLocale(locale);
-
-  const profileT = await getTranslations({ locale, namespace: "profile" });
-  const t = await getTranslations({ locale, namespace: "home" });
-  const faqT = await getTranslations({ locale, namespace: "faq" });
-  const servicesT = await getTranslations({ locale, namespace: "services" });
-
-  // Generate Schemas
-  const faqData = faqs.map((f) => ({
-    question: faqT(f.questionKey),
-    answer: faqT.raw(f.answerKey) as string,
-  }));
-  const faqSchema = createFAQPageSchema(faqData, locale);
-
-  const serviceSchemas = services.map((s) =>
-    createServiceSchema({
-      name: servicesT(s.titleKey),
-      description: servicesT(s.descriptionKey),
-      providerName: profileT("name"),
-      url: getCanonicalUrl(locale, "/#services"),
-    })
-  );
-
+  const t = await getTranslations({ locale, namespace: "portfolioSite" });
   return (
-    <>
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: Needed for Schema.org JSON-LD
-        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(faqSchema) }}
-      />
-      {serviceSchemas.map((schema, index) => (
-        <Script
-          key={`service-schema-${index}`}
-          id={`service-schema-${index}`}
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: Needed for Schema.org JSON-LD
-          dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(schema) }}
-        />
-      ))}
-      {/* <InteractiveNebulaShader disableCenterDimming /> */}
-      <HeroSection />
-
-      {/* Verified case studies will sit here once proof data is approved. */}
-
-      <ServicesSection />
-
-      <SanitySpotlightSection />
-
-      <WorkSection locale={locale} />
-
-      <WaysToWorkTogetherSection />
-
-      <AboutMeSection />
-
-      <FAQSection />
-
-      <ContactSection />
-
-      <FloatingContactButton contactMeText={t("letsChat")} />
-    </>
+    <div id="portfolio-top" className="editorial-shell scroll-mt-40">
+      <section
+        aria-labelledby="portfolio-intro"
+        className="portfolio-intro pb-16 pt-16 sm:pb-20 sm:pt-20"
+      >
+        <h1
+          id="portfolio-intro"
+          className="text-[clamp(2rem,3.6vw,3.75rem)] max-w-none text-balance font-normal leading-[1.02] tracking-[-0.055em]"
+        >
+          {t("introStart")}{" "}
+          <span className="text-muted-foreground">{t("introEnd")}</span>
+        </h1>
+        <div className="mt-10 grid w-full gap-7 text-sm sm:grid-cols-2 sm:gap-12">
+          <div>
+            <p className="portfolio-meta-label mb-2 text-xs">
+              {t("currently")}
+            </p>
+            <p>
+              {t.rich("currentRole", {
+                company: (chunks) => (
+                  <a
+                    href="https://www.agilefreaks.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
+          <div>
+            <p className="portfolio-meta-label mb-2 text-xs">
+              {t("previously")}
+            </p>
+            <p>
+              {t.rich("previousRoles", {
+                swissborg: (chunks) => (
+                  <a
+                    href="https://swissborg.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    {chunks}
+                  </a>
+                ),
+                cosentino: (chunks) => (
+                  <a
+                    href="https://www.cosentino.com/usa/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
+        </div>
+      </section>
+      <CaseStudyGallery locale={locale} />
+    </div>
   );
 }

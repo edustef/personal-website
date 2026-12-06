@@ -1,0 +1,83 @@
+---
+{
+  "id": "wavenote",
+  "title": "WaveNote",
+  "description": "Building a native iPhone recording app with precise transcript playback and speaker correction, using AI throughout implementation and release preparation.",
+  "order": 0,
+  "publication": "draft",
+  "context": "personal",
+  "lifecycle": "shipped",
+  "year": "2026",
+  "role": "Feature direction, provider selection, interface review, and testing, with extensive AI assistance across implementation and release preparation",
+  "technologies": [
+    "ElevenLabs",
+    "Apple subscriptions"
+  ],
+  "sections": [
+    {
+      "id": "why-i-built-wavenote",
+      "title": "Why I built WaveNote",
+      "body": "I started WaveNote because I kept finding small things in recording apps that bothered me. Some didn’t feel native to the phone. Others made reviewing a recording harder than I thought it needed to be.\n\nOne example was playback from a transcript. I wanted to tap a specific word and hear the audio from there. Starting at the beginning of a whole block meant listening through material I wasn’t looking for.\n\nI wasn’t trying to invent a new category. I wanted to build a better experience around the details I cared about."
+    },
+    {
+      "id": "making-the-transcript-useful",
+      "title": "Making the transcript useful",
+      "body": "Word-level playback was one of the features I wanted from the start. I also added automatic scrolling so the transcript follows the audio.\n\nSpeaker corrections needed similar precision. If the system assigned the wrong speaker, I wanted people to select the relevant words and change the assignment, rather than be limited to a whole sentence or block. They can also rename speakers or create another speaker when needed.\n\nThese were choices about how someone would work with a recording after capturing it. A transcript is more useful when you can navigate and correct it."
+    },
+    {
+      "id": "choosing-a-service-around-the-experience",
+      "title": "Choosing a service around the experience",
+      "body": "Romanian support mattered to me, alongside speaker detection and word-level timestamps.\n\nI tried options from AssemblyAI, ElevenLabs, and a Whisper-based option. In the configurations I tested, I wasn’t satisfied with the combination of language coverage, accuracy, and timestamps in the alternatives. ElevenLabs met the requirements I had for WaveNote.\n\nThat was a practical choice based on my testing, rather than a formal benchmark or a claim that one provider is best for everyone."
+    },
+    {
+      "id": "knowing-what-to-ask-the-ai-to-change",
+      "title": "Knowing what to ask the AI to change",
+      "body": "I used AI extensively to build WaveNote. It helped with implementation, generated the icons and screenshots, and handled much of the App Store form-filling through browser automation. I tested the app myself on my phone.\n\nBut describing a problem wasn’t always enough to get a useful fix.\n\nLong transcripts—roughly over thirty minutes—made the screen slow to open and lag while scrolling. I went through two or three attempts asking the AI to fix the lag without getting the result I wanted.\n\nI knew the concept of virtualization, even though I didn’t know exactly how to implement it. When I pointed the AI toward that approach, it produced a change that resolved the lag in my phone testing.\n\nI don’t have a measured before-and-after performance result. What mattered in that moment was that recognizing the relevant concept helped me guide the implementation when general requests had stalled."
+    },
+    {
+      "id": "keeping-the-interface-native",
+      "title": "Keeping the interface native",
+      "body": "The AI also needed direction on the interface. It would produce custom components that didn’t match the native iOS experience I wanted.\n\nOne recurring example was a solid container behind controls fixed to the bottom of the screen. I wanted floating Liquid Glass controls with transparency around them. I had to notice that mismatch and ask for it to be corrected.\n\nFor me, using AI still involved having a clear idea of the experience, reviewing what it produced, and being specific about what needed to change."
+    },
+    {
+      "id": "rethinking-the-paywall",
+      "title": "Rethinking the paywall",
+      "body": "Paywalls in other apps had frustrated me. Building WaveNote made me reconsider that reaction: AI processing brought an ongoing cost.\n\nI chose a paid product rather than a free recording-only version. Basic recording wasn’t the reason I wanted someone to use WaveNote. AI transcription and working with the resulting material were central to the app.\n\nThis was also my first time implementing Apple subscriptions. I found the native tools and documentation approachable with AI assistance."
+    },
+    {
+      "id": "released-with-the-audience-still-to-discover",
+      "title": "Released, with the audience still to discover",
+      "body": "WaveNote is live on the App Store. At the time of this interview, I had not marketed it, and downloads, paying subscribers, and broader feedback were still unknown.\n\nIt also hasn’t become a regular part of my own routine. Most of my meetings are online and already have note-taking tools. Capturing laptop audio through a phone doesn’t fit that workflow well, which is one reason I want to explore a desktop version.\n\nMy wife used WaveNote for university work. I believe she copied the transcript into another AI tool afterward, but I haven’t asked her for detailed feedback yet. That possible workflow reinforces something I want to investigate: making recordings and transcripts available to other AI tools through MCP. It is planned, not implemented.\n\nThe biggest thing I would change is choosing an audience earlier. I built around interactions I wanted, but I’m still deciding whether to focus on meetings, classes, or another use case. A clearer audience would help me prioritize what comes next."
+    }
+  ],
+  "editorial": {
+    "media": "pending-selection",
+    "factsApproved": false,
+    "translationApproved": false,
+    "missingTranslations": [
+      "ro"
+    ],
+    "audience": "Potential clients",
+    "purpose": "Show that Eduard can take an idea, make good product and design decisions, and ship a real app using AI.",
+    "reviewRequired": [
+      "Voice is provisional. Apply the user's existing voice skill when available.",
+      "Launch timing and development duration are approximate recollections. Confirm dates before publishing.",
+      "App Store publication and features are user-reported. The earlier repository review covered roadmap, TODO, domain guidance, and release preparation; it did not independently verify the live listing or implementation of every described feature.",
+      "Keep the performance result qualitative. Phone model, transcript duration, implementation diff, and reproducible comparison could strengthen it.",
+      "Provider/model versions and exact configurations are unconfirmed. Do not publish blanket claims that Whisper lacks word timestamps or that AssemblyAI lacks Romanian.",
+      "Confirm the specific screen and implementation behind the Liquid Glass example. This account describes the user's design intent, not a universal Apple requirement.",
+      "Speaker renaming and selection-level reassignment are confirmed by the user as implemented. Transcript text editing, resuming recordings, spoken follow-up notes, MCP, and desktop development are future directions. The learning/spaced-repetition direction and Android port are tentative.",
+      "Combining written notes with transcripts for summaries was described during the interview; confirm current release availability before adding it as a shipped feature.",
+      "No adoption, revenue, retention, time-saving, or conversion claims are supported.",
+      "Do not disclose the user's private recording content. The wife's detailed feedback and copy/paste workflow remain unconfirmed.",
+      "Useful artifacts: a short demonstration of word-level playback and speaker correction; an annotated bottom-controls screen; a long-transcript performance example if reproducible.",
+      "No sales call to action added: this personal release story primarily supports credibility."
+    ],
+    "sourceReferences": [
+      "https://chatgpt.com/space/page_d1a47a02408c8191ab07b0344dd57c51"
+    ],
+    "projectFacts": "**Project:** Self-directed iPhone app  \n**Timeline:** Approximately one month, part-time alongside work and other projects  \n**Status:** Published on the App Store; launch was approximately one week before this interview  \n**My contribution:** Feature direction, provider selection, interface review, and testing, with extensive AI assistance across implementation and release preparation",
+    "feedback": "Eduard has not yet asked his wife for detailed feedback, confirmed in this conversation."
+  }
+}
+---

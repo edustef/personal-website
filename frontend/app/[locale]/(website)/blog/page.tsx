@@ -11,6 +11,9 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "blog" });
 
   return {
+    robots: (await getBlogPosts(locale)).length
+      ? undefined
+      : { index: false, follow: true },
     title: t("title"),
     description: t("description"),
     alternates: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import * as React from "react";
 
@@ -13,6 +14,7 @@ type Theme = (typeof themeOrder)[number];
 
 export function ModeToggle() {
   const { resolvedTheme, theme, setTheme } = useTheme();
+  const t = useTranslations("portfolioSite.theme");
   const [mounted, setMounted] = React.useState(false);
   const transitionTimeout = React.useRef<number | null>(null);
 
@@ -63,8 +65,11 @@ export function ModeToggle() {
       size="icon"
       onClick={() => changeTheme(nextTheme)}
       data-theme={mounted ? currentTheme : undefined}
-      aria-label={`Current theme: ${renderedTheme}. Switch to ${renderedNextTheme}.`}
-      title={`${renderedTheme[0].toUpperCase()}${renderedTheme.slice(1)} theme`}
+      aria-label={t("change", {
+        current: t(renderedTheme),
+        next: t(renderedNextTheme),
+      })}
+      title={t(renderedTheme)}
       className={styles.toggleButton}
     >
       <span aria-hidden="true" className={styles.iconStack}>
@@ -90,7 +95,7 @@ export function ModeToggle() {
       </span>
       <span className="sr-only">
         {mounted && currentTheme === "system"
-          ? `System is currently ${systemTheme}.`
+          ? t("systemStatus", { current: t(systemTheme) })
           : ""}
       </span>
     </Button>

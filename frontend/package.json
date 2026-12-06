@@ -9,7 +9,9 @@
     "dev": "npm-run-all --parallel --print-label dev:*",
     "lint": "biome lint --write .",
     "start": "next start",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test:portfolio": "node --experimental-strip-types --test tests/portfolio.test.mjs",
+    "test:routes": "node scripts/check-portfolio-routes.mjs"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.7.3",
