@@ -198,11 +198,11 @@ export function RoiCalculatorSectionClient({
                     </span>
                   </div>
                   <Slider
-                    value={[visitors]}
+                    value={visitors}
                     min={1000}
                     max={500000}
                     step={1000}
-                    onValueChange={(v) => setVisitors(v[0])}
+                    onValueChange={setVisitors}
                     className="py-2"
                     aria-label={monthlyVisitors}
                   />
@@ -219,11 +219,11 @@ export function RoiCalculatorSectionClient({
                     </span>
                   </div>
                   <Slider
-                    value={[conversionRate]}
+                    value={conversionRate}
                     min={0.1}
                     max={10}
                     step={0.1}
-                    onValueChange={(v) => setConversionRate(v[0])}
+                    onValueChange={setConversionRate}
                     className="py-2"
                     aria-label={conversionRateLabel}
                   />
@@ -240,11 +240,11 @@ export function RoiCalculatorSectionClient({
                     </span>
                   </div>
                   <Slider
-                    value={[orderValue]}
+                    value={orderValue}
                     min={10}
                     max={1000}
                     step={5}
-                    onValueChange={(v) => setOrderValue(v[0])}
+                    onValueChange={setOrderValue}
                     className="py-2"
                     aria-label={avgOrderValue}
                   />
@@ -262,11 +262,11 @@ export function RoiCalculatorSectionClient({
                       </span>
                     </div>
                     <Slider
-                      value={[uplift]}
+                      value={uplift}
                       min={0.1}
                       max={5}
                       step={0.1}
-                      onValueChange={(v) => setUplift(v[0])}
+                      onValueChange={setUplift}
                       className="py-2"
                       aria-label={projectedImprovement}
                     />

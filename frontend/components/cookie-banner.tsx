@@ -130,7 +130,7 @@ export function CookieBanner() {
                     disabled
                     checked
                     id="necessary"
-                    className="data-[state=checked]:bg-foreground [&_[data-slot=switch-thumb]]:bg-background"
+                    className="data-checked:bg-foreground [&_[data-slot=switch-thumb]]:bg-background"
                   />
                 </div>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -146,7 +146,7 @@ export function CookieBanner() {
                     id="tracking"
                     checked={trackingConsent}
                     onCheckedChange={setTrackingConsent}
-                    className="data-[state=checked]:bg-foreground data-[state=unchecked]:bg-muted [&_[data-slot=switch-thumb]]:bg-background"
+                    className="data-checked:bg-foreground data-unchecked:bg-muted [&_[data-slot=switch-thumb]]:bg-background"
                   />
                 </div>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">

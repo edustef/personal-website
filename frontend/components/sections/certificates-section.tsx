@@ -77,16 +77,17 @@ export default async function CertificatesSection({
                       size="sm"
                       variant="outline"
                       className="w-full"
-                      asChild
+                      render={
+                        // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
+                        <a
+                          href={certificate.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
+                      }
                     >
-                      <a
-                        href={certificate.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View Certificate
-                        <ExternalLink className="ml-2 h-4 w-4" />
-                      </a>
+                      View Certificate
+                      <ExternalLink className="ml-2 h-4 w-4" />
                     </Button>
                   </CardFooter>
                 )}

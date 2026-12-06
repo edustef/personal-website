@@ -121,26 +121,28 @@ export function TableOfContents() {
       {/* Mobile - Floating Button */}
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <div className="xl:hidden fixed bottom-6 right-6 z-[100]">
-          <PopoverTrigger asChild>
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-primary/90"
-              aria-label="Toggle table of contents"
+          <PopoverTrigger
+            render={
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              />
+            }
+            className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-primary/90"
+            aria-label="Toggle table of contents"
+          >
+            <motion.div
+              animate={{ rotate: isOpen ? 90 : 0 }}
+              transition={{ duration: 0.2 }}
             >
-              <motion.div
-                animate={{ rotate: isOpen ? 90 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                {isOpen ? (
-                  <X className="size-6" />
-                ) : (
-                  <List className="size-6" />
-                )}
-              </motion.div>
-            </motion.button>
+              {isOpen ? (
+                <X className="size-6" />
+              ) : (
+                <List className="size-6" />
+              )}
+            </motion.div>
           </PopoverTrigger>
           <PopoverContent
             side="top"

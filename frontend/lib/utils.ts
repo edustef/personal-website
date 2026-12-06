@@ -43,3 +43,6 @@ export function getBaseUrl(): string {
 
   return productionHost;
 }
+
+/** A ui-sdk part's props with `className` narrowed to a plain string, so it can go through `cn`. */
+export type WithClassName<T> = Omit<T, "className"> & { className?: string };

@@ -59,21 +59,22 @@ export function FloatingContactButton({
   return (
     <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-50 md:hidden">
       <Button
-        asChild
         variant="default"
         className="size-12 shadow-lg rounded-full"
-      >
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={contactMeText}
-        >
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none"
+        render={
+          // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={contactMeText}
           />
-        </a>
+        }
+      >
+        <ArrowUpRight
+          aria-hidden="true"
+          className="size-5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none"
+        />
       </Button>
     </div>
   );

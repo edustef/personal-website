@@ -54,14 +54,18 @@ export default async function PortfolioSection({ whatsappUrl }: PortfolioSection
                 {t("comingSoonSubtitle")}
               </span>
             </div>
-            <Button asChild size="sm">
-              <a
-                href={finalWhatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("comingSoonCta")}
-              </a>
+            <Button
+              size="sm"
+              render={
+                // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
+                <a
+                  href={finalWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              {t("comingSoonCta")}
             </Button>
           </div>
         </div>
@@ -92,14 +96,18 @@ export default async function PortfolioSection({ whatsappUrl }: PortfolioSection
                       {t("comingSoonSubtitle")}
                     </span>
                   </div>
-                  <Button asChild size="sm">
-                    <a
-                      href={finalWhatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("comingSoonCta")}
-                    </a>
+                  <Button
+                    size="sm"
+                    render={
+                      // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
+                      <a
+                        href={finalWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                  >
+                    {t("comingSoonCta")}
                   </Button>
                 </div>
               </CarouselItem>

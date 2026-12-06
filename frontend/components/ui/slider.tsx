@@ -1,62 +1,61 @@
 "use client";
 
-import * as SliderPrimitive from "@radix-ui/react-slider";
+import {
+  SliderControl,
+  SliderIndicator,
+  Slider as SliderPrimitive,
+  SliderThumb,
+  SliderTrack,
+} from "@ui-sdk/react/slider";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { type WithClassName, cn } from "@/lib/utils";
 
-function Slider({
+type SliderProps<Value extends number | number[]> = Omit<
+  WithClassName<React.ComponentProps<typeof SliderPrimitive<Value>>>,
+  "children"
+>;
+
+function Slider<Value extends number | number[] = number>({
   className,
-  defaultValue,
   value,
+  defaultValue,
   min = 0,
   max = 100,
+  "aria-label": ariaLabel,
   ...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
-  const _values = React.useMemo(
-    () =>
-      Array.isArray(value)
-        ? value
-        : Array.isArray(defaultValue)
-          ? defaultValue
-          : [min, max],
-    [value, defaultValue, min, max]
-  );
+}: SliderProps<Value>) {
+  const thumbs = React.useMemo(() => {
+    const current = value ?? defaultValue;
+    return Array.isArray(current) ? current.length : 1;
+  }, [value, defaultValue]);
 
   return (
-    <SliderPrimitive.Root
-      data-slot="slider"
-      defaultValue={defaultValue}
+    <SliderPrimitive
       value={value}
+      defaultValue={defaultValue}
       min={min}
       max={max}
       className={cn(
-        "relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
+        "relative flex w-full touch-none items-center select-none data-disabled:opacity-50",
         className
       )}
       {...props}
     >
-      <SliderPrimitive.Track
-        data-slot="slider-track"
-        className={cn(
-          "bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
-        )}
-      >
-        <SliderPrimitive.Range
-          data-slot="slider-range"
-          className={cn(
-            "bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
-          )}
-        />
-      </SliderPrimitive.Track>
-      {Array.from({ length: _values.length }, (_, index) => (
-        <SliderPrimitive.Thumb
-          data-slot="slider-thumb"
-          key={index}
-          className="border-primary ring-ring/50 block size-4 shrink-0 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
-        />
-      ))}
-    </SliderPrimitive.Root>
+      <SliderControl className="relative flex h-4 w-full items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto">
+        <SliderTrack className="bg-muted relative h-1.5 w-full grow overflow-hidden rounded-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
+          <SliderIndicator className="bg-primary" />
+        </SliderTrack>
+        {Array.from({ length: thumbs }, (_, index) => (
+          <SliderThumb
+            key={index}
+            index={index}
+            aria-label={ariaLabel}
+            className="border-primary ring-ring/50 block size-4 shrink-0 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 has-focus-visible:ring-4 data-disabled:pointer-events-none data-disabled:opacity-50"
+          />
+        ))}
+      </SliderControl>
+    </SliderPrimitive>
   );
 }
 
