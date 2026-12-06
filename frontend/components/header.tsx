@@ -1,5 +1,6 @@
 "use client";
 
+import { ActiveRule } from "@/components/active-rule";
 import { LanguageToggle } from "@/components/language-toggle";
 import {
   useActiveStorySection,
@@ -29,7 +30,10 @@ export function Header({ className, languageToggle }: HeaderProps) {
         aria-current={active ? "page" : undefined}
         className={cn("portfolio-nav-link", active && "is-active")}
       >
-        {href === "/" ? t("caseStudies") : t("about")}
+        <span className="active-rule-label">
+          {href === "/" ? t("caseStudies") : t("about")}
+          {active && <ActiveRule group="primary" />}
+        </span>
       </Link>
     );
   });
@@ -92,7 +96,12 @@ export function Header({ className, languageToggle }: HeaderProps) {
                   activeSection === section.id && "is-active"
                 )}
               >
-                {section.title}
+                <span className="active-rule-label">
+                  {section.title}
+                  {activeSection === section.id && (
+                    <ActiveRule group="contents" />
+                  )}
+                </span>
               </a>
             ))}
           </nav>

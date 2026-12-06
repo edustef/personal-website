@@ -1,5 +1,6 @@
 "use client";
 
+import { ActiveRule } from "@/components/active-rule";
 import { Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -8,8 +9,8 @@ import { Fragment } from "react";
 
 /**
  * Two languages, so no menu: both are on the page as "EN / RO". The current
- * one carries the same oxblood square as the active section in the side nav;
- * the other is a plain link that warms to the accent on hover.
+ * one is in the accent with the accent line under it, like the current page
+ * in the nav; the other is a plain link that darkens on hover.
  */
 export function LanguageToggle({
   hrefs,
@@ -45,7 +46,10 @@ export function LanguageToggle({
                 lang={id}
                 title={title}
               >
-                {id.toUpperCase()}
+                <span className="active-rule-label">
+                  {id.toUpperCase()}
+                  {current && <ActiveRule group="language" />}
+                </span>
               </span>
             ) : (
               <Link
