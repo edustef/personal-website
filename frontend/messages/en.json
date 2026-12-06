@@ -70,22 +70,21 @@
     }
   },
   "cookieBanner": {
-    "title": "Your privacy choices",
-    "description": "This site stores your choice in this browser. Optional analytics and marketing run only with your permission. Read the",
-    "privacyLink": "Privacy Policy",
+    "title": "Cookies",
+    "description": "I use cookies to analyse traffic and improve your experience. See my <link>privacy policy</link>.",
     "essential": {
-      "title": "Essential storage",
-      "description": "Keeps your privacy choice and basic site preferences. It cannot be switched off in this panel."
+      "title": "Necessary",
+      "description": "Required for the site to work."
     },
     "optional": {
-      "title": "Optional analytics and marketing",
-      "description": "Allows PostHog analytics and Meta Pixel to measure visits and contact actions. PostHog uses cookieless mode when this is off."
+      "title": "Analytics",
+      "description": "Helps me understand how the site is used."
     },
-    "manage": "Manage settings",
-    "reject": "Reject optional",
-    "accept": "Accept optional",
-    "close": "Close settings",
-    "save": "Save choices"
+    "manage": "Preferences",
+    "reject": "Decline",
+    "accept": "Accept",
+    "back": "Back",
+    "save": "Save preferences"
   },
   "footer": {
     "name": "Eduard Stefan",
@@ -779,7 +778,7 @@
     "selected": "Selected projects",
     "selectionNote": "Employment, independent work, and experiments. One place for a closer look.",
     "readStory": "Explore the case study",
-    "cursorView": "View",
+    "cursorView": "View case study",
     "preview": "Development preview",
     "previewNote": "This sample is here to try the new portfolio. It stays out of production while the real stories are prepared.",
     "empty": "The stories are taking shape.",
@@ -810,6 +809,10 @@
     },
     "notFoundTitle": "This page is not here.",
     "notFoundNote": "It may have moved, or it is not ready to share yet.",
+    "language": {
+      "label": "Language",
+      "switchTo": "Read in {language}"
+    },
     "theme": {
       "light": "light",
       "dark": "dark",

@@ -943,6 +943,52 @@ header.portfolio-header {
   background: transparent;
   backdrop-filter: none;
 }
+/* Inline text switch: "EN / RO" in the header. The chosen option carries the side nav's oxblood square; the others
+   warm to the accent on hover. */
+.inline-switch {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .25rem;
+  font-size: .8125rem;
+  letter-spacing: .04em;
+}
+.inline-switch-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .375rem;
+  color: var(--muted-foreground);
+  transition: color 160ms;
+}
+.inline-switch-option:is([aria-current="true"], [aria-pressed="true"]) {
+  color: var(--foreground);
+}
+.inline-switch-option:is([aria-current="true"], [aria-pressed="true"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: .375rem;
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  translate: -50% 0;
+}
+.inline-switch-option[aria-disabled="true"] {
+  opacity: .4;
+}
+:is(a, button[aria-pressed="false"]).inline-switch-option:hover {
+  color: var(--primary);
+}
+:is(a, button).inline-switch-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.inline-switch-divider {
+  color: var(--border);
+  user-select: none;
+}
 .portfolio-left-rail,
 .portfolio-right-rail {
   position: fixed;
@@ -1220,14 +1266,20 @@ html.has-blend-cursor :is(input, textarea, [contenteditable="true"]) {
   cursor: text !important;
 }
 .blend-cursor {
-  --cursor-scale: 0.114; /* 10px of the 88px disc */
+  --cursor-scale: 0.161; /* 18px of the 112px disc */
+  --cursor-scale-x: var(--cursor-scale);
+  --cursor-scale-y: var(--cursor-scale);
   --cursor-press: 1;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0 auto auto 0;
   z-index: 9999;
+  /* Undo the browser's popover styles: the cursor is a manual popover. */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
   pointer-events: none;
-  mix-blend-mode: difference;
   opacity: 0;
   transition: opacity 150ms ease-out;
   will-change: transform;
@@ -1235,11 +1287,30 @@ html.has-blend-cursor :is(input, textarea, [contenteditable="true"]) {
 .blend-cursor[data-visible="true"] {
   opacity: 1;
 }
-.blend-cursor[data-state="text"] {
+.blend-cursor[data-state="input"] {
   opacity: 0;
 }
+/* Over reading text the dot narrows into a caret-like line, as tall as the
+   text under it (--cursor-line, set from its font size). */
+.blend-cursor[data-state="text"] {
+  --cursor-scale-x: var(--cursor-line-width, 0.018); /* 2px by default */
+  --cursor-scale-y: var(--cursor-line, 0.2);
+}
 .blend-cursor[data-state="link"] {
-  --cursor-scale: 0.41; /* 36px */
+  --cursor-scale: 0.321; /* 36px */
+}
+/* Over a link or a case study the disc turns to frosted glass: a darker
+   tint that blurs what is under it. The disc is scaled, and the blur is
+   scaled with it, so the link disc (a third of the size) asks for more. */
+.blend-cursor[data-state="link"] .blend-cursor-dot {
+  background: color-mix(in oklab, var(--foreground) 32%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+.blend-cursor[data-state="view"] .blend-cursor-dot {
+  background: color-mix(in oklab, var(--foreground) 62%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
 }
 .blend-cursor[data-state="view"] {
   --cursor-scale: 1;
@@ -1249,24 +1320,36 @@ html.has-blend-cursor :is(input, textarea, [contenteditable="true"]) {
 }
 .blend-cursor-dot {
   position: absolute;
-  top: -2.75rem;
-  left: -2.75rem;
+  top: -3.5rem;
+  left: -3.5rem;
   display: grid;
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 7rem;
+  height: 7rem;
   place-items: center;
-  border-radius: 9999px;
-  background: #fff;
-  transform: scale(calc(var(--cursor-scale) * var(--cursor-press)));
-  transition: transform 320ms var(--ease-out-expo);
+  border-radius: 50%;
+  background: var(--foreground);
+  transform: scale(
+    calc(var(--cursor-scale-x) * var(--cursor-press)),
+    calc(var(--cursor-scale-y) * var(--cursor-press))
+  );
+  transition:
+    transform 320ms var(--ease-out-expo),
+    border-radius 320ms var(--ease-out-expo),
+    background-color 200ms ease-out;
+}
+/* A squashed circle tapers to points: the line is a plain straight bar. */
+.blend-cursor[data-state="text"] .blend-cursor-dot {
+  border-radius: 0;
 }
 .blend-cursor-label {
-  color: #000;
+  color: var(--background);
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 500;
   letter-spacing: var(--text-label--letter-spacing);
-  line-height: 1;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 5.5rem;
   text-transform: uppercase;
   opacity: 0;
   transition: opacity 160ms ease-out;

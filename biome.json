@@ -15,7 +15,8 @@
       "build/**",
       ".github/**",
       "frontend/sanity.types.ts",
-      "**/convex/_generated/**"
+      "**/convex/_generated/**",
+      "**/components/liquid-glass/**"
     ]
   },
   "formatter": {

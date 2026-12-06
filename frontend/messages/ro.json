@@ -70,22 +70,21 @@
     }
   },
   "cookieBanner": {
-    "title": "Opțiunile tale de confidențialitate",
-    "description": "Site-ul salvează alegerea în acest browser. Analiza și marketingul opțional rulează doar cu acordul tău. Citește",
-    "privacyLink": "Politica de confidențialitate",
+    "title": "Cookie-uri",
+    "description": "Folosesc cookie-uri pentru a analiza traficul și a îmbunătăți experiența pe site. Vezi <link>politica de confidențialitate</link>.",
     "essential": {
-      "title": "Stocare esențială",
-      "description": "Păstrează alegerea de confidențialitate și preferințele de bază ale site-ului. Nu poate fi dezactivată din acest panou."
+      "title": "Necesare",
+      "description": "Esențiale pentru funcționarea site-ului."
     },
     "optional": {
-      "title": "Analiză și marketing opțional",
-      "description": "Permite PostHog și Meta Pixel să măsoare vizitele și acțiunile de contact. Când opțiunea este dezactivată, PostHog folosește modul fără cookie-uri."
+      "title": "Analiză",
+      "description": "Mă ajută să înțeleg cum este folosit site-ul."
     },
-    "manage": "Gestionează setările",
-    "reject": "Refuză opționalele",
-    "accept": "Acceptă opționalele",
-    "close": "Închide setările",
-    "save": "Salvează opțiunile"
+    "manage": "Preferințe",
+    "reject": "Refuz",
+    "accept": "Accept",
+    "back": "Înapoi",
+    "save": "Salvează preferințele"
   },
   "footer": {
     "name": "Eduard Stefan",
@@ -783,7 +782,7 @@
     "selected": "Proiecte selectate",
     "selectionNote": "Proiecte din echipe, proiecte independente și experimente. Un loc pentru a le descoperi în detaliu.",
     "readStory": "Descoperă studiul de caz",
-    "cursorView": "Vezi",
+    "cursorView": "Vezi studiul de caz",
     "preview": "Previzualizare de dezvoltare",
     "previewNote": "Acest exemplu permite explorarea noului portofoliu. Nu apare în producție; poveștile reale sunt încă în pregătire.",
     "empty": "Poveștile prind contur.",
@@ -814,6 +813,10 @@
     },
     "notFoundTitle": "Pagina nu este aici.",
     "notFoundNote": "Poate a fost mutată sau încă nu este gata de publicare.",
+    "language": {
+      "label": "Limbă",
+      "switchTo": "Citește în {language}"
+    },
     "theme": {
       "light": "luminoasă",
       "dark": "întunecată",

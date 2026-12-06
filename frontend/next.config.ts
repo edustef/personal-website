@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  // Hide the Next.js dev indicator (the "N" badge) in development.
+  devIndicators: false,
+  // Lets the dev server's scripts load when opened over Tailscale (phone testing).
+  allowedDevOrigins: ["*.tail5b0ee7.ts.net", "100.*.*.*"],
   reactCompiler: true,
   skipProxyUrlNormalize: true,
   outputFileTracingExcludes: { "/*": ["./content/fixtures/**/*"] },

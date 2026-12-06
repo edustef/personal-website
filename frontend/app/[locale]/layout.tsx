@@ -137,6 +137,7 @@ export default async function LocaleLayout(props: Props) {
         "caseStudies",
         "about",
         "theme",
+        "language",
         "contents",
       ].map((key) => [key, portfolioMessages[key]])
     ),
@@ -193,17 +194,13 @@ export default async function LocaleLayout(props: Props) {
         />
         <MobileProvider>
           <NextIntlClientProvider messages={clientMessages}>
-              <ThemeProvider
-                attribute="class"
-                defaultTheme="light"
-                enableSystem
-              >
-                <Toaster />
-                <FacebookPixel />
-                <CookieBanner />
-                {props.children}
-                <SpeedInsights />
-              </ThemeProvider>
+            <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+              <Toaster />
+              <FacebookPixel />
+              <CookieBanner />
+              {props.children}
+              <SpeedInsights />
+            </ThemeProvider>
           </NextIntlClientProvider>
         </MobileProvider>
       </body>
