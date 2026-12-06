@@ -25,18 +25,6 @@ export async function Footer({ className, locale }: FooterProps) {
             aria-label={t("supporting")}
             className="flex flex-wrap gap-x-6 text-sm"
           >
-            <Link
-              className="inline-flex min-h-11 items-center transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              href="/blog"
-            >
-              {t("blog")}
-            </Link>
-            <Link
-              className="inline-flex min-h-11 items-center transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              href="/schedule"
-            >
-              {t("booking")}
-            </Link>
             <a
               className="inline-flex min-h-11 items-center transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               href="/files/eduard-stefan-resume.pdf"

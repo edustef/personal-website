@@ -18,7 +18,7 @@
         "intro": "Site-ul poate gestiona următoarele informații:",
         "items": {
           "email": "Datele de contact pe care alegi să le trimiți, cum ar fi numele și adresa de e-mail",
-          "message": "Informațiile pe care alegi să le oferi într-un mesaj sau într-o solicitare de programare",
+          "message": "Informațiile pe care alegi să le oferi într-un email",
           "technicalInfo": "Date tehnice și de utilizare prelucrate de serviciile de găzduire și analiză, care pot include adresa IP, browserul, dispozitivul, paginile vizitate și interacțiunile"
         }
       },
@@ -26,8 +26,7 @@
         "title": "Cum sunt folosite informațiile",
         "intro": "Informațiile sunt folosite în următoarele scopuri:",
         "items": {
-          "communication": "Pentru a răspunde când alegi să trimiți un mesaj sau să programezi o discuție",
-          "booking": "Pentru a gestiona o programare sau a înțelege contextul oferit într-un mesaj",
+          "communication": "Pentru a răspunde când alegi să-l contactezi pe Eduard",
           "analytics": "Pentru a înțelege cum este folosit site-ul și a îmbunătăți experiența, cu opțiunile de analiză și marketing controlate din setările de confidențialitate"
         }
       },
@@ -54,11 +53,11 @@
       },
       "analytics": {
         "title": "Stocare în browser, analiză și marketing",
-        "content": "Site-ul salvează în stocarea locală a browserului opțiunea ta de confidențialitate. PostHog este configurat să folosească modul fără cookie-uri când refuzi monitorizarea opțională. Dacă o accepți, PostHog poate folosi stocarea browserului sau cookie-uri, iar Meta Pixel poate fi încărcat pentru a măsura vizitele și acțiunile de contact. Poți schimba alegerea din opțiunea Gestionează cookie-urile din subsol. Alte funcții, precum tema sau programarea, pot folosi stocarea browserului ori un cookie de sesiune."
+        "content": "Site-ul salvează în stocarea locală a browserului opțiunea ta de confidențialitate. PostHog este configurat să folosească modul fără cookie-uri când refuzi monitorizarea opțională. Dacă o accepți, PostHog poate folosi stocarea browserului sau cookie-uri, iar Meta Pixel poate fi încărcat pentru a măsura vizitele și acțiunile de contact. Poți schimba alegerea din opțiunea Gestionează cookie-urile din subsol. Alte funcții, precum tema, pot folosi stocarea browserului."
       },
       "dataSecurity": {
         "title": "Securitatea datelor",
-        "content": "Informațiile sunt gestionate prin serviciile de găzduire, analiză, programare și comunicare ale site-ului. Accesul ar trebui limitat la ceea ce este necesar, însă niciun serviciu online nu poate promite securitate completă. Configurarea furnizorilor și drepturile de acces trebuie verificate în cadrul reviziei juridice."
+        "content": "Informațiile sunt gestionate prin serviciile de găzduire, analiză și comunicare ale site-ului. Accesul ar trebui limitat la ceea ce este necesar, însă niciun serviciu online nu poate promite securitate completă. Configurarea furnizorilor și drepturile de acces trebuie verificate în cadrul reviziei juridice."
       },
       "changes": {
         "title": "Modificări ale politicii",
@@ -504,21 +503,6 @@
       "answer": "Codul, deciziile și documentația aparțin echipei tale. Fac o predare clară și ajut oamenii care vor administra sistemul să îl înțeleagă. Dacă este util, pot rămâne implicat în funcție de prioritățile voastre, dar fără să creez o dependență forțată."
     }
   },
-  "blog": {
-    "title": "Blog",
-    "description": "Gânduri despre web development, design și performanță digitală.",
-    "readMore": "Citește mai mult",
-    "backToBlog": "Înapoi la blog",
-    "publishedOn": "Publicat pe {date}",
-    "searchPlaceholder": "Caută articole...",
-    "filterByTag": "Filtrează după subiect",
-    "allTags": "Toate subiectele",
-    "minRead": "{minutes} min",
-    "emptyState": "Articole noi vor apărea în curând",
-    "noResults": "Niciun articol găsit",
-    "noResultsDescription": "Încearcă altă căutare sau alt filtru.",
-    "clearFilters": "Șterge filtrele"
-  },
   "portfolio": {
     "label": "Portofoliu",
     "headline": "Proiecte Recente",
@@ -565,76 +549,6 @@
         "value": "15%+",
         "label": "Creștere Medie Conversii"
       }
-    }
-  },
-  "booking": {
-    "steps": {
-      "date": "Data",
-      "time": "Ora",
-      "confirm": "Confirmă"
-    },
-    "schedule": {
-      "pickDate": "Alege o Dată",
-      "pickTime": "Alege o Oră",
-      "bookingSummary": "Rezumat Programare",
-      "date": "Data",
-      "time": "Ora",
-      "backToCalendar": "Înapoi la Calendar",
-      "peopleLooking": "{count, plural, one {# persoană} few {# persoane} other {# persoane}} urmăresc",
-      "manageExisting": "Gestionează programările existente",
-      "backToHome": "Înapoi la Pagina Principală"
-    },
-    "verify": {
-      "confirmWithEmail": "Confirmă cu Email",
-      "sendCodeDescription": "Îți vom trimite un cod de verificare",
-      "enterCode": "Introdu Codul",
-      "sentTo": "Trimis la {email}",
-      "demoCode": "Cod Demo",
-      "sendCode": "Trimite Codul",
-      "verify": "Verifică",
-      "confirmBooking": "Confirmă Programarea",
-      "continueWith": "Continuă cu {email}",
-      "signedInReady": "Ești autentificat. Gata să confirmi programarea?",
-      "useDifferentEmail": "Folosește Alt Email",
-      "changeEmail": "Schimbă Email",
-      "back": "Înapoi"
-    },
-    "confirmed": {
-      "title": "Totul e Gata!",
-      "confirmationSent": "Confirmare trimisă la {email}",
-      "appointment": "Întâlnire de 30 min",
-      "addToCalendar": "Adaugă în Google Calendar",
-      "done": "Gata"
-    },
-    "manage": {
-      "title": "Gestionează Programările",
-      "subtitle": "Vezi sau anulează întâlnirile tale existente",
-      "findBookings": "Caută Programări",
-      "noBookings": "Nu s-au găsit programări active.",
-      "logout": "Deconectare",
-      "cancelBooking": "Anulează Programarea",
-      "cancelConfirmation": "Ești sigur că vrei să anulezi această programare? Această acțiune nu poate fi anulată.",
-      "keepBooking": "Păstrează Programarea"
-    },
-    "calendar": {
-      "monday": "Lun",
-      "tuesday": "Mar",
-      "wednesday": "Mie",
-      "thursday": "Joi",
-      "friday": "Vin",
-      "saturday": "Sâm",
-      "sunday": "Dum"
-    },
-    "errors": {
-      "failedToSendCode": "Eroare la trimiterea codului",
-      "invalidCode": "Cod invalid",
-      "verificationFailed": "Verificare eșuată sau loc ocupat",
-      "bookingFailed": "Programare eșuată sau loc ocupat",
-      "failedToCancel": "Eroare la anulare",
-      "slotTaken": "Acea oră este deja programată"
-    },
-    "success": {
-      "bookingCancelled": "Programare anulată"
     }
   },
   "sanityService": {
@@ -857,8 +771,6 @@
     "navigation": "Navigare principală",
     "supporting": "Mai multe de la mine",
     "skip": "Sari la conținut",
-    "blog": "Blog",
-    "booking": "Programează un apel",
     "resume": "Descarcă CV-ul",
     "eyebrow": "Dezvoltator · Oradea, România",
     "introStart": "Construiesc",

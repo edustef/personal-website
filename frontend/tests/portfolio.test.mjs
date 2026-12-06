@@ -166,14 +166,16 @@ test("known sales and legacy locale routes have deliberate single-hop destinatio
     getLegacyRedirect("/ro/politic%C4%83-de-confiden%C8%9Bialitate"),
     "/ro/politica-de-confidentialitate"
   );
-  assert.equal(getLegacyRedirect("/es/agendar"), "/en/schedule");
-  assert.equal(getLegacyRedirect("/es/citas"), "/en/appointments");
+  for (const route of ["/en/schedule", "/en/appointments", "/en/blog", "/en/blog/old-post", "/es/agendar", "/es/citas", "/es/blog"])
+    assert.equal(getLegacyRedirect(route), "/en");
+  for (const route of ["/ro/programeaza", "/ro/programari", "/ro/blog", "/ro/blog/old-post"])
+    assert.equal(getLegacyRedirect(route), "/ro");
   assert.equal(getLegacyRedirect("/es"), "/en");
 });
 test("retained and unknown routes are not redirected or treated as legacy locales", () => {
   for (const route of [
     "/en/about",
-    "/ro/blog",
+    "/ro/despre",
     "/en/case-studies/first-story",
     "/en/unknown",
     "/es/unknown",

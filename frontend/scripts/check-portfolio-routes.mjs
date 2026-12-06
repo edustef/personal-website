@@ -11,10 +11,6 @@ for (const path of [
   "/ro",
   "/en/about",
   "/ro/despre",
-  "/en/blog",
-  "/ro/blog",
-  "/en/schedule",
-  "/ro/programeaza",
   "/en/privacy-policy",
   "/ro/politica-de-confidentialitate",
 ]) {
@@ -29,22 +25,22 @@ for (const [path, target] of [
   ["/en/roi-calculator", "/en"],
   ["/ro/inapoi-in-anii-00", "/ro"],
   ["/es", "/en"],
-  ["/es/agendar", "/en/schedule"],
+  ["/es/agendar", "/en"],
   ["/start-your-project", "/en"],
+  ["/en/schedule", "/en"],
+  ["/ro/programeaza", "/ro"],
+  ["/en/appointments", "/en"],
+  ["/ro/programari", "/ro"],
+  ["/en/blog", "/en"],
+  ["/ro/blog/some-old-post", "/ro"],
 ]) {
   const { response } = await read(path);
   assert.equal(response.status, 308, path);
   assert.equal(
-    new URL(response.headers.get("location")).pathname,
+    new URL(response.headers.get("location"), base).pathname,
     target,
     path
   );
-  checks++;
-}
-for (const path of ["/en/appointments", "/ro/programari"]) {
-  const { response, body } = await read(path);
-  assert.equal(response.status, 200);
-  assert.match(body, /<meta name="robots" content="noindex, nofollow"/);
   checks++;
 }
 const { body: sitemap } = await read("/sitemap.xml");
@@ -55,7 +51,10 @@ for (const token of [
   "back-to-00s",
   "/appointments",
   "/programari",
-  "booking-interface",
+  "/schedule",
+  "/blog",
+  "/drafts/",
+  "wavenote",
 ])
   assert.ok(!sitemap.includes(token), `Sitemap leaks ${token}`);
 assert.ok(sitemap.includes("/ro/despre"));
@@ -65,8 +64,9 @@ assert.equal(pdf.status, 200);
 assert.match(pdf.headers.get("content-type"), /pdf/);
 checks++;
 for (const path of [
-  "/en/case-studies/booking-interface",
-  "/ro/studii-de-caz/booking-interface",
+  // Editorial drafts: previewable in development, never in production.
+  "/en/case-studies/wavenote",
+  "/ro/studii-de-caz/plinket",
 ]) {
   const { response, body } = await read(path);
   assert.equal(response.status, production ? 404 : 200, path);
@@ -87,7 +87,7 @@ const { body: home } = await read("/en");
 assert.ok(!home.includes('"@type":"FAQPage"'));
 assert.ok(!home.includes('"@type":"Service"'));
 if (production) {
-  assert.ok(!home.includes("booking-interface"));
+  assert.ok(!home.includes("/case-studies/wavenote"));
   assert.ok(!home.includes("Development preview"));
 }
 checks++;

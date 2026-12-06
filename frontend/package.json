@@ -4,7 +4,6 @@
   "main": "package.json",
   "scripts": {
     "build": "next build",
-    "convex": "npx convex dev",
     "dev:next": "next dev",
     "dev": "npm-run-all --parallel --print-label dev:*",
     "lint": "biome lint --write .",
@@ -51,7 +50,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "convex": "^1.31.2",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.26",

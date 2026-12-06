@@ -54,7 +54,7 @@ export function getCanonicalUrl(locale: string, path = ""): string {
 
 type StaticHref = Exclude<
   keyof typeof routing.pathnames,
-  "/blog/[slug]" | "/case-studies/[slug]"
+  "/case-studies/[slug]"
 >;
 
 export function getLocalizedUrl(href: StaticHref, locale: string): string {

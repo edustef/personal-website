@@ -7,9 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/api/",
-        "/en/appointments",
-        "/ro/programari",
-        "/appointments",
         "/*/resume",
         "/*/cv",
       ],

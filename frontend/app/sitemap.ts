@@ -1,5 +1,4 @@
 import { getPathname } from "@/i18n/navigation";
-import { getAllPostSlugs, getBlogPosts } from "@/lib/blog";
 import { getCaseStudies, getCaseStudyTranslations } from "@/lib/case-studies";
 import { indexedStaticRoutes, siteLocales } from "@/lib/route-contract";
 import { getLocalizedAlternates, getLocalizedUrl } from "@/lib/seo";
@@ -30,47 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (languages.en) languages["x-default"] = languages.en;
       entries.push({ url: url(locale, story.slug), alternates: { languages } });
     }
-    if ((await getBlogPosts(locale)).length)
-      entries.push({
-        url: getLocalizedUrl("/blog", locale),
-        alternates: {
-          languages: Object.fromEntries(
-            (
-              await Promise.all(
-                siteLocales.map(async (loc) =>
-                  (
-                    await getBlogPosts(loc)
-                  ).length
-                    ? [loc, getLocalizedUrl("/blog", loc)]
-                    : null
-                )
-              )
-            ).filter((entry) => entry !== null)
-          ),
-        },
-      });
   }
-  const posts = await getAllPostSlugs();
-  for (const post of posts)
-    entries.push({
-      url:
-        getBaseUrl() +
-        getPathname({
-          locale: post.locale,
-          href: { pathname: "/blog/[slug]", params: { slug: post.slug } },
-        }),
-      alternates: {
-        languages: Object.fromEntries(
-          post.translations.map((item) => [
-            item.locale,
-            getBaseUrl() +
-              getPathname({
-                locale: item.locale,
-                href: { pathname: "/blog/[slug]", params: { slug: item.slug } },
-              }),
-          ])
-        ),
-      },
-    });
   return entries;
 }

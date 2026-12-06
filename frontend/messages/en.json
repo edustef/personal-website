@@ -18,7 +18,7 @@
         "intro": "The site may handle the following information:",
         "items": {
           "email": "Contact details you choose to provide, such as your name and email address",
-          "message": "Information you choose to share in a message or booking request",
+          "message": "Information you choose to share in an email",
           "technicalInfo": "Technical and usage information processed by hosting and analytics tools, which may include IP address, browser, device, pages viewed, and interactions"
         }
       },
@@ -26,8 +26,7 @@
         "title": "How the Information Is Used",
         "intro": "Information is used for these purposes:",
         "items": {
-          "communication": "To reply when you choose to contact or schedule with Eduard",
-          "booking": "To manage a booking or understand the context you share in a message",
+          "communication": "To reply when you choose to contact Eduard",
           "analytics": "To understand site usage and improve the experience, with optional analytics and marketing controlled through the privacy settings"
         }
       },
@@ -54,11 +53,11 @@
       },
       "analytics": {
         "title": "Browser Storage, Analytics, and Marketing",
-        "content": "The site stores your privacy choice in local storage. PostHog is configured to use cookieless mode when optional tracking is declined. If you accept optional tracking, PostHog may use browser storage or cookies, and Meta Pixel may load to measure visits and contact actions. You can change this choice from Manage cookies in the footer. Other site features, such as theme or scheduling preferences, may also use browser storage or a session cookie."
+        "content": "The site stores your privacy choice in local storage. PostHog is configured to use cookieless mode when optional tracking is declined. If you accept optional tracking, PostHog may use browser storage or cookies, and Meta Pixel may load to measure visits and contact actions. You can change this choice from Manage cookies in the footer. Other site features, such as the theme preference, may also use browser storage."
       },
       "dataSecurity": {
         "title": "Data Security",
-        "content": "Information is handled through the site's hosting, analytics, scheduling, and communication services. Access should be limited to what is needed, but no online service can promise complete security. Vendor configuration and access controls still need to be checked as part of the legal review."
+        "content": "Information is handled through the site's hosting, analytics, and communication services. Access should be limited to what is needed, but no online service can promise complete security. Vendor configuration and access controls still need to be checked as part of the legal review."
       },
       "changes": {
         "title": "Changes to This Policy",
@@ -500,21 +499,6 @@
       "answer": "Your team owns the code, decisions, and documentation. I provide a clean handoff and help the people running the system understand it. If ongoing support is useful, I can stay embedded around your priorities, but there is no forced dependency."
     }
   },
-  "blog": {
-    "title": "Blog",
-    "description": "Thoughts on web development, design, and digital performance.",
-    "readMore": "Read more",
-    "backToBlog": "Back to blog",
-    "publishedOn": "Published on {date}",
-    "searchPlaceholder": "Search articles...",
-    "filterByTag": "Filter by tag",
-    "allTags": "All topics",
-    "minRead": "{minutes} min read",
-    "emptyState": "New articles are coming soon",
-    "noResults": "No articles found",
-    "noResultsDescription": "Try adjusting your search or filter to find what you're looking for.",
-    "clearFilters": "Clear filters"
-  },
   "portfolio": {
     "label": "Portfolio",
     "headline": "Featured Work",
@@ -561,76 +545,6 @@
         "value": "15%+",
         "label": "Avg. Conversion Lift"
       }
-    }
-  },
-  "booking": {
-    "steps": {
-      "date": "Date",
-      "time": "Time",
-      "confirm": "Confirm"
-    },
-    "schedule": {
-      "pickDate": "Pick a Date",
-      "pickTime": "Pick a Time",
-      "bookingSummary": "Booking Summary",
-      "date": "Date",
-      "time": "Time",
-      "backToCalendar": "Back to Calendar",
-      "peopleLooking": "{count, plural, one {# person} other {# people}} looking",
-      "manageExisting": "Manage existing bookings",
-      "backToHome": "Back to Home"
-    },
-    "verify": {
-      "confirmWithEmail": "Confirm with Email",
-      "sendCodeDescription": "We'll send you a verification code",
-      "enterCode": "Enter Verification Code",
-      "sentTo": "Sent to {email}",
-      "demoCode": "Demo Code",
-      "sendCode": "Send Code",
-      "verify": "Verify",
-      "confirmBooking": "Confirm Booking",
-      "continueWith": "Continue with {email}",
-      "signedInReady": "You're signed in. Ready to confirm your booking?",
-      "useDifferentEmail": "Use Different Email",
-      "changeEmail": "Change Email",
-      "back": "Back"
-    },
-    "confirmed": {
-      "title": "You're All Set",
-      "confirmationSent": "Confirmation sent to {email}",
-      "appointment": "30 min appointment",
-      "addToCalendar": "Add to Google Calendar",
-      "done": "Done"
-    },
-    "manage": {
-      "title": "Manage Bookings",
-      "subtitle": "View or cancel your existing appointments",
-      "findBookings": "Find Bookings",
-      "noBookings": "No active bookings found.",
-      "logout": "Log out",
-      "cancelBooking": "Cancel Booking",
-      "cancelConfirmation": "Are you sure you want to cancel this booking? This action cannot be undone.",
-      "keepBooking": "Keep Booking"
-    },
-    "calendar": {
-      "monday": "Mon",
-      "tuesday": "Tue",
-      "wednesday": "Wed",
-      "thursday": "Thu",
-      "friday": "Fri",
-      "saturday": "Sat",
-      "sunday": "Sun"
-    },
-    "errors": {
-      "failedToSendCode": "Failed to send code",
-      "invalidCode": "Invalid code",
-      "verificationFailed": "Verification failed or slot taken",
-      "bookingFailed": "Booking failed or slot taken",
-      "failedToCancel": "Failed to cancel",
-      "slotTaken": "That time is already booked"
-    },
-    "success": {
-      "bookingCancelled": "Booking cancelled"
     }
   },
   "sanityService": {
@@ -853,8 +767,6 @@
     "navigation": "Primary navigation",
     "supporting": "More from me",
     "skip": "Skip to content",
-    "blog": "Blog",
-    "booking": "Book a call",
     "resume": "Download résumé",
     "eyebrow": "Developer · Oradea, Romania",
     "introStart": "I build",

@@ -6,7 +6,6 @@ import { Cardo, DM_Mono, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 
-import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { CookieBanner } from "@/components/cookie-banner";
 import { FacebookPixel } from "@/components/facebook-pixel";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -129,8 +128,6 @@ export default async function LocaleLayout(props: Props) {
   const messages = await getMessages();
   const portfolioMessages = messages.portfolioSite as AbstractIntlMessages;
   const clientMessages = {
-    booking: messages.booking,
-    blog: messages.blog,
     cookieBanner: messages.cookieBanner,
     portfolioSite: Object.fromEntries(
       [
@@ -196,7 +193,6 @@ export default async function LocaleLayout(props: Props) {
         />
         <MobileProvider>
           <NextIntlClientProvider messages={clientMessages}>
-            <ConvexClientProvider>
               <ThemeProvider
                 attribute="class"
                 defaultTheme="light"
@@ -208,7 +204,6 @@ export default async function LocaleLayout(props: Props) {
                 {props.children}
                 <SpeedInsights />
               </ThemeProvider>
-            </ConvexClientProvider>
           </NextIntlClientProvider>
         </MobileProvider>
       </body>
