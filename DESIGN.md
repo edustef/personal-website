@@ -107,7 +107,7 @@ Use them as Tailwind spacing (`pt-page-top`, `mt-block`, `gap-stack`, …). Smal
 
 ### Frame
 
-- Desktop: fixed transparent side rails (`--portfolio-rail-width`, `clamp(14rem, 20vw, 22rem)`) hold the name, primary nav and case-study contents on the left, language and theme on the right. Content sits between them in `.editorial-shell`.
+- Desktop: fixed transparent side rails (`--portfolio-rail-width`, `clamp(14rem, 20vw, 22rem)`) hold the name, primary nav and case-study contents on the left, language and theme on the right. Content sits between them in `.editorial-shell`. The rails are `pointer-events: none` (only their contents take clicks) so they never block the footer.
 - ≤1024px: rails collapse into a single top bar; content and header share a 1.25rem inset.
 - The layout fills at least the viewport so short pages (404) keep the footer and paper grain consistent.
 - Gallery: one column below 1025px, two columns above; 1.5:1 media wells.
@@ -117,7 +117,7 @@ Use them as Tailwind spacing (`pt-page-top`, `mt-block`, `gap-stack`, …). Smal
 - **Nav link** (`.portfolio-nav-link`): `text-small`, muted; hover → foreground; active → `primary-text` with a 5px square marker.
 - **Inline link** (`.inline-link`): for links inside sentences. Underline draws in from the left (350ms, `ease-out-expo`), colour shifts to `primary-text`.
 - **Standalone links** (résumé, back to case studies) are `.inline-link .inline-link-ruled` text in `text-small`: a faint resting rule, the accent line draws over it on hover. No boxed or ruled buttons.
-- **Next case study**: a full-width link under a rule: `text-caption` muted label, then the title in `font-display text-title`, turning `primary-text` on hover.
+- **More case studies**: at the end of every case study, under a rule and an `.editorial-label`, the next two stories (wrapping) as full gallery cards (`CaseStudyCard`), two columns on desktop.
 - **Case-study card**: media well (`bg-muted`) + caption row (title, draft badge, lifecycle and year). The whole card is one link with `data-cursor="view"`.
 - **About**: no eyebrow, no visible title (an `sr-only` h1), no portrait. It opens straight on the intro paragraph.
 - **Definition list**: `text-caption` muted term above a `text-small` value, separated from the title by one rule.
@@ -180,7 +180,7 @@ A static SVG noise tile painted into the `body` background (multiply-dark on lig
 
 - Tokens and shared classes: `frontend/app/globals.css` (`:root`, `.dark`, `@theme`, the "Polish layer" section).
 - Layout and rails: `app/[locale]/(website)/layout.tsx`, `components/header.tsx`, `components/header.module.css`.
-- Gallery: `components/portfolio/gallery.tsx`.
+- Gallery: `components/portfolio/gallery.tsx`, cards in `components/portfolio/case-study-card.tsx`.
 - Effects: `components/portfolio/blend-cursor.tsx`, `components/portfolio/lens-image.tsx`.
 - Draft placeholders: `lib/draft-placeholders.ts`.
 

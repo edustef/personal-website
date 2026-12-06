@@ -950,6 +950,13 @@ header.portfolio-header {
   z-index: 40;
   background: transparent;
   border: 0;
+  /* The rails span the full viewport height over the footer; only their
+     own content takes clicks. */
+  pointer-events: none;
+}
+.portfolio-left-rail *,
+.portfolio-right-rail * {
+  pointer-events: auto;
 }
 .portfolio-left-rail {
   left: 0;

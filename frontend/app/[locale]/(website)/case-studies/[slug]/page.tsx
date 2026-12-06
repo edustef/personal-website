@@ -1,3 +1,4 @@
+import { CaseStudyCard } from "@/components/portfolio/case-study-card";
 import { DraftMedia } from "@/components/portfolio/draft-media";
 import { LensImage } from "@/components/portfolio/lens-image";
 import { RegisterStoryNavigation } from "@/components/portfolio/story-navigation";
@@ -63,13 +64,12 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!story) notFound();
   const t = await getTranslations({ locale, namespace: "portfolioSite" });
   const stories = getCaseStudies(locale, true);
-  const next =
-    stories.length > 1
-      ? stories[
-          (stories.findIndex((item) => item.id === story.id) + 1) %
-            stories.length
-        ]
-      : null;
+  // The two stories after this one, wrapping, so every page shows others.
+  const index = stories.findIndex((item) => item.id === story.id);
+  const more = stories
+    .filter((item) => item.id !== story.id)
+    .map((_, offset) => stories[(index + 1 + offset) % stories.length])
+    .slice(0, 2);
   return (
     <article className="editorial-shell pb-block pt-page-top">
       <RegisterStoryNavigation
@@ -149,21 +149,20 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </div>
       </div>
-      {next ? (
-        <Link
-          className="group mt-block block border-t border-border pt-stack-lg focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring"
-          href={{
-            pathname: "/case-studies/[slug]",
-            params: { slug: next.slug },
-          }}
+      {more.length ? (
+        <section
+          aria-labelledby="more-case-studies"
+          className="mt-block border-t border-border pt-stack-lg"
         >
-          <span className="block text-caption text-muted-foreground">
-            {t("next")}
-          </span>
-          <span className="mt-stack-sm block font-display text-title transition-colors duration-200 group-hover:text-primary-text">
-            {next.title}
-          </span>
-        </Link>
+          <h2 id="more-case-studies" className="editorial-label">
+            {t("moreCaseStudies")}
+          </h2>
+          <div className="mt-stack-lg grid gap-x-8 gap-y-gallery-row min-[1025px]:grid-cols-2">
+            {more.map((item) => (
+              <CaseStudyCard key={item.id} story={item} locale={locale} />
+            ))}
+          </div>
+        </section>
       ) : null}
     </article>
   );
