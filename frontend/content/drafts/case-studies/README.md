@@ -8,4 +8,4 @@ These drafts appear on the homepage and story routes only in development preview
 
 Before moving a draft to `content/portfolio/{locale}/`, select and register real media, add `imageId` and `imageAlt`, confirm the personal role and lifecycle, review claims and translations, and validate it against `caseStudySchema`. Keep it draft until facts, media, and evidence are approved. Internal source references and editorial review notes must not be rendered publicly.
 
-Tracking: Personal Website EDU-199 (collection preparation), followed by EDU-198 (approved story integration). No new implementation backlog is created.
+Tracking: [#12](https://github.com/edustef/personal-website/issues/12).

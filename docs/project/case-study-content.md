@@ -13,7 +13,7 @@ Required fields are defined by `caseStudySchema` in `frontend/lib/case-study-con
 - Unknown media, invalid published fields, duplicate story identities/slugs/section anchors and placeholder published copy fail with useful validation errors.
 - Missing translations do not produce fake alternates or silently translated narratives.
 
-Use the development-only bilingual fixture as a format example, not as approved client content. The production gallery remains empty until real approved stories are supplied and integrated in EDU-198/199/196. Do not mark final content acceptance complete because the preview journey works.
+Use `frontend/content/templates/case-study.{en,ro}.mdx` and the development-only fixture as format examples, not as approved client content. The production gallery stays empty until real approved stories are published; that work is tracked in [#12](https://github.com/edustef/personal-website/issues/12). A working preview does not mean the content is approved.
 
 ## Appearance
 

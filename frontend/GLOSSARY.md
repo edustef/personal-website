@@ -16,4 +16,4 @@ _Avoid_: A service-sales landing page or a fixed three-project requirement.
 The primary page for Eduard's background, employment history, experience, and résumé access.
 
 **Supporting destination**:
-A retained blog, public booking experience, privacy policy, or résumé download that supports the portfolio without becoming a primary portfolio section.
+The privacy policy or résumé download, which support the portfolio that supports the portfolio without becoming a primary portfolio section.
