@@ -11,10 +11,10 @@ export const SHOW_COOKIE_BANNER_EVENT = "show-cookie-banner";
 const COOKIE_CONSENT_KEY = "cookie-consent-choice-made";
 
 /**
- * The cookie notice, built like the footer: a full-width strip on the page
- * background under one hairline rule, a text-small sentence on the left and
- * footer-style links on the right. Preferences open a second row below with
- * native checkboxes.
+ * The cookie notice: a small card floating over the bottom of the page
+ * (bottom right on desktop, full width with a margin on phones). A hairline
+ * border on the raised surface, one sentence and plain text links.
+ * Preferences grow open inside the card with native checkboxes.
  */
 export function CookieBanner() {
   const t = useTranslations("cookieBanner");
@@ -90,8 +90,6 @@ export function CookieBanner() {
     closed: { opacity: 0, y: reduceMotion ? 0 : -6 },
   };
 
-  // Built like the footer, the site's other strip of small print and links:
-  // a hairline rule, a text-small sentence, footer-style links.
   const link =
     "inline-flex min-h-11 items-center transition-colors duration-200 hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
@@ -100,66 +98,28 @@ export function CookieBanner() {
       {isVisible && (
         <motion.aside
           aria-labelledby="cookie-banner-text"
-          initial={{ y: reduceMotion ? 0 : "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: reduceMotion ? 0 : "100%" }}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
           transition={{ duration: reduceMotion ? 0 : 0.42, ease }}
-          className="fixed inset-x-0 bottom-0 z-[9999] max-h-[100svh] overflow-y-auto border-t border-border bg-background text-small"
+          className="fixed inset-x-3 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[9999] max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[2px] border border-border bg-card text-body sm:inset-x-auto sm:text-small sm:right-6 sm:bottom-6 sm:w-[24rem]"
         >
-          <div className="flex flex-col justify-between gap-x-6 px-5 py-2 sm:px-8 lg:flex-row lg:items-center">
-            <p id="cookie-banner-text" className="py-2.5 text-muted-foreground">
+          <div className="px-6 pt-6 sm:px-6 sm:pt-5">
+            <p
+              id="cookie-banner-text"
+              className="text-muted-foreground leading-relaxed"
+            >
               {t.rich("description", {
                 link: (chunks) => (
-                  <Link href="/privacy-policy" className="inline-link">
+                  <Link
+                    href="/privacy-policy"
+                    className="inline-link inline-link-ruled"
+                  >
                     {chunks}
                   </Link>
                 ),
               })}
             </p>
-            <div className="flex shrink-0 flex-wrap gap-x-6">
-              {isExpanded ? (
-                <>
-                  <button
-                    type="button"
-                    className={link}
-                    onClick={() => decide(trackingConsent)}
-                  >
-                    {t("save")}
-                  </button>
-                  <button
-                    type="button"
-                    className={`${link} text-muted-foreground`}
-                    onClick={() => setIsExpanded(false)}
-                  >
-                    {t("back")}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className={link}
-                    onClick={() => decide(true)}
-                  >
-                    {t("accept")}
-                  </button>
-                  <button
-                    type="button"
-                    className={link}
-                    onClick={() => decide(false)}
-                  >
-                    {t("reject")}
-                  </button>
-                  <button
-                    type="button"
-                    className={`${link} text-muted-foreground`}
-                    onClick={() => setIsExpanded(true)}
-                  >
-                    {t("manage")}
-                  </button>
-                </>
-              )}
-            </div>
           </div>
 
           <AnimatePresence initial={false}>
@@ -172,51 +132,101 @@ export function CookieBanner() {
                 variants={grow}
                 className="overflow-hidden"
               >
-                <div className="flex flex-col gap-x-10 border-t border-border px-5 py-2 text-caption text-muted-foreground sm:flex-row sm:px-8">
-                  <motion.p
-                    variants={row}
-                    className="flex min-h-11 items-center gap-2"
-                  >
-                    <input
-                      type="checkbox"
-                      checked
-                      disabled
-                      aria-describedby="cookie-essential-note"
-                      className="size-4 accent-primary"
-                      id="cookie-essential"
-                    />
-                    <label htmlFor="cookie-essential">
-                      {t("essential.title")}
-                    </label>
-                    <span id="cookie-essential-note">
-                      · {t("essential.description")}
+                <div className="mx-6 mt-5 mb-2 flex flex-col gap-4">
+                  <motion.div variants={row} className="flex gap-3">
+                    <span className="flex h-[1lh] shrink-0 items-center">
+                      <input
+                        type="checkbox"
+                        checked
+                        disabled
+                        aria-describedby="cookie-essential-note"
+                        className="check"
+                        id="cookie-essential"
+                      />
                     </span>
-                  </motion.p>
-                  <motion.p
-                    variants={row}
-                    className="flex min-h-11 items-center gap-2"
-                  >
-                    <input
-                      type="checkbox"
-                      id="cookie-analytics"
-                      checked={trackingConsent}
-                      onChange={(event) =>
-                        setTrackingConsent(event.target.checked)
-                      }
-                      className="size-4 cursor-pointer accent-primary"
-                    />
-                    <label
-                      htmlFor="cookie-analytics"
-                      className="cursor-pointer text-foreground"
-                    >
-                      {t("optional.title")}
-                    </label>
-                    <span>· {t("optional.description")}</span>
-                  </motion.p>
+                    <div className="flex flex-col gap-1">
+                      <label htmlFor="cookie-essential">
+                        {t("essential.title")}
+                      </label>
+                      <span
+                        id="cookie-essential-note"
+                        className="text-caption text-muted-foreground"
+                      >
+                        {t("essential.description")}
+                      </span>
+                    </div>
+                  </motion.div>
+                  <motion.div variants={row} className="flex gap-3">
+                    <span className="flex h-[1lh] shrink-0 items-center">
+                      <input
+                        type="checkbox"
+                        id="cookie-analytics"
+                        checked={trackingConsent}
+                        aria-describedby="cookie-analytics-note"
+                        onChange={(event) =>
+                          setTrackingConsent(event.target.checked)
+                        }
+                        className="check"
+                      />
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        htmlFor="cookie-analytics"
+                        className="cursor-pointer"
+                      >
+                        {t("optional.title")}
+                      </label>
+                      <span
+                        id="cookie-analytics-note"
+                        className="text-caption text-muted-foreground"
+                      >
+                        {t("optional.description")}
+                      </span>
+                    </div>
+                  </motion.div>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* The secondary action sits on the left, the decisions on the right. */}
+          <div className="flex items-center justify-between gap-x-6 px-6 pt-3 pb-3">
+            <button
+              type="button"
+              className={`${link} text-muted-foreground`}
+              onClick={() => setIsExpanded(!isExpanded)}
+            >
+              {isExpanded ? t("back") : t("manage")}
+            </button>
+            <div className="flex gap-x-6">
+              {isExpanded ? (
+                <button
+                  type="button"
+                  className={link}
+                  onClick={() => decide(trackingConsent)}
+                >
+                  {t("save")}
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className={link}
+                    onClick={() => decide(false)}
+                  >
+                    {t("reject")}
+                  </button>
+                  <button
+                    type="button"
+                    className={link}
+                    onClick={() => decide(true)}
+                  >
+                    {t("accept")}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
         </motion.aside>
       )}
     </AnimatePresence>

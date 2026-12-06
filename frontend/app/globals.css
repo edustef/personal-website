@@ -943,8 +943,9 @@ header.portfolio-header {
   background: transparent;
   backdrop-filter: none;
 }
-/* Inline text switch: "EN / RO" in the header. The chosen option carries the side nav's oxblood square; the others
-   warm to the accent on hover. */
+/* Inline text switch: "EN / RO" in the header. The chosen option takes the
+   accent and the accent line, like the current page in the nav; the others
+   darken on hover. */
 .inline-switch {
   display: flex;
   align-items: center;
@@ -963,31 +964,75 @@ header.portfolio-header {
   transition: color 160ms;
 }
 .inline-switch-option:is([aria-current="true"], [aria-pressed="true"]) {
-  color: var(--foreground);
-}
-.inline-switch-option:is([aria-current="true"], [aria-pressed="true"])::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: .375rem;
-  width: 5px;
-  height: 5px;
-  background: var(--primary);
-  translate: -50% 0;
+  color: var(--primary-text);
 }
 .inline-switch-option[aria-disabled="true"] {
   opacity: .4;
 }
 :is(a, button[aria-pressed="false"]).inline-switch-option:hover {
-  color: var(--primary);
+  color: var(--foreground);
 }
 :is(a, button).inline-switch-option:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+/* Checkbox: a hairline square on the surface when off, filled with the
+   accent and a check when on. Replaces the platform control, whose unchecked
+   fill is near-black in dark mode. */
+.check {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent center / 0.75rem no-repeat;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) ease-out,
+    border-color var(--duration-hover) ease-out;
+}
+/* Hover only where there is a pointer: on touch it sticks after a tap. */
+@media (hover: hover) {
+  .check:not(:checked, :disabled):hover {
+    border-color: var(--muted-foreground);
+  }
+}
+.check:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='M2.5 6.25 5 8.5l4.5-5'/%3E%3C/svg%3E");
+}
+.dark .check:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231c1b19' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='M2.5 6.25 5 8.5l4.5-5'/%3E%3C/svg%3E");
+}
+.check:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.check:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 .inline-switch-divider {
   color: var(--border);
   user-select: none;
+}
+/* Current item in the nav and the language switch: an accent line under
+   the label (components/active-rule.tsx), which slides to the next item. */
+.active-rule-label {
+  position: relative;
+}
+.active-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3125rem;
+  height: 1px;
+  background: currentColor;
+  pointer-events: none;
 }
 .portfolio-left-rail,
 .portfolio-right-rail {
