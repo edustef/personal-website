@@ -15,7 +15,7 @@ Order of authority when sources disagree:
 
 - Calm, exact, personal. An editorial page more than a product UI.
 - Density low: one idea per block, generous space, no filler.
-- Colour comes mostly from the work. The interface is paper, ink and one oxblood accent.
+- Colour comes mostly from the work. The interface is paper, warm ink and one brick-red accent. Ink is never near-black.
 - Motion is small and responsive. It confirms interaction; it never decorates.
 - Square shapes. 0–2px radii for UI. No pills, glass or glow.
 
@@ -31,10 +31,10 @@ All colours are tokens in `globals.css`. Use semantic tokens (`background`, `for
 | Raised surface | `--surface-raised` | `#ffffff` |
 | Sunken / media well | `--muted` | `#f0efeb` |
 | Rule | `--border` | `#dddcd5` |
-| Text | `--foreground` | `#140700` |
+| Text | `--foreground` | warm ink `#2a2521` (14.3:1) |
 | Secondary text | `--muted-foreground` | `#5e5855` (6.6:1) |
-| Accent (text and fill) | `--primary`, `--primary-text` | oxblood `#9e2f1f` (6.9:1) |
-| Text on accent fill | `--primary-foreground` | `#ffffff` (7.3:1) |
+| Accent (text and fill) | `--primary`, `--primary-text` | brick `#c0391b` (5.1:1) |
+| Text on accent fill | `--primary-foreground` | `#ffffff` (5.5:1) |
 
 ### Dark — warm graphite
 
@@ -54,7 +54,7 @@ Dark mode is lifted, not black: three warm steps (background → raised → sunk
 
 ### Rules
 
-- One accent. Oxblood marks the active nav item, link hover, the card arrow, focus rings and the privacy note rule.
+- One accent. It marks the active nav item, link hover, focus rings and the privacy note rule. The light value is bright enough to read as colour next to ink, not as a second dark tone.
 - Accent text always uses `text-primary-text`; both theme values pass WCAG AA for body text.
 - Do not encode meaning by colour alone: active nav also has a marker, links also underline.
 - No gradients in the interface. Gradients only appear inside project imagery.
@@ -116,8 +116,10 @@ Use them as Tailwind spacing (`pt-page-top`, `mt-block`, `gap-stack`, …). Smal
 
 - **Nav link** (`.portfolio-nav-link`): `text-small`, muted; hover → foreground; active → `primary-text` with a 5px square marker.
 - **Inline link** (`.inline-link`): for links inside sentences. Underline draws in from the left (350ms, `ease-out-expo`), colour shifts to `primary-text`.
-- **Text link** (`.editorial-text-link`): standalone action (résumé, back, next case study). 44px tall, 1px rule, rises 2px on hover.
-- **Case-study card**: media well (`bg-muted`) + caption row (title, draft badge, lifecycle and year). A small ↗ fades in on hover and focus. The whole card is one link with `data-cursor="view"`.
+- **Standalone links** (résumé, back to case studies) are `.inline-link .inline-link-ruled` text in `text-small`: a faint resting rule, the accent line draws over it on hover. No boxed or ruled buttons.
+- **Next case study**: a full-width link under a rule: `text-caption` muted label, then the title in `font-display text-title`, turning `primary-text` on hover.
+- **Case-study card**: media well (`bg-muted`) + caption row (title, draft badge, lifecycle and year). The whole card is one link with `data-cursor="view"`.
+- **About**: no eyebrow, no visible title (an `sr-only` h1), no portrait. It opens straight on the intro paragraph.
 - **Definition list**: `text-caption` muted term above a `text-small` value, separated from the title by one rule.
 - **Footer**: email in `text-heading` as an inline link; résumé and socials in `text-small`; legal row in `text-caption`.
 - **Focus**: 2px `ring` (accent) outline, 4–8px offset, on every interactive element.
@@ -184,6 +186,7 @@ A static SVG noise tile painted into the `body` background (multiply-dark on lig
 
 ## 12. Banned patterns
 
+- Arrows of any kind (↗ → ← or arrow icons) on links, buttons, cards or breadcrumbs.
 - Generic card rows, pills, glassmorphism, glows, gradient text, decorative gradients.
 - Additional accent colours, neon, or cool-grey dark surfaces.
 - Trailing or lagging cursors, cursor trails, magnetic buttons.

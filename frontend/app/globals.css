@@ -11,7 +11,7 @@
   --palette-black: #000;
   --palette-white: #fff;
   --palette-off-white: #f8f8f7;
-  --palette-off-black: #140700;
+  --palette-off-black: #2a2521;
   --palette-mid-white: #d0d0c8;
   --palette-mid-black: #5e5855;
   --palette-grey-10: #1d1d1d;
@@ -19,10 +19,10 @@
   --palette-grey-60: #7a7a7a;
   --palette-grey-80: #ccc;
   --palette-grey-97: #f7f7f7;
-  /* Accent: oxblood. Light value is for text and fills on paper (6.9:1 on
+  /* Accent: brick red. Light value is for text and fills on paper (5.1:1 on
      --background); the dark value is for text and fills on warm graphite
      (7.5:1). Both pass WCAG AA for body text. */
-  --palette-oxblood: #9e2f1f;
+  --palette-oxblood: #c0391b;
   --palette-oxblood-light: #f19378;
   /* Warm graphite dark surfaces: background → raised → sunken. */
   --palette-graphite-900: #1c1b19;
@@ -1172,6 +1172,19 @@ header.portfolio-header {
 .inline-link:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
+}
+/* Standalone link (résumé, back): a faint resting rule, the accent line
+   draws over it on hover. */
+.inline-link-ruled {
+  padding-bottom: 0.125rem;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--border), var(--border));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+}
+.inline-link-ruled:hover {
+  background-size: 100% 1px, 100% 1px;
 }
 
 /* Paper grain: a static noise tile painted into the page background. No JS,

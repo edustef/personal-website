@@ -1,4 +1,5 @@
 import { DraftMedia } from "@/components/portfolio/draft-media";
+import { LensImage } from "@/components/portfolio/lens-image";
 import { RegisterStoryNavigation } from "@/components/portfolio/story-navigation";
 import { Link, getPathname } from "@/i18n/navigation";
 import {
@@ -9,7 +10,6 @@ import {
 import { getBaseUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LensImage } from "@/components/portfolio/lens-image";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -43,14 +43,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: story.title,
       description: story.description,
       url: url(locale, slug),
-      images: story.images ? [
-        {
-          url: story.images.desktop.src,
-          width: story.images.desktop.width,
-          height: story.images.desktop.height,
-          alt: story.imageAlt,
-        },
-      ] : [],
+      images: story.images
+        ? [
+            {
+              url: story.images.desktop.src,
+              width: story.images.desktop.width,
+              height: story.images.desktop.height,
+              alt: story.imageAlt,
+            },
+          ]
+        : [],
     },
   };
 }
@@ -77,7 +79,13 @@ export default async function CaseStudyPage({ params }: Props) {
           sections: story.sections.map(({ id, title }) => ({ id, title })),
         }}
       />
-      {story.preview ? <p className="mb-stack text-caption text-muted-foreground">{locale === "ro" ? "Schiță locală — conținut în curs de revizuire" : "Local draft — content under review"}</p> : null}
+      {story.preview ? (
+        <p className="mb-stack text-caption text-muted-foreground">
+          {locale === "ro"
+            ? "Schiță locală — conținut în curs de revizuire"
+            : "Local draft — content under review"}
+        </p>
+      ) : null}
       <header className="pb-stack-lg">
         <p className="editorial-label text-muted-foreground">
           {t(`context.${story.context}`)} / {t(`lifecycle.${story.lifecycle}`)}
@@ -98,7 +106,9 @@ export default async function CaseStudyPage({ params }: Props) {
             <dd className="mt-1 text-small tabular-nums">{story.year}</dd>
           </div>
           <div>
-            <dt className="text-caption text-muted-foreground">{t("builtWith")}</dt>
+            <dt className="text-caption text-muted-foreground">
+              {t("builtWith")}
+            </dt>
             <dd className="mt-1 text-small">
               {story.technologies.join(" · ")}
             </dd>
@@ -106,15 +116,19 @@ export default async function CaseStudyPage({ params }: Props) {
         </dl>
       </header>
       <div className="group relative aspect-[1.6/1] overflow-hidden bg-muted">
-        {story.images ? <LensImage
-          src={story.images.desktop}
-          alt={story.placeholderMedia ? "" : (story.imageAlt ?? story.title)}
-          fill
-          priority
-          placeholder="blur"
-          sizes="(min-width: 1440px) 1344px, 94vw"
-          className="object-cover object-top"
-        /> : <DraftMedia title={story.title} locale={locale} />}
+        {story.images ? (
+          <LensImage
+            src={story.images.desktop}
+            alt={story.placeholderMedia ? "" : (story.imageAlt ?? story.title)}
+            fill
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1440px) 1344px, 94vw"
+            className="object-cover object-top"
+          />
+        ) : (
+          <DraftMedia title={story.title} locale={locale} />
+        )}
       </div>
       <div className="mt-block">
         <div className="space-y-block">
@@ -137,13 +151,18 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
       {next ? (
         <Link
-          className="editorial-text-link mt-block"
+          className="group mt-block block border-t border-border pt-stack-lg focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring"
           href={{
             pathname: "/case-studies/[slug]",
             params: { slug: next.slug },
           }}
         >
-          {t("next")}: {next.title} →
+          <span className="block text-caption text-muted-foreground">
+            {t("next")}
+          </span>
+          <span className="mt-stack-sm block font-display text-title transition-colors duration-200 group-hover:text-primary-text">
+            {next.title}
+          </span>
         </Link>
       ) : null}
     </article>

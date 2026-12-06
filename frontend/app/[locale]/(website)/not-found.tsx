@@ -8,9 +8,14 @@ export default async function NotFound() {
       <h1 className="mt-stack text-balance text-display">
         {t("notFoundTitle")}
       </h1>
-      <p className="mt-stack max-w-measure text-lead text-muted-foreground">{t("notFoundNote")}</p>
-      <Link className="editorial-text-link mt-stack-lg" href="/">
-        ← {t("back")}
+      <p className="mt-stack max-w-measure text-lead text-muted-foreground">
+        {t("notFoundNote")}
+      </p>
+      <Link
+        className="inline-link inline-link-ruled mt-stack-lg inline-block text-small"
+        href="/"
+      >
+        {t("back")}
       </Link>
     </section>
   );

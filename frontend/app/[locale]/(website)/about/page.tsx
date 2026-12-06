@@ -1,9 +1,7 @@
-import portrait from "@/assets/images/me-transparent.png";
 import { jobs } from "@/lib/data/jobs";
 import { getLocalizedAlternates, getLocalizedUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -24,37 +22,20 @@ export default async function AboutPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "portfolioSite" });
   return (
     <div className="editorial-shell pb-block pt-page-top">
-      <div className="grid items-start gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
-        <div>
-          <p className="editorial-label text-muted-foreground">{t("about")}</p>
-          <h1 className="mt-stack max-w-[18ch] text-balance text-display">
-            {t("aboutTitle")}
-          </h1>
-          <p className="mt-stack-lg max-w-measure text-lead text-muted-foreground">
-            {t("aboutIntro")}
-          </p>
-          <p className="mt-stack max-w-measure text-body text-muted-foreground">
-            {t("aboutNote")}
-          </p>
-          <a
-            className="editorial-text-link mt-stack-lg"
-            href="/files/eduard-stefan-resume.pdf"
-            download
-          >
-            {t("resume")} ↗
-          </a>
-        </div>
-        <div className="relative aspect-[4/5] max-h-[32rem] overflow-hidden bg-muted/50">
-          <Image
-            src={portrait}
-            alt="Eduard Stefan"
-            fill
-            sizes="(min-width: 1024px) 35vw, 90vw"
-            className="object-contain object-bottom"
-            priority
-          />
-        </div>
-      </div>
+      <h1 className="sr-only">{t("about")}</h1>
+      <p className="max-w-measure text-pretty text-lead">{t("aboutIntro")}</p>
+      <p className="mt-stack max-w-measure text-pretty text-body text-muted-foreground">
+        {t("aboutNote")}
+      </p>
+      <p className="mt-stack-lg text-small">
+        <a
+          className="inline-link inline-link-ruled"
+          href="/files/eduard-stefan-resume.pdf"
+          download
+        >
+          {t("resume")}
+        </a>
+      </p>
       <section
         className="mt-block border-t border-border pt-stack-lg"
         aria-labelledby="experience"

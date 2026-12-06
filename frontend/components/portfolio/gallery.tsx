@@ -1,7 +1,7 @@
-import { DraftMedia } from "./draft-media";
 import { Link } from "@/i18n/navigation";
 import { getCaseStudies } from "@/lib/case-studies";
 import { getTranslations } from "next-intl/server";
+import { DraftMedia } from "./draft-media";
 import { LensImage } from "./lens-image";
 
 export async function CaseStudyGallery({ locale }: { locale: string }) {
@@ -38,7 +38,11 @@ export async function CaseStudyGallery({ locale }: { locale: string }) {
                   {story.images ? (
                     <LensImage
                       src={story.images.desktop}
-                      alt={story.placeholderMedia ? "" : (story.imageAlt ?? story.title)}
+                      alt={
+                        story.placeholderMedia
+                          ? ""
+                          : (story.imageAlt ?? story.title)
+                      }
                       fill
                       placeholder="blur"
                       sizes="(min-width: 1440px) 650px, (min-width: 1025px) 46vw, 92vw"
@@ -61,12 +65,6 @@ export async function CaseStudyGallery({ locale }: { locale: string }) {
                   <p className="text-muted-foreground">
                     {t(`lifecycle.${story.lifecycle}`)} {story.year}
                   </p>
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto self-center text-primary-text opacity-0 transition-[opacity,transform] duration-300 ease-out-expo motion-safe:-translate-x-1 motion-safe:translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:opacity-100"
-                  >
-                    ↗
-                  </span>
                 </div>
               </Link>
             </article>

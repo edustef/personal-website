@@ -1,16 +1,15 @@
 "use client";
 
-import { ModeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import {
   useActiveStorySection,
   useStoryNavigation,
 } from "@/components/portfolio/story-navigation";
+import { ModeToggle } from "@/components/theme-toggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import styles from "./header.module.css";
-import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
+import styles from "./header.module.css";
 
 type HeaderProps = { className?: string; languageToggle?: React.ReactNode };
 export function Header({ className, languageToggle }: HeaderProps) {
@@ -50,12 +49,6 @@ export function Header({ className, languageToggle }: HeaderProps) {
               href={{ pathname: "/", hash: `case-${story.id}` }}
               className="portfolio-name"
             >
-              <ArrowLeft
-                aria-hidden="true"
-                size={14}
-                strokeWidth={1.5}
-                className="mr-1.5 inline-block align-[-2px]"
-              />
               {t("caseStudies")}
             </Link>
             <span aria-hidden="true" className="text-muted-foreground/50">
@@ -91,7 +84,9 @@ export function Header({ className, languageToggle }: HeaderProps) {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                aria-current={activeSection === section.id ? "location" : undefined}
+                aria-current={
+                  activeSection === section.id ? "location" : undefined
+                }
                 className={cn(
                   "portfolio-nav-link",
                   activeSection === section.id && "is-active"
