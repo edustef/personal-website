@@ -30,18 +30,18 @@ export default async function Page({ params }: Props) {
     <div id="portfolio-top" className="editorial-shell scroll-mt-40">
       <section
         aria-labelledby="portfolio-intro"
-        className="portfolio-intro pb-16 pt-16 sm:pb-20 sm:pt-20"
+        className="portfolio-intro pb-block pt-page-top"
       >
         <h1
           id="portfolio-intro"
-          className="text-[clamp(2rem,3.6vw,3.75rem)] max-w-none text-balance font-normal leading-[1.02] tracking-[-0.055em]"
+          className="text-balance text-display"
         >
           {t("introStart")}{" "}
           <span className="text-muted-foreground">{t("introEnd")}</span>
         </h1>
-        <div className="mt-10 grid w-full gap-7 text-sm sm:grid-cols-2 sm:gap-12">
+        <div className="mt-stack-lg grid w-full gap-stack text-small sm:grid-cols-2 sm:gap-12">
           <div>
-            <p className="portfolio-meta-label mb-2 text-xs">
+            <p className="portfolio-meta-label mb-1 text-caption">
               {t("currently")}
             </p>
             <p>
@@ -51,7 +51,7 @@ export default async function Page({ params }: Props) {
                     href="https://www.agilefreaks.com/"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="inline-link"
                   >
                     {chunks}
                   </a>
@@ -60,7 +60,7 @@ export default async function Page({ params }: Props) {
             </p>
           </div>
           <div>
-            <p className="portfolio-meta-label mb-2 text-xs">
+            <p className="portfolio-meta-label mb-1 text-caption">
               {t("previously")}
             </p>
             <p>
@@ -70,7 +70,7 @@ export default async function Page({ params }: Props) {
                     href="https://swissborg.com/"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="inline-link"
                   >
                     {chunks}
                   </a>
@@ -80,7 +80,7 @@ export default async function Page({ params }: Props) {
                     href="https://www.cosentino.com/usa/"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="inline-link"
                   >
                     {chunks}
                   </a>

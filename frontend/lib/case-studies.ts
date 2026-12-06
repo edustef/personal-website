@@ -1,6 +1,7 @@
 import path from "node:path";
 import { cache } from "react";
 import { readCaseStudies } from "./case-study-content";
+import { getDraftPlaceholder } from "./draft-placeholders";
 import { getProjectImages } from "./portfolio-images";
 
 export const getCaseStudies = cache((locale: string, preview = false) => {
@@ -12,7 +13,9 @@ export const getCaseStudies = cache((locale: string, preview = false) => {
   }).map((story) => {
     const images = story.imageId ? getProjectImages(story.imageId) : null;
     if (!images && !story.preview) throw new Error(`Missing media for ${story.id}`);
-    return { ...story, images };
+    // Drafts without media get illustrative placeholder art in preview only.
+    const placeholder = !images && story.preview ? getDraftPlaceholder(story.id) : null;
+    return { ...story, images: images ?? placeholder, placeholderMedia: Boolean(placeholder) };
   });
 });
 export type CaseStudy = ReturnType<typeof getCaseStudies>[number];

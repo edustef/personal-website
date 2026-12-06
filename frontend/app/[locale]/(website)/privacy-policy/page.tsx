@@ -38,99 +38,99 @@ export default async function PrivacyPolicyPage(props: Props) {
   const t = await getTranslations({ locale, namespace: "privacyPolicy" });
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-16 md:px-6 md:py-24">
-      <article className="prose prose-invert max-w-none">
-        <h1 className="mb-8 text-2xl font-bold text-balance">{t("title")}</h1>
-        <p className="text-muted-foreground mb-8">{t("lastUpdated")}</p>
-        <aside className="mb-10 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+    <div className="editorial-shell pb-block pt-page-top">
+      <article className="max-w-measure">
+        <h1 className="text-balance text-display">{t("title")}</h1>
+        <p className="mt-stack text-caption text-muted-foreground">{t("lastUpdated")}</p>
+        <aside className="mt-stack-lg border-l-2 border-primary pl-4 text-small text-muted-foreground">
           {t("reviewNotice")}
         </aside>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.introduction.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.introduction.content")}
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.dataController.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.dataController.content")}
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.dataCollected.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.dataCollected.intro")}
           </p>
-          <ul className="mb-4 list-disc pl-6">
-            <li className="mb-2">{t("sections.dataCollected.items.email")}</li>
-            <li className="mb-2">
+          <ul className="mb-stack-sm list-disc space-y-2 pl-5 marker:text-muted-foreground">
+            <li>{t("sections.dataCollected.items.email")}</li>
+            <li>
               {t("sections.dataCollected.items.message")}
             </li>
-            <li className="mb-2">
+            <li>
               {t("sections.dataCollected.items.technicalInfo")}
             </li>
           </ul>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.purpose.title")}
           </h2>
-          <p className="mb-4 text-pretty">{t("sections.purpose.intro")}</p>
-          <ul className="mb-4 list-disc pl-6">
-            <li className="mb-2">
+          <p className="mb-stack-sm text-pretty">{t("sections.purpose.intro")}</p>
+          <ul className="mb-stack-sm list-disc space-y-2 pl-5 marker:text-muted-foreground">
+            <li>
               {t("sections.purpose.items.communication")}
             </li>
-            <li className="mb-2">{t("sections.purpose.items.analytics")}</li>
+            <li>{t("sections.purpose.items.analytics")}</li>
           </ul>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.legalBasis.title")}
           </h2>
-          <p className="mb-4 text-pretty">{t("sections.legalBasis.content")}</p>
+          <p className="mb-stack-sm text-pretty">{t("sections.legalBasis.content")}</p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.dataRetention.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.dataRetention.content")}
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.yourRights.title")}
           </h2>
-          <p className="mb-4 text-pretty">{t("sections.yourRights.intro")}</p>
-          <ul className="mb-4 list-disc pl-6">
-            <li className="mb-2">{t("sections.yourRights.items.access")}</li>
-            <li className="mb-2">
+          <p className="mb-stack-sm text-pretty">{t("sections.yourRights.intro")}</p>
+          <ul className="mb-stack-sm list-disc space-y-2 pl-5 marker:text-muted-foreground">
+            <li>{t("sections.yourRights.items.access")}</li>
+            <li>
               {t("sections.yourRights.items.rectification")}
             </li>
-            <li className="mb-2">{t("sections.yourRights.items.erasure")}</li>
-            <li className="mb-2">
+            <li>{t("sections.yourRights.items.erasure")}</li>
+            <li>
               {t("sections.yourRights.items.restriction")}
             </li>
-            <li className="mb-2">
+            <li>
               {t("sections.yourRights.items.dataPortability")}
             </li>
-            <li className="mb-2">{t("sections.yourRights.items.object")}</li>
+            <li>{t("sections.yourRights.items.object")}</li>
           </ul>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {
               t("sections.yourRights.contact").split(
                 "contact@eduardstefan.dev"
@@ -138,7 +138,7 @@ export default async function PrivacyPolicyPage(props: Props) {
             }
             <a
               href="mailto:contact@eduardstefan.dev"
-              className="text-primary hover:text-foreground"
+              className="inline-link text-primary-text"
             >
               contact@eduardstefan.dev
             </a>
@@ -150,38 +150,38 @@ export default async function PrivacyPolicyPage(props: Props) {
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.analytics.title")}
           </h2>
-          <p className="mb-4 text-pretty">{t("sections.analytics.content")}</p>
+          <p className="mb-stack-sm text-pretty">{t("sections.analytics.content")}</p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.dataSecurity.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.dataSecurity.content")}
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.changes.title")}
           </h2>
-          <p className="mb-4 text-pretty">{t("sections.changes.content")}</p>
+          <p className="mb-stack-sm text-pretty">{t("sections.changes.content")}</p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="mb-4 text-xl font-semibold text-balance">
+        <section className="mt-stack-lg">
+          <h2 className="mb-stack-sm text-balance text-heading">
             {t("sections.contact.title")}
           </h2>
-          <p className="mb-4 text-pretty">
+          <p className="mb-stack-sm text-pretty">
             {t("sections.contact.content").split("contact@eduardstefan.dev")[0]}
             <a
               href="mailto:contact@eduardstefan.dev"
-              className="text-primary hover:text-foreground"
+              className="inline-link text-primary-text"
             >
               contact@eduardstefan.dev
             </a>

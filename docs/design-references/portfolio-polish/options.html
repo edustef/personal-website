@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio polish — options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (swapped live by the control bar) ---------- */
+:root {
+  --bg: #f8f8f7; --raised: #ffffff; --card: #f1f1ef; --border: #d0d0c8;
+  --fg: #140700; --muted: #5e5855; --accent: #ff7600; --accent-text: #ff7600;
+  --rail: clamp(14rem, 20vw, 22rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+  font-family: Manrope, sans-serif; font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+a { color: inherit; text-decoration: none; }
+.rail-l { position: fixed; left: 0; top: 0; width: var(--rail); padding: 2.5rem 2rem; z-index: 5; }
+.rail-r { position: fixed; right: 0; top: 0; padding: 2rem; display: flex; gap: 1.25rem; font-size: .75rem; color: var(--muted); z-index: 5; }
+.name { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.nav { margin-top: 4.5rem; display: flex; flex-direction: column; gap: .35rem; font-size: .875rem; }
+.nav a { color: var(--muted); position: relative; transition: color .16s; }
+.nav a:hover { color: var(--fg); }
+.nav a.active { color: var(--accent-text); }
+.nav a.active::before { content: ""; position: absolute; left: -1rem; top: .62em; width: 5px; height: 5px; background: currentColor; }
+main { margin-inline: var(--rail); padding: 4rem 0 12rem; position: relative; }
+.hero-field { position: absolute; inset: -4rem calc(-1 * var(--rail)) auto; height: 70vh; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s; }
+.hero-field.on { opacity: 1; }
+.hero-field canvas { width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+h1 { font-family: Cardo, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.75rem); line-height: 1.06; letter-spacing: -0.03em; margin: 0; position: relative; }
+h1 span { color: var(--muted); }
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; font-size: .875rem; position: relative; }
+.meta small { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
+.inline-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s var(--ease), color .2s; }
+.inline-link:hover { color: var(--accent-text); background-size: 100% 1px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 2rem; margin-top: 4.5rem; }
+.card { display: block; position: relative; }
+.frame { position: relative; aspect-ratio: 1.5; overflow: hidden; background: var(--card); }
+.frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s var(--ease); }
+.card:hover .frame img.scale { transform: scale(1.025); }
+.frame canvas.gl { opacity: 0; }
+.shader-hover .frame canvas.gl { opacity: 1; }
+.shader-hover .frame img { visibility: hidden; }
+.caption { margin-top: 1rem; display: flex; gap: .75rem; align-items: baseline; font-size: 1rem; }
+.caption .muted { color: var(--muted); }
+.caption .arrow { margin-left: auto; color: var(--accent-text); opacity: 0; transform: translate(-4px, 4px); transition: opacity .25s, transform .35s var(--ease); }
+.card:hover .caption .arrow, .card:focus-visible .caption .arrow { opacity: 1; transform: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.spec { margin-top: 6rem; border-top: 1px solid var(--border); padding-top: 2rem; display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem 2rem; font-size: .875rem; }
+.spec dt { font-family: "DM Mono", monospace; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.spec dd { margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 1.25rem; background: var(--accent); color: var(--on-accent, #fff); font-weight: 600; font-size: .875rem; border-radius: 2px; }
+.swatches { display: flex; gap: .5rem; flex-wrap: wrap; }
+.sw { width: 4.5rem; height: 3rem; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: .25rem .35rem; font-family: "DM Mono", monospace; font-size: .6rem; }
+.ratio { font-family: "DM Mono", monospace; font-size: .75rem; }
+.ratio b { font-weight: 500; }
+.pass { color: var(--fg); } .fail { color: #d03030; }
+
+/* ---------- Grain (static SVG noise, no GPU) ---------- */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity, .06); mix-blend-mode: multiply;
+}
+.dark.grain::after { mix-blend-mode: screen; opacity: var(--grain-opacity-dark, .05);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- Cursor-reactive light ---------- */
+.spot { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--fg) 7%, transparent), transparent 70%); }
+.shader-light .spot { opacity: 1; }
+html:not(.dark) .spot { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%); }
+
+/* ---------- Cursors ---------- */
+.cur { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; display: none; will-change: transform; }
+@media (pointer: fine) {
+  .cursor-dot, .cursor-dot * { cursor: none !important; }
+  .cursor-dot #c-dot { display: block; }
+  .cursor-label #c-label { display: block; }
+  .cursor-ring #c-ring { display: block; }
+}
+#c-dot .b { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; mix-blend-mode: difference;
+  display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease); }
+#c-dot { mix-blend-mode: difference; }
+#c-dot.link .b { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+#c-dot.card .b { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+#c-dot .t { font: 500 .6875rem/1 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #000; opacity: 0; transition: opacity .2s; }
+#c-dot.card .t { opacity: 1; }
+#c-label .b { transform: translate(14px, 14px) scale(.6); opacity: 0; transform-origin: 0 0; transition: opacity .2s, transform .35s var(--ease);
+  background: var(--fg); color: var(--bg); font: 500 .6875rem/1 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; padding: .55rem .7rem; border-radius: 2px; white-space: nowrap; }
+#c-label.card .b { opacity: 1; transform: translate(14px, 14px) scale(1); }
+#c-label .b i { font-style: normal; color: var(--accent-on-fg, var(--accent)); }
+#c-ring .b { position: fixed; left: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--fg); opacity: .35; border-radius: 50%;
+  transition: width .35s var(--ease), height .35s var(--ease), border-radius .35s var(--ease), opacity .25s; }
+#c-ring.snap .b { border-radius: 2px; opacity: .6; border-color: var(--accent); }
+
+/* ---------- Control bar ---------- */
+.bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 200; width: min(1160px, calc(100% - 2rem));
+  background: #111; color: #eee; border-radius: 6px; padding: .75rem .9rem; font: 400 12px/1.3 "DM Mono", monospace;
+  box-shadow: 0 10px 40px rgba(0,0,0,.25); cursor: auto !important; }
+.bar * { cursor: pointer !important; }
+.bar .rows { display: grid; grid-template-columns: 6.5rem 1fr; gap: .45rem .75rem; align-items: center; }
+.bar label.k { color: #8a8a8a; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: .3rem; }
+.seg button { font: inherit; background: #222; color: #ccc; border: 1px solid #333; border-radius: 3px; padding: .3rem .55rem; }
+.seg button[aria-pressed="true"] { background: #f2f2f0; color: #111; border-color: #f2f2f0; }
+.seg button .rec { color: #6fbf73; margin-left: .3rem; }
+.seg button[aria-pressed="true"] .rec { color: #2a7d33; }
+.bar .note { margin-top: .5rem; color: #9a9a9a; font-size: 11px; min-height: 1.3em; }
+.bar .toggle { margin-left: auto; }
+@media (max-width: 900px) { :root { --rail: 0px; } .rail-l, .rail-r { position: absolute; } main { padding: 7rem 1.25rem 22rem; } .gallery, .meta { grid-template-columns: 1fr; } .spec { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
+.rm * { transition-duration: 1ms !important; }
+</style>
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div>
+<aside class="rail-l"><div class="name">Eduard Stefan</div>
+  <nav class="nav"><a class="active" href="#">Case studies</a><a href="#">About</a></nav></aside>
+<div class="rail-r"><a href="#">EN</a><a href="#" id="themeBtn" aria-label="Toggle theme" style="display:grid;place-items:center;width:40px;height:40px;margin-top:-12px;color:var(--fg)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></a></div>
+
+<main>
+  <div class="hero-field" aria-hidden="true"><canvas id="field"></canvas></div>
+  <h1>I build <span>thoughtful digital products.</span></h1>
+  <div class="meta">
+    <div><small>Currently</small>Web developer <a class="inline-link" href="#">@Agile Freaks</a></div>
+    <div><small>Previously</small>Web developer <a class="inline-link" href="#">@SwissBorg</a> and <a class="inline-link" href="#">@Cosentino</a></div>
+  </div>
+
+  <section class="gallery" id="gallery"></section>
+
+  <dl class="spec">
+    <dt>Accent in use</dt>
+    <dd><p style="margin:0 0 1rem;max-width:34rem">Body copy with an <a class="inline-link" style="color:var(--accent-text)" href="#">inline accent link</a> next to normal text, the active nav item, the card arrow and the focus ring. Tab through the page to see focus.</p>
+      <a class="btn" href="#">Download résumé <span>↗</span></a></dd>
+    <dt>Contrast (text)</dt><dd class="ratio" id="ratios"></dd>
+    <dt>Surfaces</dt><dd class="swatches" id="swatches"></dd>
+  </dl>
+</main>
+
+<div class="cur" id="c-dot"><div class="b"><span class="t">View</span></div></div>
+<div class="cur" id="c-label"><div class="b">Read case study <i>→</i></div></div>
+<div class="cur" id="c-ring"><div class="b"></div></div>
+
+<div class="bar" role="region" aria-label="Design options">
+  <div class="rows">
+    <label class="k">Theme</label><div class="seg" data-group="theme"></div>
+    <label class="k">Accent</label><div class="seg" data-group="accent"></div>
+    <label class="k">Dark palette</label><div class="seg" data-group="dark"></div>
+    <label class="k">Cursor</label><div class="seg" data-group="cursor"></div>
+    <label class="k">Shader</label><div class="seg" data-group="shader"></div>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const LIGHT = { bg:'#f8f8f7', raised:'#ffffff', card:'#efefec', border:'#dcdbd5', fg:'#140700', muted:'#5e5855' };
+const DARKS = {
+  current:  { label:'Current', bg:'#140700', raised:'#1d1d1d', card:'#1d1d1d', border:'#4c4c4c', fg:'#f8f8f7', muted:'#d0d0c8',
+              note:'Today: brown-black #140700 with neutral grey #1d1d1d cards. The two undertones fight and the page reads almost black.' },
+  graphite: { label:'Warm graphite', rec:1, bg:'#1c1b19', raised:'#242320', card:'#2a2926', border:'#3a3834', fg:'#ecebe6', muted:'#a9a69d',
+              note:'Lifted to #1c1b19 with three warm steps (bg → raised → card) and a softer #ecebe6 text. Keeps the paper warmth, loses the "black hole".' },
+  slate:    { label:'Neutral slate', bg:'#18181b', raised:'#202023', card:'#27272a', border:'#3a3a3f', fg:'#ededef', muted:'#a1a1aa',
+              note:'Cool neutral, close to Linear/Vercel. Clean, but drifts away from the warm paper of the light theme.' },
+  espresso: { label:'Soft espresso', bg:'#201b18', raised:'#29231f', card:'#2f2925', border:'#423931', fg:'#efe9e2', muted:'#afa59a',
+              note:'Keeps today\'s brown hint, lifted and evened out. Most "editorial", but the brown shows on cheap screens.' },
+};
+const ACCENTS = {
+  orange: { label:'Orange (now)', l:'#ff7600', d:'#ff7600', fillL:'#ff7600', on:'#140700',
+            note:'Today. #ff7600 as text on #f8f8f7 is 2.5:1, which fails WCAG AA. Fine on dark.' },
+  cobalt: { label:'Cobalt ink', rec:1, l:'#2a46c9', d:'#8fa3ff', fillL:'#2a46c9', on:'#ffffff',
+            note:'A deep printer\'s blue. Reads as "link" instantly, pairs well with Cardo, 7:1 on both themes. Precise, not techy-neon.' },
+  oxblood:{ label:'Oxblood', l:'#9e2f1f', d:'#f19378', fillL:'#9e2f1f', on:'#ffffff',
+            note:'Closest relative to the orange, but darker and readable (6.9:1). Warm, bookish, very editorial.' },
+  moss:   { label:'Moss', l:'#2f6a3c', d:'#8ccf93', fillL:'#2f6a3c', on:'#ffffff',
+            note:'Quiet green. Calm and natural; less "signal" than the others, so active states rely more on the marker.' },
+  ink:    { label:'Monochrome', l:'#140700', d:'#ecebe6', fillL:'#140700', on:'#f8f8f7',
+            note:'No colour accent: active = foreground + marker, hover = underline. The most minimal; colour comes only from the work.' },
+};
+const CURSORS = {
+  native: { label:'Native', note:'System cursor only.' },
+  label:  { label:'Native + card label', note:'System cursor everywhere. Over a case-study card a small "Read case study →" tag follows the pointer. Off on touch (pointer: coarse); no trailing lag with reduced motion.' },
+  dot:    { label:'Blend dot', rec:1, note:'Replaces the cursor with a 10px difference-blend dot pinned to the pointer (no lag) that grows on links and becomes a "View" disc on cards. Most "designer" feel, but hides the native cursor.' },
+  ring:   { label:'Snap ring', note:'Thin trailing ring that snaps to the bounds of links and cards. Native cursor stays. Busiest of the three.' },
+};
+const SHADERS = {
+  none:  { label:'None', note:'No effect.' },
+  grain: { label:'Paper grain', rec:1, note:'Static SVG noise at ~5% over the whole page, multiply on light, screen on dark. Zero JS, zero GPU, nothing moves, so reduced motion is a non-issue.' },
+  field: { label:'Intro field', note:'A slow, very low-contrast warm noise field behind the intro only (WebGL, ~0.3ms/frame). Pauses offscreen and when the tab is hidden; reduced motion renders one still frame; no WebGL = nothing.' },
+  hover: { label:'Image hover lens', note:'On card hover, the image bends slightly around the cursor (WebGL displacement). Only runs while hovering; falls back to the current 2.5% scale.' },
+  light: { label:'Cursor light', note:'A soft radial light follows the pointer (CSS only). Accent-tinted on light, warm-white on dark.' },
+  combo: { label:'Grain + hover lens', note:'Recommended pair if you want one moving detail: grain everywhere, lens only on case-study hover.' },
+};
+const state = { theme:'light', accent:'oxblood', dark:'graphite', cursor:'dot', shader:'combo' };
+const groups = { theme:{ light:{label:'Light'}, dark:{label:'Dark'}, rm:{label:'Simulate reduced motion'} }, accent:ACCENTS, dark:DARKS, cursor:CURSORS, shader:SHADERS };
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function hexL(h){ return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0); }
+function cr(a,b){ const x=hexL(a), y=hexL(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+function fmt(r, min=4.5){ return `<b class="${r>=min?'pass':'fail'}">${r.toFixed(1)}:1</b>`; }
+
+function apply(){
+  const root = document.documentElement, dark = state.theme==='dark';
+  root.classList.toggle('dark', dark);
+  root.classList.toggle('rm', reduced);
+  const p = dark ? DARKS[state.dark] : LIGHT, a = ACCENTS[state.accent];
+  const acc = dark ? a.d : a.l;
+  Object.entries({ bg:p.bg, raised:p.raised, card:p.card, border:p.border, fg:p.fg, muted:p.muted, accent: dark ? a.d : a.fillL, 'accent-text': acc, 'on-accent': dark ? p.bg : a.on }).forEach(([k,v])=>root.style.setProperty('--'+k, v));
+  root.style.setProperty('--accent-on-fg', dark ? a.l : a.d);
+  ['cursor-native','cursor-label','cursor-dot','cursor-ring'].forEach(c=>root.classList.remove(c));
+  root.classList.add('cursor-'+state.cursor);
+  const s = state.shader;
+  root.classList.toggle('grain', s==='grain'||s==='combo');
+  root.classList.toggle('shader-hover', (s==='hover'||s==='combo') && glOK);
+  root.classList.toggle('shader-light', s==='light');
+  document.querySelector('.hero-field').classList.toggle('on', s==='field');
+  field.run(s==='field');
+  document.getElementById('ratios').innerHTML =
+    `accent text ${fmt(cr(acc,p.bg))} on bg · ${fmt(cr(acc,p.card))} on card &nbsp;|&nbsp; body ${fmt(cr(p.fg,p.bg),7)} · muted ${fmt(cr(p.muted,p.bg))} · muted on card ${fmt(cr(p.muted,p.card))}` +
+    (dark?'':` &nbsp;|&nbsp; button label ${fmt(cr(a.on,a.fillL))}`);
+  document.getElementById('swatches').innerHTML = ['bg','raised','card','border','muted','fg'].map(k=>`<div class="sw" style="background:${p[k]};color:${k==='fg'||k==='muted'?p.bg:p.muted}">${k}<br>${p[k]}</div>`).join('') +
+    `<div class="sw" style="background:${acc};color:${dark?p.bg:'#fff'}">accent<br>${acc}</div>`;
+  document.querySelectorAll('.seg').forEach(seg=>{
+    const g = seg.dataset.group;
+    seg.querySelectorAll('button').forEach(b=>{
+      const on = g==='theme' ? (b.dataset.v==='rm' ? reduced : state.theme===b.dataset.v) : state[g]===b.dataset.v;
+      b.setAttribute('aria-pressed', on);
+    });
+  });
+  if (!dark && document.querySelector('[data-group="dark"]')) document.querySelector('[data-group="dark"]').style.opacity = .55;
+  else document.querySelector('[data-group="dark"]').style.opacity = 1;
+  cards.forEach(c=>c.redraw && c.redraw());
+}
+function note(t){ document.getElementById('note').textContent = t; }
+document.querySelectorAll('.seg').forEach(seg=>{
+  const g = seg.dataset.group;
+  Object.entries(groups[g]).forEach(([k,v])=>{
+    const b = document.createElement('button'); b.dataset.v = k;
+    b.innerHTML = v.label + (v.rec?'<span class="rec">★</span>':'');
+    b.onclick = ()=>{ if (g==='theme' && k==='rm') reduced = !reduced; else { state[g]=k; if (g==='dark') state.theme='dark'; } apply(); note(v.note || ''); };
+    b.onmouseenter = ()=> v.note && note(v.note);
+    seg.appendChild(b);
+  });
+});
+document.getElementById('themeBtn').onclick = e=>{ e.preventDefault(); state.theme = state.theme==='dark'?'light':'dark'; apply(); };
+
+/* ---------- Mock project imagery (drawn to canvas) ---------- */
+const PROJECTS = [
+  { t:'WaveNote', s:'Shipped 2026', hue:[38,52,70], kind:'wave' },
+  { t:'Tuck', s:'In progress 2026', hue:[210,24,40], kind:'list' },
+  { t:'Sake', s:'Shipped 2025', hue:[14,46,52], kind:'grid' },
+  { t:'Ivana — Psychology website', s:'Shipped 2025', hue:[150,18,46], kind:'site' },
+];
+function hsl(h,s,l){ return `hsl(${h} ${s}% ${l}%)`; }
+function drawMock(p){
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 800; const x = c.getContext('2d');
+  const [h,s,l] = p.hue;
+  const g = x.createLinearGradient(0,0,1200,800); g.addColorStop(0,hsl(h,s,l+8)); g.addColorStop(1,hsl(h,s,l-6));
+  x.fillStyle = g; x.fillRect(0,0,1200,800);
+  // device window
+  x.fillStyle = 'rgba(255,255,255,.94)'; x.shadowColor='rgba(0,0,0,.25)'; x.shadowBlur=60; x.shadowOffsetY=20;
+  const wx=150, wy=130, ww=900, wh=560; x.fillRect(wx,wy,ww,wh); x.shadowColor='transparent';
+  x.fillStyle = hsl(h,10,92); x.fillRect(wx,wy,ww,40);
+  ['#e46','#eb4','#5b6'].forEach((col,i)=>{ x.fillStyle=col; x.beginPath(); x.arc(wx+22+i*18,wy+20,5,0,7); x.fill(); });
+  x.fillStyle = hsl(h,30,22);
+  if (p.kind==='wave'){ for(let i=0;i<120;i++){ const hh = 20+Math.abs(Math.sin(i*.31)*Math.cos(i*.07))*190; x.fillRect(wx+40+i*6.8, wy+300-hh/2, 4, hh);} x.fillRect(wx+40,wy+80,260,22); x.globalAlpha=.4; x.fillRect(wx+40,wy+116,180,12); x.globalAlpha=1; x.fillRect(wx+40,wy+460,820,2); x.fillStyle=hsl(h,s+20,50); x.fillRect(wx+40,wy+454,320,14); }
+  if (p.kind==='list'){ for(let i=0;i<7;i++){ x.globalAlpha=1; x.fillStyle=hsl(h,30,22); x.fillRect(wx+60,wy+90+i*62,28,28); x.fillRect(wx+110,wy+92+i*62,200+((i*97)%260),12); x.globalAlpha=.35; x.fillRect(wx+110,wy+112+i*62,140,8);} x.globalAlpha=1; x.fillStyle=hsl(h,s+30,55); x.fillRect(wx+640,wy+90,200,400); }
+  if (p.kind==='grid'){ for(let r=0;r<3;r++)for(let k=0;k<4;k++){ x.fillStyle=hsl(h+(r*4+k)*9,s,40+((r+k)%3)*10); x.fillRect(wx+40+k*210,wy+80+r*155,190,135);} }
+  if (p.kind==='site'){ x.font='400 64px Cardo, Georgia, serif'; x.fillText('A calmer place', wx+60, wy+200); x.fillText('to start.', wx+60, wy+270); x.globalAlpha=.4; x.fillRect(wx+60,wy+320,380,12); x.fillRect(wx+60,wy+344,300,12); x.globalAlpha=1; x.fillStyle=hsl(h,s+10,60); x.fillRect(wx+520,wy+90,330,420); x.fillStyle=hsl(h,30,22); x.fillRect(wx+60,wy+400,170,46); }
+  return c;
+}
+
+/* ---------- WebGL helpers ---------- */
+const VS = 'attribute vec2 p; varying vec2 v; void main(){ v = p*.5+.5; gl_Position = vec4(p,0.,1.); }';
+function makeGL(canvas, fs){
+  const gl = canvas.getContext('webgl', { premultipliedAlpha:false, antialias:false }); if (!gl) return null;
+  const sh = (t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  return { gl, u: n=>gl.getUniformLocation(pr,n) };
+}
+const glOK = !!document.createElement('canvas').getContext('webgl');
+
+/* Image hover lens */
+const LENS_FS = `precision mediump float; varying vec2 v; uniform sampler2D t; uniform vec2 m; uniform float k; uniform float a;
+void main(){ vec2 uv = vec2(v.x, 1.-v.y); vec2 d = uv - m; d.x *= a; float r = length(d);
+  float f = smoothstep(.42, 0., r) * k; vec2 o = (uv - m) * f * .09;
+  vec3 c = vec3(texture2D(t, uv - o*1.06).r, texture2D(t, uv - o).g, texture2D(t, uv - o*.94).b);
+  gl_FragColor = vec4(c, 1.); }`;
+const cards = [];
+const gallery = document.getElementById('gallery');
+PROJECTS.forEach(p=>{
+  const mock = drawMock(p);
+  const a = document.createElement('a'); a.className='card'; a.href='#';
+  a.innerHTML = `<div class="frame"></div><div class="caption"><span>${p.t}</span><span class="muted">/</span><span class="muted">${p.s}</span><span class="arrow">↗</span></div>`;
+  const frame = a.querySelector('.frame');
+  const img = new Image(); img.className='scale'; img.alt=''; img.src = mock.toDataURL('image/jpeg', .9); frame.appendChild(img);
+  const cv = document.createElement('canvas'); cv.className='gl'; cv.width=1200; cv.height=800; frame.appendChild(cv);
+  gallery.appendChild(a);
+  const G = glOK && makeGL(cv, LENS_FS); if (!G) return cards.push({});
+  const { gl, u } = G; const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mock);
+  gl.uniform1f(u('a'), 1.5);
+  const st = { m:[.5,.5], tm:[.5,.5], k:0, tk:0, raf:0 };
+  const draw = ()=>{ gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(u('m'), st.m[0], st.m[1]); gl.uniform1f(u('k'), st.k); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+  const tick = ()=>{ const e = reduced ? 1 : .12; st.m[0]+=(st.tm[0]-st.m[0])*e; st.m[1]+=(st.tm[1]-st.m[1])*e; st.k += (st.tk-st.k)*(reduced?1:.08); draw();
+    if (Math.abs(st.tk-st.k) > .002 || Math.hypot(st.tm[0]-st.m[0], st.tm[1]-st.m[1]) > .001) st.raf = requestAnimationFrame(tick); else st.raf = 0; };
+  const kick = ()=>{ if (!st.raf) st.raf = requestAnimationFrame(tick); };
+  a.addEventListener('pointermove', e=>{ const r = frame.getBoundingClientRect(); st.tm = [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]; st.tk = reduced ? 0 : 1; kick(); });
+  a.addEventListener('pointerleave', ()=>{ st.tk = 0; kick(); });
+  cards.push({ redraw: draw }); draw();
+});
+
+/* Intro field */
+const FIELD_FS = `precision mediump float; varying vec2 v; uniform float tm; uniform vec3 c1; uniform vec3 c2; uniform vec2 res;
+vec3 h(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return -1.+2.*fract(sin(p)*43758.5453); }
+float n(vec3 p){ vec3 i=floor(p), f=fract(p), u=f*f*(3.-2.*f);
+  return mix(mix(mix(dot(h(i),f),dot(h(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+             mix(mix(dot(h(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z); }
+void main(){ vec2 p = v * vec2(res.x/res.y, 1.) * 1.4; float t = tm*.035;
+  float q = n(vec3(p, t)) + .5*n(vec3(p*2.1 + 3., t*1.3));
+  float w = smoothstep(-.6, .9, q);
+  float g = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) * .03;
+  gl_FragColor = vec4(mix(c1, c2, w) + g - .015, 1.); }`;
+const field = (()=>{
+  const cv = document.getElementById('field'); const G = glOK && makeGL(cv, FIELD_FS);
+  if (!G) return { run(){} };
+  const { gl, u } = G; let on = false, raf = 0, t0 = performance.now(), visible = true;
+  const rgb = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  const mix = (a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
+  const frame = ()=>{
+    const r = cv.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio, 1.5) * .5; // render at half res; it's blurry anyway
+    cv.width = Math.max(1, r.width*dpr|0); cv.height = Math.max(1, r.height*dpr|0); gl.viewport(0,0,cv.width,cv.height);
+    const cs = getComputedStyle(document.documentElement); const bg = rgb(cs.getPropertyValue('--bg').trim()); const ac = rgb(cs.getPropertyValue('--accent').trim());
+    gl.uniform3fv(u('c1'), bg); gl.uniform3fv(u('c2'), mix(bg, ac, document.documentElement.classList.contains('dark') ? .10 : .07));
+    gl.uniform2f(u('res'), cv.width, cv.height); gl.uniform1f(u('tm'), (performance.now()-t0)/1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    raf = on && visible && !reduced ? requestAnimationFrame(frame) : 0;
+  };
+  new IntersectionObserver(([e])=>{ visible = e.isIntersecting; if (visible && on && !raf) frame(); }).observe(cv);
+  document.addEventListener('visibilitychange', ()=>{ visible = !document.hidden; if (visible && on && !raf) frame(); });
+  return { run(v){ on = v; cancelAnimationFrame(raf); raf = 0; if (v) frame(); } };
+})();
+
+/* ---------- Cursor engine ---------- */
+const dot = document.getElementById('c-dot'), lab = document.getElementById('c-label'), ring = document.getElementById('c-ring'), ringB = ring.querySelector('.b');
+let mx = innerWidth/2, my = innerHeight/2, dx = mx, dy = my, snapEl = null;
+addEventListener('pointermove', e=>{
+  mx = e.clientX; my = e.clientY;
+  document.documentElement.style.setProperty('--mx', mx+'px'); document.documentElement.style.setProperty('--my', my+'px');
+  const card = e.target.closest('.card'), link = !card && e.target.closest('a, button');
+  [dot, lab].forEach(el=>{ el.classList.toggle('card', !!card); el.classList.toggle('link', !!link); });
+  snapEl = e.target.closest('.bar') ? null : (link || (card && card.querySelector('.frame')) || null);
+}, { passive:true });
+(function loop(){
+  const e = reduced ? 1 : .2; dx += (mx-dx)*e; dy += (my-dy)*e; /* ring only */
+  dot.style.transform = `translate(${mx}px, ${my}px)`; /* no smoothing: pinned to pointer */
+  lab.style.transform = `translate(${mx}px, ${my}px)`;
+  if (state.cursor === 'ring') {
+    if (snapEl) { const r = snapEl.getBoundingClientRect(); const pad = 6;
+      ringB.style.width = r.width+pad*2+'px'; ringB.style.height = r.height+pad*2+'px'; ringB.style.transform = `translate(${r.left-pad}px, ${r.top-pad}px)`; ring.classList.add('snap'); }
+    else { ringB.style.width = ringB.style.height = '28px'; ringB.style.transform = `translate(${dx-14}px, ${dy-14}px)`; ring.classList.remove('snap'); }
+  }
+  requestAnimationFrame(loop);
+})();
+
+apply();
+note('★ = my recommendation. Hover a button to read the trade-off. Use the sun icon top-right or the Theme row to switch themes.');
+</script>
+</body>
+</html>

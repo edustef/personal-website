@@ -64,7 +64,7 @@
 
 .header a[aria-current="page"],
 .header a[aria-current="location"] {
-  color: var(--palette-brain-orange);
+  color: var(--primary-text);
 }
 
 .header .name {

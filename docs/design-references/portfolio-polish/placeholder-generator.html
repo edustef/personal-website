@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draft placeholder generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cardo&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 2rem; font: 14px Manrope, sans-serif; background: #eee; }
+  canvas { width: 480px; height: 300px; margin: 0 1rem 1rem 0; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<p>Draws placeholder art for draft case studies (1600×1000). Call <code>uploadAll()</code> to PUT PNGs to the serving origin.</p>
+<div id="out"></div>
+<script>
+const W = 1600, H = 1000;
+const hsl = (h, s, l, a = 1) => `hsla(${h} ${s}% ${l}% / ${a})`;
+function field(x, h, s, l) {
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, hsl(h, s, l + 7)); g.addColorStop(1, hsl(h, s, l - 7));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // soft light pool
+  const r = x.createRadialGradient(W * .3, H * .25, 0, W * .3, H * .25, W * .8);
+  r.addColorStop(0, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = r; x.fillRect(0, 0, W, H);
+}
+function rr(x, X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function shadow(x, on, blur = 80, y = 30, a = .28) { x.shadowColor = on ? `rgba(20,10,0,${a})` : 'transparent'; x.shadowBlur = on ? blur : 0; x.shadowOffsetY = on ? y : 0; }
+function phone(x, cx, top, w = 360, tilt = 0, paint) {
+  const h = w * 2.06;
+  x.save(); x.translate(cx, top + h / 2); x.rotate(tilt); x.translate(-w / 2, -h / 2);
+  shadow(x, true); x.fillStyle = '#111'; rr(x, 0, 0, w, h, w * .16); x.fill(); shadow(x, false);
+  const b = w * .035; x.save(); rr(x, b, b, w - 2 * b, h - 2 * b, w * .13); x.clip();
+  paint(x, b, b, w - 2 * b, h - 2 * b); x.restore();
+  x.fillStyle = '#111'; rr(x, w / 2 - w * .14, b + 12, w * .28, w * .08, w * .04); x.fill();
+  x.restore();
+}
+function windowFrame(x, X, Y, w, h, chrome, paint) {
+  shadow(x, true, 90, 34, .25); x.fillStyle = '#fff'; rr(x, X, Y, w, h, 14); x.fill(); shadow(x, false);
+  x.save(); rr(x, X, Y, w, h, 14); x.clip();
+  x.fillStyle = chrome; x.fillRect(X, Y, w, 46);
+  ['#ec6a5e', '#f4bf4f', '#61c554'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(X + 26 + i * 22, Y + 23, 6.5, 0, 7); x.fill(); });
+  paint(x, X, Y + 46, w, h - 46); x.restore();
+}
+const bars = (x, X, Y, w, h, c) => { x.fillStyle = c; rr(x, X, Y, w, h, h / 2); x.fill(); };
+
+const DRAFTS = {
+  wavenote(x) {
+    field(x, 36, 48, 68);
+    phone(x, 560, 150, 340, -0.04, (x, X, Y, w, h) => {
+      x.fillStyle = '#faf7f2'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#2a2118'; x.font = '600 26px Manrope'; x.fillText('Design review', X + 28, Y + 110);
+      x.font = '400 15px DM Mono'; x.fillStyle = '#8a7f73'; x.fillText('12:04  ·  3 speakers', X + 28, Y + 138);
+      for (let i = 0; i < 46; i++) { const hh = 8 + Math.abs(Math.sin(i * .5) * Math.cos(i * .13)) * 90; x.fillStyle = i < 18 ? '#c26a2c' : '#d9cfc2'; rr(x, X + 28 + i * 5.8, Y + 230 - hh / 2, 3.4, hh, 2); x.fill(); }
+      const lines = [[0, 220], [1, 180], [0, 240], [2, 150], [1, 210]];
+      lines.forEach(([sp, len], i) => { const y = Y + 330 + i * 62; x.fillStyle = ['#c26a2c', '#4b6a8a', '#6b8a4b'][sp]; x.beginPath(); x.arc(X + 40, y + 8, 9, 0, 7); x.fill(); bars(x, X + 62, y, len, 10, '#3a3028'); bars(x, X + 62, y + 20, len * .6, 8, '#d9cfc2'); });
+    });
+    phone(x, 1060, 220, 300, 0.05, (x, X, Y, w, h) => {
+      x.fillStyle = '#201a15'; x.fillRect(X, Y, w, h);
+      x.strokeStyle = '#c26a2c'; x.lineWidth = 3; x.beginPath(); x.arc(X + w / 2, Y + 300, 90, 0, 7); x.stroke();
+      x.fillStyle = '#c26a2c'; x.beginPath(); x.arc(X + w / 2, Y + 300, 34, 0, 7); x.fill();
+      x.fillStyle = '#efe6da'; x.font = '400 40px DM Mono'; x.textAlign = 'center'; x.fillText('04:31', X + w / 2, Y + 470); x.textAlign = 'left';
+    });
+  },
+  tuck(x) {
+    field(x, 214, 22, 44);
+    phone(x, 800, 120, 380, 0, (x, X, Y, w, h) => {
+      x.fillStyle = '#f3f4f6'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#1b2230'; x.font = '600 30px Manrope'; x.fillText('Cards', X + 28, Y + 112);
+      const cards = [[350, 62, 48], [24, 70, 55], [160, 40, 38], [42, 30, 30]];
+      cards.forEach(([hh, ss, ll], i) => { const y = Y + 150 + i * 120; shadow(x, true, 24, 8, .18); x.fillStyle = hsl(hh, ss, ll); rr(x, X + 22, y, w - 44, 200, 18); x.fill(); shadow(x, false);
+        bars(x, X + 46, y + 30, 120, 14, 'rgba(255,255,255,.85)'); bars(x, X + 46, y + 56, 70, 10, 'rgba(255,255,255,.5)'); });
+      x.fillStyle = '#fff'; rr(x, X + 22, Y + h - 230, w - 44, 190, 18); x.fill();
+      for (let i = 0; i < 38; i++) { x.fillStyle = '#1b2230'; x.fillRect(X + 52 + i * 7.2, Y + h - 200, (i * 7) % 3 + 2, 110); }
+    });
+  },
+  sake(x) {
+    field(x, 16, 40, 56);
+    phone(x, 800, 120, 380, 0, (x, X, Y, w, h) => {
+      x.fillStyle = '#fbf8f4'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#2b1d16'; x.font = '600 30px Manrope'; x.fillText('Saved', X + 28, Y + 112);
+      ['All', 'Read', 'Watch', 'Recipes'].forEach((t, i) => { x.fillStyle = i ? '#efe7de' : '#2b1d16'; rr(x, X + 28 + i * 84, Y + 136, 74, 34, 17); x.fill(); x.fillStyle = i ? '#6b5a4e' : '#fff'; x.font = '500 14px Manrope'; x.fillText(t, X + 44 + i * 84, Y + 158); });
+      for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) { const cx = X + 28 + k * ((w - 70) / 2 + 14), cy = Y + 200 + r * 200, cw = (w - 70) / 2;
+        x.fillStyle = hsl(14 + (r * 2 + k) * 28, 32, 62 - ((r + k) % 2) * 12); rr(x, cx, cy, cw, 120, 12); x.fill(); bars(x, cx, cy + 134, cw * .9, 10, '#3a2a20'); bars(x, cx, cy + 154, cw * .55, 8, '#d8cbbf'); }
+    });
+  },
+  'ivana-psychology'(x) {
+    field(x, 140, 14, 52);
+    windowFrame(x, 170, 140, 1260, 760, '#edf0ec', (x, X, Y, w, h) => {
+      x.fillStyle = '#f7f6f1'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#2f3a33'; x.font = '600 18px Manrope'; x.fillText('Ivana Farc', X + 60, Y + 56);
+      ['Despre', 'Servicii', 'Întrebări', 'Contact'].forEach((t, i) => { x.font = '400 16px Manrope'; x.fillStyle = '#5b675f'; x.fillText(t, X + w - 470 + i * 110, Y + 56); });
+      x.fillStyle = '#25302a'; x.font = '400 78px Cardo'; x.fillText('Un loc calm', X + 60, Y + 230); x.fillText('pentru început.', X + 60, Y + 316);
+      bars(x, X + 60, Y + 370, 430, 12, '#a4afa7'); bars(x, X + 60, Y + 396, 360, 12, '#a4afa7');
+      x.fillStyle = '#3f5a49'; rr(x, X + 60, Y + 450, 190, 54, 4); x.fill();
+      const g = x.createLinearGradient(X + 700, Y + 90, X + 1180, Y + 640); g.addColorStop(0, '#c9d5c4'); g.addColorStop(1, '#8fa38f');
+      x.fillStyle = g; rr(x, X + 700, Y + 90, 500, 560, 6); x.fill();
+      x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(X + 950, Y + 300, 120, 0, 7); x.fill();
+    });
+  },
+  plinket(x) {
+    field(x, 250, 18, 54);
+    windowFrame(x, 220, 130, 1160, 780, '#eeeef2', (x, X, Y, w, h) => {
+      x.fillStyle = '#fafafb'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#1d1c24'; x.font = '600 30px Manrope'; x.fillText('Brand refresh — files needed', X + 70, Y + 90);
+      x.font = '400 17px Manrope'; x.fillStyle = '#6b6a75'; x.fillText('Requested by Studio Nord · 4 of 7 done', X + 70, Y + 124);
+      bars(x, X + 70, Y + 150, w - 140, 6, '#e3e2ea'); bars(x, X + 70, Y + 150, (w - 140) * 4 / 7, 6, '#5a4fcf');
+      const rows = ['Logo files (SVG)', 'Brand guidelines', 'Approve homepage copy', 'Answer three questions', 'Connect analytics', 'Sign agreement'];
+      rows.forEach((t, i) => { const y = Y + 200 + i * 86; x.fillStyle = '#fff'; x.strokeStyle = '#e6e5ec'; rr(x, X + 70, y, w - 140, 70, 8); x.fill(); x.stroke();
+        const done = i < 4; x.fillStyle = done ? '#5a4fcf' : '#fff'; x.strokeStyle = done ? '#5a4fcf' : '#c9c8d4'; x.beginPath(); x.arc(X + 108, y + 35, 12, 0, 7); x.fill(); x.stroke();
+        x.fillStyle = done ? '#9a99a6' : '#1d1c24'; x.font = '500 18px Manrope'; x.fillText(t, X + 138, y + 41);
+        if (!done) { x.fillStyle = '#1d1c24'; rr(x, X + w - 230, y + 17, 130, 36, 6); x.fill(); } });
+    });
+  },
+  wireframe(x) {
+    field(x, 200, 6, 30);
+    windowFrame(x, 140, 110, 1320, 800, '#2b2c2f', (x, X, Y, w, h) => {
+      x.fillStyle = '#1e1f22'; x.fillRect(X, Y, w, h);
+      x.fillStyle = '#26272b'; x.fillRect(X, Y, 220, h); x.fillRect(X + w - 260, Y, 260, h);
+      for (let i = 0; i < 9; i++) bars(x, X + 24, Y + 30 + i * 40, 120 + (i * 37) % 60, 10, i === 2 ? '#8ab4ff' : '#4a4c52');
+      for (let i = 0; i < 7; i++) { bars(x, X + w - 236, Y + 30 + i * 52, 90, 9, '#4a4c52'); x.strokeStyle = '#3a3c42'; rr(x, X + w - 236, Y + 46 + i * 52, 210, 22, 4); x.stroke(); }
+      x.fillStyle = 'rgba(255,255,255,.04)'; for (let gx = X + 240; gx < X + w - 280; gx += 24) for (let gy = Y + 20; gy < Y + h; gy += 24) x.fillRect(gx, gy, 2, 2);
+      const screens = [[300, 90], [530, 150], [760, 90]];
+      screens.forEach(([sx, sy], i) => { const cx = X + sx, cy = Y + sy; x.fillStyle = '#f3f3f1'; rr(x, cx, cy, 190, 390, 22); x.fill();
+        bars(x, cx + 20, cy + 40, 110, 12, '#2a2b2e'); for (let k = 0; k < 5; k++) { x.fillStyle = '#dcdcd8'; rr(x, cx + 20, cy + 76 + k * 58, 150, 44, 8); x.fill(); }
+        if (i === 1) { x.strokeStyle = '#8ab4ff'; x.lineWidth = 3; rr(x, cx - 8, cy - 8, 206, 406, 26); x.stroke(); x.lineWidth = 1; } });
+      x.strokeStyle = '#8ab4ff'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(X + 490, Y + 280); x.lineTo(X + 530, Y + 300); x.moveTo(X + 720, Y + 300); x.lineTo(X + 760, Y + 280); x.stroke(); x.setLineDash([]);
+    });
+  },
+};
+
+const out = document.getElementById('out');
+const canvases = {};
+document.fonts.ready.then(() => {
+  for (const [id, draw] of Object.entries(DRAFTS)) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; c.title = id;
+    draw(c.getContext('2d')); out.appendChild(c); canvases[id] = c;
+  }
+  document.title = 'ready';
+});
+async function uploadAll() {
+  const done = [];
+  for (const [id, c] of Object.entries(canvases)) {
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const res = await fetch(`/upload/${id}.png`, { method: 'PUT', body: blob });
+    done.push(`${id}:${res.status}:${blob.size}`);
+  }
+  return done.join(' ');
+}
+</script>
+</body>
+</html>

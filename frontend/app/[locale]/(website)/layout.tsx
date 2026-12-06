@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { BlendCursor } from "@/components/portfolio/blend-cursor";
 import { StoryNavigationProvider } from "@/components/portfolio/story-navigation";
 import { routing } from "@/i18n/routing";
 import { hasLocale } from "next-intl";
@@ -30,6 +31,7 @@ export default async function WebsiteLayout(props: Props) {
         </main>
       </div>
       <Footer locale={locale} />
+      <BlendCursor />
     </StoryNavigationProvider>
   );
 }

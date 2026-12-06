@@ -17,16 +17,16 @@ export async function Footer({ className, locale }: FooterProps) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <a
             href={`mailto:${profile("email")}`}
-            className="w-fit break-all text-xl tracking-tight transition-colors hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="inline-link w-fit break-all text-heading"
           >
             {profile("email")}
           </a>
           <nav
             aria-label={t("supporting")}
-            className="flex flex-wrap gap-x-6 text-sm"
+            className="flex flex-wrap gap-x-6 text-small"
           >
             <a
-              className="inline-flex min-h-11 items-center transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               href="/files/eduard-stefan-resume.pdf"
               download
             >
@@ -40,7 +40,7 @@ export async function Footer({ className, locale }: FooterProps) {
               .map((social) => (
                 <a
                   key={social.name}
-                  className="inline-flex min-h-11 items-center transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
@@ -50,13 +50,13 @@ export async function Footer({ className, locale }: FooterProps) {
               ))}
           </nav>
         </div>
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted-foreground">
+        <div className="mt-stack-lg flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-caption text-muted-foreground">
           <p>
             © {new Date().getFullYear()} Eduard Stefan · {profile("location")}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
-              className="inline-flex min-h-11 items-center"
+              className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               href="/privacy-policy"
             >
               {legal("privacyPolicy")}

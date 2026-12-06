@@ -3,13 +3,13 @@ import { getTranslations } from "next-intl/server";
 export default async function NotFound() {
   const t = await getTranslations("portfolioSite");
   return (
-    <section className="editorial-shell py-24">
+    <section className="editorial-shell pb-block pt-page-top">
       <p className="editorial-label text-muted-foreground">404</p>
-      <h1 className="mt-6 text-4xl tracking-tight sm:text-6xl">
+      <h1 className="mt-stack text-balance text-display">
         {t("notFoundTitle")}
       </h1>
-      <p className="mt-6 text-muted-foreground">{t("notFoundNote")}</p>
-      <Link className="editorial-text-link mt-8" href="/">
+      <p className="mt-stack max-w-measure text-lead text-muted-foreground">{t("notFoundNote")}</p>
+      <Link className="editorial-text-link mt-stack-lg" href="/">
         ← {t("back")}
       </Link>
     </section>

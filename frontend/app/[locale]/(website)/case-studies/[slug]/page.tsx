@@ -9,7 +9,7 @@ import {
 import { getBaseUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
+import { LensImage } from "@/components/portfolio/lens-image";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
         ]
       : null;
   return (
-    <article className="editorial-shell pb-24 pt-10 sm:pt-14">
+    <article className="editorial-shell pb-block pt-page-top">
       <RegisterStoryNavigation
         story={{
           id: story.id,
@@ -77,38 +77,38 @@ export default async function CaseStudyPage({ params }: Props) {
           sections: story.sections.map(({ id, title }) => ({ id, title })),
         }}
       />
-      {story.preview ? <p className="text-sm text-muted-foreground">{locale === "ro" ? "Schiță locală — conținut în curs de revizuire" : "Local draft — content under review"}</p> : null}
-      <header className="pb-10 pt-10 sm:pb-14 sm:pt-14">
+      {story.preview ? <p className="mb-stack text-caption text-muted-foreground">{locale === "ro" ? "Schiță locală — conținut în curs de revizuire" : "Local draft — content under review"}</p> : null}
+      <header className="pb-stack-lg">
         <p className="editorial-label text-muted-foreground">
           {t(`context.${story.context}`)} / {t(`lifecycle.${story.lifecycle}`)}
         </p>
-        <h1 className="mt-6 max-w-5xl text-balance text-[clamp(1.5rem,2.5vw,2.5rem)] font-normal leading-[1.02] tracking-[-0.05em]">
+        <h1 className="mt-stack max-w-[22ch] text-balance text-display">
           {story.title}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-stack max-w-measure text-lead text-muted-foreground">
           {story.description}
         </p>
-        <dl className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-[1fr_0.5fr_1.5fr]">
+        <dl className="mt-stack-lg grid gap-stack border-t border-border pt-stack sm:grid-cols-[1fr_0.5fr_1.5fr]">
           <div>
-            <dt className="text-xs text-muted-foreground">{t("role")}</dt>
-            <dd className="mt-2 text-sm">{story.role}</dd>
+            <dt className="text-caption text-muted-foreground">{t("role")}</dt>
+            <dd className="mt-1 text-small">{story.role}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">{t("year")}</dt>
-            <dd className="mt-2 font-mono text-sm">{story.year}</dd>
+            <dt className="text-caption text-muted-foreground">{t("year")}</dt>
+            <dd className="mt-1 text-small tabular-nums">{story.year}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">{t("builtWith")}</dt>
-            <dd className="mt-2 text-sm leading-relaxed">
+            <dt className="text-caption text-muted-foreground">{t("builtWith")}</dt>
+            <dd className="mt-1 text-small">
               {story.technologies.join(" · ")}
             </dd>
           </div>
         </dl>
       </header>
-      <div className="relative aspect-[1.6/1] overflow-hidden bg-muted">
-        {story.images ? <Image
+      <div className="group relative aspect-[1.6/1] overflow-hidden bg-muted">
+        {story.images ? <LensImage
           src={story.images.desktop}
-          alt={story.imageAlt ?? story.title}
+          alt={story.placeholderMedia ? "" : (story.imageAlt ?? story.title)}
           fill
           priority
           placeholder="blur"
@@ -116,16 +116,16 @@ export default async function CaseStudyPage({ params }: Props) {
           className="object-cover object-top"
         /> : <DraftMedia title={story.title} locale={locale} />}
       </div>
-      <div className="mt-14 lg:mt-20">
-        <div className="space-y-14 sm:space-y-20">
+      <div className="mt-block">
+        <div className="space-y-block">
           {story.sections.map((section) => (
             <section className="scroll-mt-44" key={section.id} id={section.id}>
-              <h2 className="text-balance text-3xl font-normal tracking-[-0.035em] sm:text-4xl">
+              <h2 className="max-w-[28ch] text-balance text-title">
                 {section.title}
               </h2>
               {section.body.split(/\n\s*\n/).map((paragraph) => (
                 <p
-                  className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg"
+                  className="mt-stack max-w-measure text-body text-muted-foreground sm:text-lead"
                   key={paragraph}
                 >
                   {paragraph}
@@ -137,7 +137,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
       {next ? (
         <Link
-          className="mt-12 inline-flex min-h-11 items-center hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary"
+          className="editorial-text-link mt-block"
           href={{
             pathname: "/case-studies/[slug]",
             params: { slug: next.slug },
