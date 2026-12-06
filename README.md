@@ -1,14 +1,14 @@
 # Eduard Stefan — Personal Website
 
-The source for [eduardstefan.dev](https://eduardstefan.dev), a multilingual portfolio and service website built with Next.js.
+The source for [eduardstefan.dev](https://eduardstefan.dev), a bilingual (English and Romanian) portfolio built with Next.js.
 
-The website presents Eduard's Sanity CMS and design-system work, but the website itself does not connect to Sanity. Blog posts and portfolio entries are stored locally as MDX.
+The homepage is a short introduction followed by one gallery of case studies, plus an About page. Case studies are stored locally as MDX.
 
 ## Stack
 
 - Next.js 16 and React 19
 - TypeScript and Tailwind CSS 4
-- `next-intl` for English, Romanian, and Spanish
+- `next-intl` for English and Romanian
 - Local MDX content with `next-mdx-remote`
 - PostHog analytics and Vercel Speed Insights
 - Vercel deployment
@@ -33,11 +33,11 @@ The site is available at [http://localhost:3000](http://localhost:3000).
 
 Localized content lives in the frontend workspace:
 
-- `frontend/content/blog/{locale}` — blog posts
-- `frontend/content/portfolio/{locale}` — portfolio case studies
-- `frontend/messages/{locale}.json` — interface and marketing copy
+- `frontend/content/portfolio/{locale}` — published case studies
+- `frontend/content/drafts/case-studies/{locale}` — draft case studies (development preview only)
+- `frontend/messages/{locale}.json` — interface copy
 
-Supported locales are `en`, `ro`, and `es`.
+Supported locales are `en` and `ro`. See `docs/project/case-study-content.md` for the case-study format.
 
 ## Quality checks
 
@@ -45,6 +45,7 @@ Supported locales are `en`, `ro`, and `es`.
 npm run type-check
 npm run check
 npm run build:next
+npm run test:portfolio --workspace=frontend
 ```
 
 ## Deployment

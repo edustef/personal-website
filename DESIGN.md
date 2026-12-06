@@ -1,425 +1,206 @@
-# Design System: Eduard Stefan — Precision Editorial
+# Design System: Eduard Stefan — Portfolio
 
 ## Purpose
 
-This document turns the current homepage into the reusable visual and interaction system for the rest of the website. Use it when reworking service pages, the blog, legal pages, booking entry points, and future editorial or product pages.
+This is the visual and interaction system for the portfolio: the homepage (intro plus case-study gallery), About, case-study pages, privacy, 404, the side rails and the footer. It keeps the site simple and minimal, and puts the polish into detail: type, spacing, colour, and a few quiet interactions.
 
-The goal is consistency, not duplication. Other pages should inherit the homepage's atmosphere, typography, palette, spacing, controls, rules, imagery, and motion language without copying every homepage composition literally.
+Order of authority when sources disagree:
 
-When this document and an older concept image disagree, use this order of authority:
-
-1. The current rendered homepage and its working components.
+1. The rendered site and its working components.
 2. This `DESIGN.md`.
-3. The reference pack in `docs/design-references/homepage-precision-editorial/`.
+3. `frontend/app/globals.css` comments.
+4. Reference material in `docs/design-references/` (`portfolio-polish/` holds the December 2026 option set and before/after screenshots; `homepage-precision-editorial/` is the older service-site concept and is historical).
 
-Preserve real content, routes, localization, accessibility, analytics, and application behavior while applying the system.
+## 1. Character
 
-## 1. Visual Theme and Atmosphere
+- Calm, exact, personal. An editorial page more than a product UI.
+- Density low: one idea per block, generous space, no filler.
+- Colour comes mostly from the work. The interface is paper, warm ink and one brick-red accent. Ink is never near-black.
+- Motion is small and responsive. It confirms interaction; it never decorates.
+- Square shapes. 0–2px radii for UI. No pills, glass or glow.
 
-The site should feel like a precision instrument laid out in an editorial studio: calm, exact, tactile, technically credible, and quietly personal.
+## 2. Colour
 
-- **Density: 4/10 — gallery-airy.** Large pauses and strong section boundaries create rhythm. Information is concentrated into purposeful areas rather than spread across many small cards.
-- **Variance: 7/10 — structured asymmetry.** Use offset compositions, unequal columns, alternating artifact placement, and controlled negative space inside a stable grid.
-- **Motion: 4/10 — restrained and responsive.** Motion acknowledges interaction and reveals hierarchy. It must never become decoration competing with the work.
-- **Shape language:** mostly square, with 0–6px corner radii. Rounded pills and soft dashboard cards do not belong to the primary website language.
-- **Surface language:** warm paper, charcoal instruments, muted clay, thin calibration rules, technical diagrams, working surfaces, specification sheets, and photographic material.
-- **Voice:** direct, concrete, senior, collaborative, and low-hype. Explain the work and the outcome without agency clichés.
+All colours are tokens in `globals.css`. Use semantic tokens (`background`, `foreground`, `muted`, `muted-foreground`, `border`, `primary`, `primary-text`, `ring`, `surface-raised`) in components. Do not hard-code hex values.
 
-The interface is not a generic SaaS site, a glossy agency template, or a decorative portfolio. It should feel designed by someone who understands both editorial systems and production engineering.
+### Light — paper
 
-## 2. Color Palette and Roles
-
-Use one signal accent: acid lime. Clay is a supporting material color, not a second interactive accent.
-
-### Core colors
-
-| Token | Value | Role |
+| Role | Token | Value |
 | --- | --- | --- |
-| **Instrument Charcoal** | `#11110F` | Primary dark background, footer, dark editorial sections, cinematic close |
-| **Raised Charcoal** | `#181412` | Subtle elevation on dark surfaces |
-| **Bone Paper** | `hsl(43 24% 91%)` / approximately `#EEEAE3` | Primary light background |
-| **Raised Paper** | `hsl(42 24% 94%)` / approximately `#F3F1EC` | Light raised surfaces and quiet separation |
-| **Ink** | `hsl(60 6% 9%)` / approximately `#181816` | Primary light-mode text and dark text on lime |
-| **Warm White** | `#F2ECE2` | Primary text on charcoal |
-| **Hero Warm White** | `#F4F0E7` | High-emphasis hero text in dark mode |
-| **Signal Lime** | `hsl(72 88% 57%)` / approximately `#CBF231` | Primary CTA fills, active states, arrow emphasis, focus rings |
-| **Dark Signal Lime** | `hsl(72 88% 61%)` / approximately `#D0F344` | Slightly brighter lime on dark surfaces |
-| **Clay** | `#A96F52` | Warm editorial field and material accent |
-| **Deep Clay** | `#281C18` | Dark-mode clay field |
-| **Specification Paper** | `#D8D0C3` | Tactile proposal/specification artifacts |
-| **Sanity Coral** | `#F36458` | Functional color inside Sanity interface artifacts only; never a site-wide CTA color |
+| Background | `--background` | `#f8f8f7` |
+| Raised surface | `--surface-raised` | `#ffffff` |
+| Sunken / media well | `--muted` | `#f0efeb` |
+| Rule | `--border` | `#dddcd5` |
+| Text | `--foreground` | warm ink `#2a2521` (14.3:1) |
+| Secondary text | `--muted-foreground` | `#5e5855` (6.6:1) |
+| Accent (text and fill) | `--primary`, `--primary-text` | brick `#c0391b` (5.1:1) |
+| Text on accent fill | `--primary-foreground` | `#ffffff` (5.5:1) |
 
-### Text and rule colors
+### Dark — warm graphite
 
-- Dark-surface body copy: `rgb(238 231 220 / 0.72)`.
-- Dark-surface subtle labels: `rgb(238 231 220 / 0.58)`.
-- Dark rules: `rgb(255 255 255 / 0.14)`; stronger rules: `rgb(255 255 255 / 0.24)`.
-- Light-mode muted text: `hsl(35 7% 34%)`, approximately `#5D5851`.
-- Light rules should normally be derived from the current text color at 16–25% opacity.
-- Action underlines can use current text at roughly 48% opacity and become lime on hover.
+| Role | Token | Value |
+| --- | --- | --- |
+| Background | `--background` | `#1c1b19` |
+| Raised surface | `--surface-raised`, `--card` | `#242320` |
+| Sunken / media well | `--muted` | `#2a2926` |
+| Rule | `--border` | `#3a3834` |
+| Input rule | `--input` | `#4a4843` |
+| Text | `--foreground` | `#ecebe6` (14.4:1) |
+| Secondary text | `--muted-foreground` | `#a9a69d` (7.1:1) |
+| Accent (text and fill) | `--primary`, `--primary-text` | `#f19378` (7.5:1) |
+| Text on accent fill | `--primary-foreground` | `#1c1b19` |
 
-### Color rules
-
-- Use lime sparingly. It identifies the primary action, active navigation, open-state marker, focus ring, or one important signal.
-- Lime text on light paper must use the readable `--primary-text` treatment rather than the brightest fill color.
-- Maintain one dominant surface per section. Avoid nested white cards on white or black cards on black.
-- Gradients are allowed only as photographic scrims that protect text contrast. Do not use decorative gradients or gradient text.
-- Never use pure black `#000000` as a large site surface.
-- Do not introduce purple, blue-neon, or multi-accent palettes.
-
-## 3. Typography
-
-### Font families
-
-- **Display and body:** Manrope, weights 400, 500, 600, and 700.
-- **Labels and technical metadata:** DM Mono, weights 300, 400, and 500.
-- Do not introduce a serif merely to make a page feel editorial. The homepage achieves editorial character through scale, spacing, rules, and composition.
-- Do not use Inter, generic system UI typography, or a different display font on individual pages.
-
-### Display hierarchy
-
-- Hero display: `clamp(3.15rem, 5.15vw, 5.4rem)`, weight 400, line-height about `0.94`, tracking about `-0.055em`.
-- Standard section title: `clamp(2.75rem, 4.6vw, 4.75rem)`, weight 400, line-height `0.96`, tracking `-0.05em`.
-- Compact section title: `clamp(2.65rem, 3.6vw, 3.75rem)`.
-- Cinematic closing title may reach `clamp(2.75rem, 7vw, 6.5rem)` when the section is intentionally centered and isolated.
-- Card/cell headings: approximately `1.45rem–2rem`, weight 400, tight line-height around `1.02`, tracking from `-0.035em` to `-0.04em`.
-
-Use `text-balance` for display headings. Keep line breaks meaningful and language-safe; never clip translated headings to preserve a visual shape.
-
-### Body copy
-
-- Standard section copy: `1rem`, rising to `1.0625rem` from 768px, line-height `1.65`.
-- Hero and closing copy may reach `1.125rem` on larger screens.
-- Keep normal body lines to roughly 34–55 characters where the layout allows, and never exceed about 65 characters.
-- Use `text-pretty` for supporting paragraphs where wrapping quality matters.
-- Default to regular weight. Use medium or semibold only for actions, compact labels, and information that truly needs emphasis.
-
-### Labels and metadata
-
-- DM Mono, uppercase, `0.6rem–0.68rem`, medium weight, tracking `0.12em–0.14em`.
-- Labels are quiet orientation devices, not decorative eyebrow slogans.
-- Counters and sequence numbers should use two digits when part of a technical artifact: `01`, `02`, `03`.
-
-## 4. Grid, Containers, and Spacing
-
-### Primary container
-
-- Reuse the `editorial-shell` geometry: centered, full width, maximum width `90rem`.
-- Horizontal padding: `1.25rem` mobile, `2rem` from 640px, `3rem` from 1024px.
-- The homepage hero is an intentional exception: it is full bleed and uses the same inset values internally.
-
-### Section rhythm
-
-- Standard vertical padding: `5rem` mobile, `6rem` from 640px, `8rem` from 1024px.
-- Separate major sections with one-pixel rules, a meaningful surface change, or both.
-- Prefer `margin-top` values around `1.5rem`, `2.25rem`, and `2.5rem` to establish local hierarchy.
-- Let important compositions breathe. Do not fill empty areas with badges, statistics, illustrations, or extra copy.
-
-### Layout system
-
-- Use a 12-column CSS Grid for major desktop compositions.
-- Typical editorial split: 4 columns for context and 8 for content.
-- Typical image/text split: 5/7, 6/6, or 7/5 depending on the artifact's importance.
-- Unequal columns are preferred when they improve hierarchy.
-- Replace generic card rows with gapless ruled grids, definition lists, editorial splits, or one dominant artifact.
-- Use grid rather than percentage `calc()` layouts.
-
-### Borders and corners
-
-- Rules are normally one pixel and low contrast.
-- Use stronger rules only for active structure, accordion boundaries, or specification sheets.
-- Primary CTA and editorial artifact corners: `2px` is the default visual target.
-- Utility controls may use the shared small radius token, but avoid pills.
-
-## 5. Page Composition
-
-### Interior-page opening
-
-Interior pages should feel related to the homepage hero without copying its full-height scene by default.
-
-- Start with a strong left-aligned title and concise supporting copy.
-- Use an asymmetric 12-column composition or a wide title with a disciplined artifact zone.
-- Keep one clear primary action when the page needs an action.
-- A photographic or technical hero must carry meaning. Do not add a stock image simply to fill the right side.
-- Reserve full-viewport cinematic heroes for genuinely high-level landing pages.
-
-### Content sections
-
-- Open with a mono section label, a clear title, and one useful explanatory paragraph.
-- Build hierarchy using scale, space, rules, and artifacts before adding containers.
-- Long-form pages may use a narrower reading column inside the editorial shell, while titles and supporting artifacts can break wider.
-- Alternate dark, paper, raised paper, and clay only when the content warrants a meaningful change in mode.
-- Each major section should have one dominant idea and, at most, one dominant action.
-
-### Closing pattern
-
-- High-intent pages should end with the dark cinematic contact section and minimal footer.
-- Use one large statement, one lime primary CTA, and an optional understated secondary text link.
-- Do not stack several equal buttons or repeat navigation inside the closing scene.
-
-## 6. Component Language
-
-### Primary signal button
-
-- Acid-lime fill with dark ink text.
-- Nearly square corners (`2px`), no outer glow, no large shadow.
-- Minimum target height: `48px`; the major closing CTA may use `64px`.
-- Semibold Manrope, short label, no wrapping.
-- Arrow: northeast arrow placed after the label when the action leaves the current context or starts contact.
-- Hover: slight opacity reduction; arrow moves about `2px` up and right.
-- Active: move the control down `1px`.
-- Focus: 2px lime outline with a 4px offset.
-
-### Editorial text link
-
-- Inline-flex with a one-pixel underline/rule, minimum height `44px`.
-- Medium weight, usually `0.875rem–1rem`.
-- Hover: text and rule shift to lime and the link rises `2px`; an arrow, when present, moves slightly up and right.
-- Active: link moves down `1px`.
-- Use this for secondary actions, direct questions, and quiet navigation between related pages.
-
-### Header navigation
-
-- Logo and nav links use simple color-only hover. Never scale or grow them.
-- Hover color is lime. The active desktop section/page adds a one-pixel lime underline.
-- Header controls and text stay compact while retaining 44px interaction targets.
-- Language and theme controls use the shared utility Button treatment and always show a pointer cursor.
-- The homepage header is transparent and absolute over the hero at the top. After scrolling, it becomes fixed with the current background at about 92% opacity, a subtle bottom rule, and restrained backdrop blur.
-- On interior pages, use the regular background with a subtle bottom rule.
-- Hide the project CTA at the intermediate desktop breakpoint when space is constrained; never allow its label to wrap.
-- Below 768px, replace the horizontal navigation with the existing sheet-style mobile menu.
-
-### Accordions
-
-- Use large, full-width ruled rows rather than cards.
-- Row height: approximately `80–96px`, depending on viewport and translation.
-- Question type: `1.2rem–1.55rem`, regular weight, tight tracking.
-- Use a mono `+` and `−` at the trailing edge; lime marks the open state.
-- Allow one open item by default when it helps visitors understand the content pattern.
-- Keep the related CTA below the full question list, not in a disconnected side column.
-
-### Cards and structured content
-
-- Avoid generic elevated cards.
-- For services and capabilities, prefer gapless grid cells with thin rules and an integrated artifact.
-- For factual comparisons, scopes, or deliverables, prefer definition lists and specification-sheet layouts.
-- Use shadows only for physical-looking layered artifacts such as paper, screenshots, or pinned material.
-
-### Forms
-
-- Put labels above fields and error/help text below.
-- Use square or lightly rounded fields with visible boundaries.
-- Focus must use the lime ring system.
-- Preserve clear validation, keyboard order, and 44px controls.
-- Do not use floating labels or glass inputs.
-
-### Footer
-
-- Charcoal surface with warm-white text and a single top rule.
-- Compact grid: identity, location, social/language controls, navigation, legal links, and copyright.
-- Utility links use color-only lime hover and 44px minimum targets.
-- The footer language menu must open upward or otherwise remain fully inside the viewport.
-
-## 7. Imagery and Artifacts
-
-Imagery is structural, not decorative.
-
-- Favor real working surfaces, technical sketches, content models, interface crops, specification sheets, editorial layouts, and the real portrait.
-- Pair light and dark image variants when an artifact must remain legible in both themes.
-- Use `next/image`, correct intrinsic dimensions, and realistic `sizes` values.
-- Use `object-cover` for atmospheric scenes and `object-contain` when every part of a diagram must remain visible.
-- Mobile crops should preserve the subject and natural proportions. Never clip essential content to mimic desktop framing.
-- The About portrait may use grayscale, slight sepia, contrast, and brightness calibration, but identity must remain recognizable.
-- Layered artifacts can rotate by roughly `0.5–2.6deg` and use deep, background-tinted shadows to suggest paper or screens.
-- Small embedded interface mockups must look plausible and purposeful; avoid fake dashboards full of meaningless charts.
-- Decorative images should have empty alt text. Meaningful images require concise localized alt text.
-
-## 8. Motion and Interaction
-
-Motion is quiet evidence of quality. It should make hierarchy and interaction clearer without making the site feel animated.
-
-### Timing
-
-- Hover and press feedback: about `200ms`.
-- Section reveals: about `500–550ms` with confident deceleration.
-- Major hero entrance: about `1.2–1.4s`, very gentle, with small offsets.
-- Use `cubic-bezier(0.16, 1, 0.3, 1)` or an equivalently calm ease for reveals and artifact motion.
-
-### Allowed patterns
-
-- Small opacity and vertical-position entrances for section content.
-- Mild scroll parallax on one large image when it improves depth.
-- Subtle drift or transform inside an artifact on hover.
-- Arrow movement up and right on actionable links.
-- Color-only hover for logo and navigation links.
-- One-pixel active press translation for buttons and text links.
+Dark mode is lifted, not black: three warm steps (background → raised → sunken) with the same undertone. Never use pure black or a cool grey surface.
 
 ### Rules
 
-- Animate transform and opacity whenever possible.
-- Do not animate layout dimensions or create content jumps.
-- Avoid scale hover on navigation, logo, language control, and theme control.
-- Do not add perpetual pulsing, floating, shimmer, or rotating decoration to standard page content.
-- Never block interaction while an animation finishes.
-- Every motion pattern must have a reduced-motion fallback. Remove transforms and disable nonessential transitions under `prefers-reduced-motion: reduce`.
+- One accent. It marks the active nav item, link hover, focus rings and the privacy note rule. The light value is bright enough to read as colour next to ink, not as a second dark tone.
+- Accent text always uses `text-primary-text`; both theme values pass WCAG AA for body text.
+- Do not encode meaning by colour alone: active nav also has a marker, links also underline.
+- No gradients in the interface. Gradients only appear inside project imagery.
 
-## 9. Responsive Behavior
+## 3. Typography
 
-### Breakpoints
+Families:
 
-- Mobile-first base: below 640px.
-- Small: 640px.
-- Medium: 768px.
-- Large: 1024px.
-- Extra large: 1280px.
+- **Display:** Cardo 400 (`font-display`). Page titles and case-study section titles (`h1`, `h2` in `main`).
+- **Text:** Manrope 400–600. Everything else, including card titles (`h3`).
+- **Labels:** DM Mono 400–500, uppercase, for orientation labels and years.
 
-### Mobile requirements
+### Scale
 
-- Collapse major multi-column layouts to one clear reading sequence below 768px unless a component has a proven alternative.
-- Headline and explanation come before supporting imagery.
-- Maintain `20px` horizontal page padding.
-- All actionable controls must be at least `44px` high or wide.
-- Never allow horizontal document overflow: `document.documentElement.scrollWidth` must equal `window.innerWidth`.
-- Remove decorative rotations when they reduce readability, especially on specification sheets.
-- Use natural image ratios and intentional mobile crops.
-- Do not shorten, clamp, or hide translated copy to make a composition fit.
+Each step is a Tailwind theme variable with its own line-height and letter-spacing. Use the utility (`text-display`, `text-lead`, …) rather than raw sizes.
 
-### Tablet and smaller desktop
+| Utility | Size | Line-height | Tracking | Use |
+| --- | --- | --- | --- | --- |
+| `text-display` | `clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem)` | 1.06 | −0.025em | Page title (h1) |
+| `text-title` | `clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem)` | 1.1 | −0.02em | Case-study section title |
+| `text-heading` | `clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)` | 1.2 | −0.015em | Legal headings, footer email |
+| `text-lead` | 1.125rem | 1.7 | −0.005em | Intro paragraphs, company names |
+| `text-body` | 1rem | 1.65 | 0 | Running text, card captions |
+| `text-small` | 0.875rem | 1.55 | +0.003em | Meta, nav, definition values |
+| `text-caption` | 0.75rem | 1.45 | +0.01em | Field labels, badges, legal footer |
+| `text-label` | 0.6875rem | 1.3 | +0.1em | Mono uppercase labels (`.editorial-label`) |
 
-- Treat 768–1279px as a designed range, not an accidental interpolation.
-- Check long navigation and translated labels before displaying the header CTA.
-- Move large portraits or artifacts away from text when an intermediate width creates overlap.
-- Rebalance columns or hide nonessential header actions before allowing wrapping or collision.
+Tracking tightens as size grows and opens as size shrinks; uppercase mono is the widest.
 
-### Required validation widths
+Hierarchy is size first, then colour: titles use `foreground`; supporting copy uses `muted-foreground`. Medium or semibold weight is for the name in the rail and for actions only.
 
-- `390px` for mobile in English, Romanian, and Spanish.
-- Around `900px` for tablet and content-order checks.
-- `1024px` and `1217–1280px` for intermediate header and overlap checks.
-- `1440px` for the primary desktop composition.
+- `text-balance` on titles, `text-pretty` on long paragraphs.
+- Body copy is capped at `max-w-measure` (40rem, about 65 characters).
+- Never clip or line-clamp translated text.
 
-## 10. Light and Dark Themes
+## 4. Space and layout
 
-- Both themes are first-class unless a task explicitly scopes a page otherwise.
-- Light mode uses bone paper, raised paper, ink, muted warm grays, and readable olive-toned lime text where needed.
-- Dark mode uses Instrument Charcoal, warm-white foregrounds, translucent warm copy, and the brighter signal lime.
-- Use semantic tokens (`background`, `foreground`, `muted-foreground`, `primary`, and section-local variables) rather than scattering new colors.
-- Theme changes must not create global transition flashes.
-- Keep the current three-state behavior: light, dark, and system. The system state reflects the resolved theme visually.
-- Never place bright lime body text on bone paper or white text on light surfaces.
+### Tokens
 
-## 11. Content and Localization
+| Utility suffix | Value | Use |
+| --- | --- | --- |
+| `page-top` | `clamp(7rem, 2rem + 13vw, 16rem)` | Space above every page's first title |
+| `block` | `clamp(4rem, 2.5rem + 4vw, 6.5rem)` | Between major blocks; bottom of a page |
+| `gallery-row` | `clamp(3rem, 2rem + 2vw, 4.5rem)` | Between gallery rows |
+| `stack-lg` | 2.5rem | Title → body, body → action |
+| `stack` | 1.5rem | Between related paragraphs or fields |
+| `stack-sm` | 0.75rem | Heading → its paragraph |
 
-- English, Romanian, and Spanish are equal layouts, not an English layout with translated strings inserted later.
-- Content comes from the existing `next-intl` message namespaces and structured data sources.
-- Preserve localized routes and anchor IDs derived from translated navigation settings.
-- Use direct, concrete copy. Prefer specific capabilities, workflows, deliverables, and outcomes.
-- Avoid phrases such as “elevate,” “seamless,” “next-gen,” “unlock,” “digital experiences,” “world-class,” and “web surfaces.”
-- Do not imply that discovery is only a short call. Describe onboarding, business needs, users, content mapping, constraints, priorities, and delivery planning accurately and concisely.
-- Do not invent certifications, client results, years of experience, response-time promises, prices, or performance claims.
-- Calls to action should say what happens next: “Discuss project,” “Tell me about your site,” “Book a short call,” or similarly concrete wording.
+Use them as Tailwind spacing (`pt-page-top`, `mt-block`, `gap-stack`, …). Smaller one-off gaps (`mt-1`, `gap-x-3`) are fine inside a single component.
 
-## 12. Accessibility and Interaction Quality
+### Frame
 
-- Use semantic landmarks, headings in order, lists for sequences, definition lists for paired facts, and real buttons/links for actions.
-- Maintain visible keyboard focus using the lime outline/ring system.
-- Keep minimum mobile interaction targets at `44px`.
-- Preserve skip navigation and keyboard-operable mobile navigation, menus, accordions, and theme controls.
-- Do not encode meaning through color alone; pair active color with an underline, plus/minus state, label, or structural change.
-- Check contrast in both themes and across photographic backgrounds.
-- Respect reduced motion at component and global levels.
-- Prevent layout shift by reserving image dimensions and keeping interactive labels from wrapping unexpectedly.
+- Desktop: fixed transparent side rails (`--portfolio-rail-width`, `clamp(14rem, 20vw, 22rem)`) hold the name, primary nav and case-study contents on the left, language and theme on the right. Content sits between them in `.editorial-shell`. The rails are `pointer-events: none` (only their contents take clicks) so they never block the footer.
+- ≤1024px: rails collapse into a single top bar; content and header share a 1.25rem inset.
+- The layout fills at least the viewport so short pages (404) keep the footer and paper grain consistent.
+- Gallery: one column below 1025px, two columns above; 1.5:1 media wells.
 
-## 13. Implementation Conventions
+## 5. Components
 
-Reuse the existing system before creating a new abstraction:
+- **Nav link** (`.portfolio-nav-link`): `text-small`, muted; hover → foreground; active → `primary-text` with a 5px square marker.
+- **Inline link** (`.inline-link`): for links inside sentences. Underline draws in from the left (350ms, `ease-out-expo`), colour shifts to `primary-text`.
+- **Standalone links** (résumé, back to case studies) are `.inline-link .inline-link-ruled` text in `text-small`: a faint resting rule, the accent line draws over it on hover. No boxed or ruled buttons.
+- **More case studies**: at the end of every case study, under a rule and an `.editorial-label`, the next two stories (wrapping) as full gallery cards (`CaseStudyCard`), two columns on desktop.
+- **Case-study card**: media well (`bg-muted`) + caption row (title, draft badge, lifecycle and year). The whole card is one link with `data-cursor="view"`.
+- **About**: no eyebrow, no visible title (an `sr-only` h1), no portrait. It opens straight on the intro paragraph.
+- **Definition list**: `text-caption` muted term above a `text-small` value, separated from the title by one rule.
+- **Footer**: email in `text-heading` as an inline link; résumé and socials in `text-small`; legal row in `text-caption`.
+- **Focus**: 2px `ring` (accent) outline, 4–8px offset, on every interactive element.
 
-- `frontend/app/globals.css` — semantic tokens and shared editorial classes.
-- `frontend/components/header.tsx` — responsive navigation and homepage scroll behavior.
-- `frontend/components/ui/button.tsx` and `frontend/components/ui/link.tsx` — shared actions.
-- `frontend/components/language-toggle.tsx` — main-site Radix language menu.
-- `frontend/components/theme-toggle.tsx` — light/dark/system control.
-- `frontend/components/hero-section.tsx` — full-bleed cinematic opening.
-- `frontend/components/sections/services-section.tsx` — ruled capability grid.
-- `frontend/components/sections/sanity-spotlight-section.tsx` — layered product/editorial artifacts.
-- `frontend/components/sections/ways-to-work-together-section.tsx` — offer plus specification-sheet pattern.
-- `frontend/components/sections/about-me-section-client.tsx` — editorial portrait composition.
-- `frontend/components/faq-section.tsx` — ruled accordion pattern.
-- `frontend/components/sections/contact-section.tsx` and `frontend/components/footer.tsx` — closing system.
+## 6. Imagery
 
-Do not edit the similarly named Base UI components inside `frontend/booking-system/apps/web/` when changing the main website unless the booking app is explicitly in scope.
+- Real project screenshots use `next/image` with blur placeholders and realistic `sizes`.
+- Drafts without approved media use illustrative placeholder art (`frontend/assets/projects/drafts/`, generated by `docs/design-references/portfolio-polish/placeholder-generator.html`). Placeholders are loaded only for preview drafts and carry empty alt text; published stories must use registered media.
+- Images are `object-cover object-top` in gallery wells so the top of an interface stays visible.
 
-Favor the existing semantic classes:
+## 7. Detail layer
 
-- `editorial-shell`
-- `editorial-section`
-- `editorial-label`
-- `editorial-section-title`
-- `editorial-section-title-compact`
-- `editorial-section-copy`
-- `editorial-text-link`
-- `editorial-display`
-- `signal-button`
-- `dark-instrument`
-- `editorial-surface-raised`
-- `editorial-clay-surface`
+These are the three deliberate "polish" effects. Each degrades to nothing.
 
-Add a reusable class or component only when the same pattern is needed in more than one place. Avoid page-specific forks of buttons, headings, and containers.
+### Paper grain
 
-## 14. Applying the System to Other Pages
+A static SVG noise tile painted into the `body` background (multiply-dark on light, faint white on dark). No JavaScript, no GPU work, nothing moves. Media and surfaces sit above it untouched. Removed in print.
 
-For each page rework:
+### Blend cursor
 
-1. Inventory the page's real content, actions, media, routes, analytics, and localized variants.
-2. Choose one opening composition, one primary action, and one dominant surface.
-3. Map every section to an existing homepage pattern: editorial intro, ruled grid, layered artifact, specification sheet, portrait/story, accordion, or cinematic close.
-4. Remove generic cards, duplicated CTAs, decorative badges, and filler sections before adding new styling.
-5. Reuse semantic tokens and shared components.
-6. Validate content order and line wrapping in EN, RO, and ES.
-7. Verify keyboard focus, reduced motion, image loading, theme contrast, and no horizontal overflow.
+`components/portfolio/blend-cursor.tsx`. A 10px white disc with `mix-blend-mode: difference` replaces the system cursor.
 
-The result should clearly belong to the same website while allowing the page's information architecture to determine its exact composition.
+- Position is written directly from `pointermove` with no easing, so it never lags. Only its size animates (320ms, `ease-out-expo`).
+- Grows to 36px on links and buttons; becomes an 88px disc with a localized mono label ("View" / "Vezi") on `[data-cursor="view"]`; shrinks slightly while pressed; hides over text inputs so the I-beam shows.
+- Only on `(hover: hover) and (pointer: fine)` with a mouse. Touch, pen and keyboard users keep native behaviour. The native cursor is hidden only after the first mouse move, so without JavaScript nothing changes.
+- Reduced motion removes the size transitions.
 
-## 15. Banned Patterns
+### Image lens
 
-Never introduce these into the primary website design language:
+`components/portfolio/lens-image.tsx`. On hover, a case-study image bends slightly around the pointer with a faint chromatic split (WebGL fragment shader).
 
-- Generic three-card feature rows.
-- Pill-shaped buttons, pill navigation, or excessive rounded containers.
-- Large collections of floating cards on an empty background.
-- Decorative glassmorphism or generic translucent blur panels.
-- Neon glows, purple/blue gradients, aurora backgrounds, or gradient text.
-- Excessive shadows; use them only to establish physical artifact depth.
-- Scale or grow hover on logo and navigation items.
-- Continuous decorative animation, bouncing arrows, or “scroll to explore” prompts.
-- Custom cursors.
-- Stock photography unrelated to the work.
-- Fake dashboard metrics, fake testimonials, or unverified proof.
-- Huge type used only for spectacle when it damages hierarchy or translation.
-- Overlapping text and imagery at intermediate widths.
-- Clipped or line-clamped translated content.
-- Multiple equally loud CTAs in one section.
-- Tiny interaction targets or invisible focus states.
-- AI marketing clichés and abstract labels that do not explain the work.
+- WebGL starts on first hover and only renders while the effect is easing; when idle the canvas is hidden and the plain `<img>` shows. It uses the already-loaded image, so it works for any same-origin PNG, JPEG or WebP.
+- Off on touch and with reduced motion. Without WebGL it falls back to a 2.5% scale (motion permitted) or nothing.
 
-## 16. Acceptance Checklist
+## 8. Motion
 
-Before considering a reworked page complete, confirm:
+- Hover feedback ~200ms; underline draws and cursor size 320–350ms; reveals ~550ms.
+- Ease: `ease-out-expo` = `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Animate transform and opacity only. No layout animation, no perpetual animation.
+- `prefers-reduced-motion: reduce` removes transitions globally, disables the lens and the hover scale, and keeps the cursor static apart from following the pointer.
+- Theme switches suppress transitions (`html.theme-changing`) to avoid flashes.
 
-- The page uses Manrope and DM Mono consistently.
-- The palette stays within paper, charcoal, clay, warm neutrals, and one lime signal.
-- Titles, copy widths, rules, and spacing follow the editorial hierarchy.
-- The page has one clearly dominant action per major decision point.
-- Shared buttons, links, header, language, theme, and footer behaviors remain consistent.
-- Logo and navigation hover are color-only; active navigation is underlined.
-- Arrow actions use the established subtle up-right motion.
-- EN, RO, and ES render complete copy without clipping.
-- Desktop, tablet, 1024–1280px, and 390px layouts have intentional composition.
-- There is no horizontal overflow.
-- Touch targets are at least 44px.
-- Keyboard focus is visible and interaction order is logical.
-- Reduced motion removes nonessential transforms.
-- Light and dark contrast are both correct.
-- Images have correct sizing, cropping, theme variants, and alt behavior.
-- No unverified claims or generic placeholder content were introduced.
-- Browser console is clean, TypeScript passes, targeted formatting/lint checks pass, and `git diff --check` passes.
+## 9. Responsive and localisation
+
+- Check 390px, ~900px, 1024–1280px and 1440px.
+- English and Romanian are equal layouts. Romanian strings run longer; never clip them.
+- No horizontal overflow: `document.documentElement.scrollWidth === window.innerWidth`.
+- Touch targets at least 44px.
+
+## 10. Accessibility
+
+- Semantic landmarks, ordered headings, real links and buttons, skip link.
+- Visible accent focus ring everywhere.
+- Contrast checked in both themes (see section 2).
+- Decorative media and effects are `aria-hidden`; the cursor never carries information that isn't also in the markup.
+
+## 11. Implementation map
+
+- Tokens and shared classes: `frontend/app/globals.css` (`:root`, `.dark`, `@theme`, the "Polish layer" section).
+- Layout and rails: `app/[locale]/(website)/layout.tsx`, `components/header.tsx`, `components/header.module.css`.
+- Gallery: `components/portfolio/gallery.tsx`, cards in `components/portfolio/case-study-card.tsx`.
+- Effects: `components/portfolio/blend-cursor.tsx`, `components/portfolio/lens-image.tsx`.
+- Draft placeholders: `lib/draft-placeholders.ts`.
+
+## 12. Banned patterns
+
+- Arrows of any kind (↗ → ← or arrow icons) on links, buttons, cards or breadcrumbs.
+- Generic card rows, pills, glassmorphism, glows, gradient text, decorative gradients.
+- Additional accent colours, neon, or cool-grey dark surfaces.
+- Trailing or lagging cursors, cursor trails, magnetic buttons.
+- Continuous decorative animation or "scroll to explore" prompts.
+- Scale hover on navigation or the logo.
+- Unverified metrics, fake testimonials, stock imagery unrelated to the work.
+- Clipped translated copy, tiny targets, invisible focus.
+
+## 13. Acceptance checklist
+
+- Only tokens: no raw hex, no arbitrary font sizes, no one-off section padding.
+- Both themes pass contrast; accent text uses `text-primary-text`.
+- EN and RO render completely at 390px and 1440px with no overflow.
+- Keyboard focus visible and in order.
+- Reduced motion: no lens, no hover scale, no cursor size animation.
+- Touch: native cursor, no lens.
+- `npm run type-check`, `npm run build` and `npm run test:portfolio` pass in `frontend`.

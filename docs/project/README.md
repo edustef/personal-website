@@ -1,71 +1,64 @@
 # Personal Website project
 
-This directory is the durable source for project context and decisions. Live work is tracked with GitHub Issues and a GitHub Project board.
+This directory is the durable source for project context and decisions. Live work is tracked in GitHub Issues.
 
 ## Current direction
 
-The website is positioned for established product and marketing teams that already understand content management systems.
+Decided 18 October 2026, confirmed 6 December 2026: the site is a **personal portfolio**, not a service-sales site. The earlier Sanity-first positioning is dropped.
 
-The offer is **Sanity-first, not Sanity-only**:
+- Audience: employers, collaborators and clients.
+- Homepage: a short introduction followed by one ordered gallery of case studies. Employment, independent, personal and experimental projects all share one story format. There's no fixed project count and no separate Work/Fun split.
+- About is the other primary page: background, employment history and résumé download.
+- English and Romanian only.
+- Contact is by email and socials. Booking, the blog, the contact form, the Sanity service page, pricing, the ROI calculator and the retro easter egg are removed. Their old URLs redirect home (see `routes.md`).
+- Design: the existing Precision Editorial system (typography, palette, themes, spacing, restrained motion).
+- Claims need real evidence and permission. No invented or unsourced metrics.
 
-- Sanity CMS architecture, content modeling, migrations, localization, and editor workflows are the flagship specialty.
-- Reusable design systems and page-building blocks help marketing publish on-brand work without a developer queue.
-- Custom platforms, portals, dashboards, integrations, and ongoing product work remain in scope.
-- Claims must be supported by real case studies, verified outcomes, and approved client proof.
+Related docs:
 
-## Code baseline
+- `routes.md`: route inventory, retired URLs and verification commands.
+- `case-study-content.md`: case-study format and publication rules.
+- `frontend/GLOSSARY.md`: shared terms.
 
-Reconciliation date: 2026-08-02.
+## Code
 
-- Content and positioning baseline: `codex/sanity-positioning-refresh` at `86e0e2a`.
-- The baseline is 4 commits ahead of `main` and 0 behind.
-- `develop` is a descendant of the baseline and is 24 commits ahead.
-- Later `develop` changes include a broader homepage, a dedicated `/services/sanity` page, Pricing, and removal of the inquiry flow.
-- Those later changes must be reconciled explicitly; they do not silently replace the approved positioning baseline.
+The portfolio rework lives on the `portfolio-first` branch until launch. It is based on `develop` at `dc69251`.
 
 ## Active work
 
-### Core website
+### Launch path
 
-- [#10 — Reconcile the Sanity content baseline with develop](https://github.com/edustef/personal-website/issues/10)
-- [#12 — Add proof-led Sanity case studies](https://github.com/edustef/personal-website/issues/12)
-- [#13 — Document verified outcomes for case studies](https://github.com/edustef/personal-website/issues/13)
-- [#14 — Collect client testimonials for Sanity and content-platform work](https://github.com/edustef/personal-website/issues/14)
+- [#12 — Finish and publish the launch case studies and About content](https://github.com/edustef/personal-website/issues/12)
+- [#46 — Remove the booking system and appointment management](https://github.com/edustef/personal-website/issues/46)
+- [#47 — Remove the blog](https://github.com/edustef/personal-website/issues/47)
+- [#48 — Finish removing Spanish locale files](https://github.com/edustef/personal-website/issues/48)
+- [#49 — Delete dead code and unused packages from the old site](https://github.com/edustef/personal-website/issues/49)
+- [#50 — Set up the résumé source and download](https://github.com/edustef/personal-website/issues/50)
+- [#51 — Add CI checks for the website](https://github.com/edustef/personal-website/issues/51)
+- [#52 — Pre-launch QA for the portfolio](https://github.com/edustef/personal-website/issues/52)
+- [#53 — Launch the portfolio site](https://github.com/edustef/personal-website/issues/53)
 
-### Labs
+### Also open
 
-Labs is a separate workstream for experimental interactive components.
+- [#14 — Collect client testimonials](https://github.com/edustef/personal-website/issues/14)
+- [PR #9 — UI experiments lab with Magnetic Dock](https://github.com/edustef/personal-website/pull/9) and [#11 — reconcile it](https://github.com/edustef/personal-website/issues/11). Labs is a separate workstream. PR #9 changes shared navigation, locale messages and the sitemap, so it needs reconciling against the portfolio branch before it can merge.
 
-- [PR #9 — UI experiments lab with Magnetic Dock](https://github.com/edustef/personal-website/pull/9)
-- [#11 — Reconcile Labs PR #9 with the Sanity source branch](https://github.com/edustef/personal-website/issues/11)
+## History
 
-PR #9 was reviewed at `294f7d7` and is open and mergeable against the older `main` branch. Because it changes shared navigation, locale messages, and the sitemap, it must be reconciled and revalidated after the core website direction is stable.
-
-## Archived Notion backlog
-
-The following tasks were preserved here as migration history but are no longer active GitHub Issues:
-
-- **Improve CTA Buttons** — superseded by the current design and Sanity positioning.
-- **Rewrite Hero Section** — old Romanian small-business CRO headline options conflict with the approved buyer and offer.
-- **Create Why Me vs Agency Section** — generic freelancer-versus-agency framing dilutes the established-team positioning.
-- **Improve Portfolio Mockups** — premature while proof-led case studies and approved assets are not selected.
-- **Create Lead Magnet** — generic SEO/CRO funnel is outside the current primary offer.
-- **Write 3 Blog Posts** — generic small-business SEO/CRO topics and unsourced claims do not support the current direction.
-
-Useful parts of three older tasks were retained and re-scoped into issues #12–#14.
+- **Linear (Sept–Dec 2026):** the portfolio rework was planned in the Linear project "Personal Website" with an approved spec. On 6 December 2026 its open issues were triaged into the GitHub issues above, and the Linear project was canceled. Linear is no longer used.
+- **Notion (before Aug 2026):** the old backlog was migrated to GitHub. Small-business CRO tasks (CTA buttons, hero rewrite, why-me-vs-agency, lead magnet, generic blog posts) were dropped as off-direction.
+- **Sanity positioning (Aug–Oct 2026):** superseded by the portfolio direction. Issues #10 and #13 were closed, and #12 was rewritten for the portfolio.
 
 ## Project workflow
 
-- GitHub Issues hold executable work, context, and acceptance criteria.
-- The GitHub Project board shows status and priority across active Issues and pull requests.
-- Files under `docs/project/` hold durable context, decisions, and historical rationale.
+- GitHub Issues hold executable work, context and acceptance criteria.
+- Files under `docs/project/` hold durable context and decisions.
 - Pull requests contain implementation and validation evidence.
-- Notion is a read-only migration backup until the GitHub board, Issues, and documentation are verified.
-- New website project work should be created in GitHub, not Notion.
+- Don't create work in Linear or Notion.
 
 ## Release guardrails
 
-- Do not reintroduce small-business education or unsupported conversion claims.
-- Do not merge Labs automatically.
-- Re-run type-check, production build, and proportional visual/accessibility QA after branch reconciliation.
-- Preserve client permissions and evidence for every published logo, quote, screenshot, or metric.
+- Don't reintroduce service-sales content or unsupported conversion claims.
+- Don't merge Labs automatically.
+- Run type-check, production build, `test:portfolio` and `test:routes` before merging.
+- Keep client permissions and evidence for every published logo, quote, screenshot or metric.

@@ -1,76 +1,34 @@
 import { getPathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
-import { getAllPostSlugs } from "@/lib/blog";
+import { getCaseStudies, getCaseStudyTranslations } from "@/lib/case-studies";
+import { indexedStaticRoutes, siteLocales } from "@/lib/route-contract";
+import { getLocalizedAlternates, getLocalizedUrl } from "@/lib/seo";
 import { getBaseUrl } from "@/lib/utils";
-import { MetadataRoute } from "next";
-import { Locale } from "next-intl";
+import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPostSlugs();
-  const staticPages = [
-    // Static pages
-    ...getEntries("/"),
-    ...getEntries("/services/sanity"),
-    ...getEntries("/roi-calculator"),
-    ...getEntries("/privacy-policy"),
-    ...getEntries("/blog"),
-    ...posts.map((post) => {
-      // Find English version for x-default, or fallback to current post
-      const englishVersion = post.translations.find((t) => t.locale === "en");
-      const xDefaultSlug = englishVersion?.slug || post.slug;
-
-      return {
-        url: getUrl(
-          { pathname: "/blog/[slug]", params: { slug: post.slug } },
-          post.locale as Locale
-        ),
-        alternates: {
-          languages: {
-            "x-default": getUrl(
-              { pathname: "/blog/[slug]", params: { slug: xDefaultSlug } },
-              routing.defaultLocale
-            ),
-            ...Object.fromEntries(
-              post.translations.map((t) => [
-                t.locale,
-                getUrl(
-                  { pathname: "/blog/[slug]", params: { slug: t.slug } },
-                  t.locale as Locale
-                ),
-              ])
-            ),
-          },
-        },
-      };
-    }),
-  ];
-
-  return staticPages;
-}
-
-type Href = Parameters<typeof getPathname>[0]["href"];
-
-function getEntries(href: Href) {
-  return routing.locales.map((locale) => ({
-    url: getUrl(href, locale),
-    alternates: {
-      languages: {
-        "x-default": getXDefaultUrl(href),
-        ...Object.fromEntries(
-          routing.locales.map((cur) => [cur, getUrl(href, cur)])
-        ),
-      },
-    },
-  }));
-}
-
-function getXDefaultUrl(href: Href) {
-  // Use the default-language page itself. Locale-less URLs redirect, so they
-  // should not be advertised as sitemap alternates.
-  return getUrl(href, routing.defaultLocale);
-}
-
-function getUrl(href: Href, locale: Locale) {
-  const pathname = getPathname({ locale, href });
-  return getBaseUrl() + pathname;
+  const entries: MetadataRoute.Sitemap = indexedStaticRoutes.flatMap((href) =>
+    siteLocales.map((locale) => ({
+      url: getLocalizedUrl(href, locale),
+      alternates: { languages: getLocalizedAlternates(href) },
+    }))
+  );
+  for (const locale of siteLocales) {
+    for (const story of getCaseStudies(locale)) {
+      const url = (loc: string, slug: string) =>
+        getBaseUrl() +
+        getPathname({
+          locale: loc,
+          href: { pathname: "/case-studies/[slug]", params: { slug } },
+        });
+      const languages = Object.fromEntries(
+        getCaseStudyTranslations(story).map((item) => [
+          item.locale,
+          url(item.locale, item.slug),
+        ])
+      );
+      if (languages.en) languages["x-default"] = languages.en;
+      entries.push({ url: url(locale, story.slug), alternates: { languages } });
+    }
+  }
+  return entries;
 }

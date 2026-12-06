@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { ScrollAwareHeader } from "@/components/scroll-aware-header";
+import { BlendCursor } from "@/components/portfolio/blend-cursor";
+import { StoryNavigationProvider } from "@/components/portfolio/story-navigation";
 import { routing } from "@/i18n/routing";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -22,14 +23,15 @@ export default async function WebsiteLayout(props: Props) {
   setRequestLocale(locale);
 
   return (
-    <>
-      <div className="relative isolate flex flex-col">
+    <StoryNavigationProvider>
+      <div className="portfolio-layout relative isolate flex flex-col">
         <Header languageToggle={props.languageToggle} />
         <main id="main-content" className="flex flex-1 flex-col justify-center">
           {props.children}
         </main>
       </div>
       <Footer locale={locale} />
-    </>
+      <BlendCursor />
+    </StoryNavigationProvider>
   );
 }

@@ -7,39 +7,69 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --editorial-dark: #11110f;
-  --editorial-dark-raised: #181412;
-  --editorial-dark-foreground: #f2ece2;
-  --editorial-dark-muted: rgb(238 231 220 / 0.72);
-  --editorial-dark-subtle: rgb(238 231 220 / 0.58);
-  --editorial-dark-rule: rgb(255 255 255 / 0.14);
-  --editorial-dark-rule-strong: rgb(255 255 255 / 0.24);
-  --editorial-paper: hsl(43 24% 91%);
-  --editorial-paper-raised: hsl(42 24% 94%);
-  --editorial-ink: hsl(60 6% 9%);
+  /* Shared palette supplied by Eduard. */
+  --palette-black: #000;
+  --palette-white: #fff;
+  --palette-off-white: #f8f8f7;
+  --palette-off-black: #2a2521;
+  --palette-mid-white: #d0d0c8;
+  --palette-mid-black: #5e5855;
+  --palette-grey-10: #1d1d1d;
+  --palette-grey-30: #4c4c4c;
+  --palette-grey-60: #7a7a7a;
+  --palette-grey-80: #ccc;
+  --palette-grey-97: #f7f7f7;
+  /* Accent: brick red. Light value is for text and fills on paper (5.1:1 on
+     --background); the dark value is for text and fills on warm graphite
+     (7.5:1). Both pass WCAG AA for body text. */
+  --palette-oxblood: #c0391b;
+  --palette-oxblood-light: #f19378;
+  /* Warm graphite dark surfaces: background → raised → sunken. */
+  --palette-graphite-900: #1c1b19;
+  --palette-graphite-800: #242320;
+  --palette-graphite-700: #2a2926;
+  --palette-graphite-600: #3a3834;
+  --palette-graphite-500: #4a4843;
+  --palette-graphite-fg: #ecebe6;
+  --palette-graphite-muted: #a9a69d;
+  /* Light paper surfaces. */
+  --palette-paper-sunken: #f0efeb;
+  --palette-paper-rule: #dddcd5;
+
+  --editorial-dark: var(--palette-graphite-900);
+  --editorial-dark-raised: var(--palette-graphite-800);
+  --editorial-dark-foreground: var(--palette-graphite-fg);
+  --editorial-dark-muted: var(--palette-graphite-muted);
+  --editorial-dark-subtle: var(--palette-graphite-muted);
+  --editorial-dark-rule: var(--palette-graphite-600);
+  --editorial-dark-rule-strong: var(--palette-graphite-500);
+  --editorial-paper: var(--palette-off-white);
+  --editorial-paper-raised: var(--palette-white);
+  --editorial-ink: var(--palette-off-black);
   --editorial-clay: #a96f52;
   --editorial-clay-dark: #281c18;
   --dark-background: var(--editorial-dark);
-  --background: hsl(43 24% 91%);
-  --foreground: hsl(60 6% 9%);
-  --card: hsl(42 24% 94%);
-  --card-foreground: hsl(60 6% 9%);
-  --popover: hsl(223.8136 -172.5242% 100.0000%);
-  --popover-foreground: hsl(223.8136 0.0000% 3.9388%);
-  --primary: hsl(72 88% 57%);
-  --primary-text: var(--editorial-ink);
-  --primary-foreground: var(--editorial-ink);
-  --secondary: hsl(23 34% 49%);
-  --secondary-foreground: hsl(223.8136 0.0000% 9.0527%);
-  --muted: hsl(38 16% 84%);
-  --muted-foreground: hsl(35 7% 34%);
-  --accent: hsl(223.8136 0.0002% 96.0587%);
-  --accent-foreground: hsl(223.8136 0.0000% 9.0527%);
+  --background: var(--palette-off-white);
+  --foreground: var(--palette-off-black);
+  --card: var(--palette-white);
+  --card-foreground: var(--palette-off-black);
+  --popover: var(--palette-white);
+  --popover-foreground: var(--palette-off-black);
+  --primary: var(--palette-oxblood);
+  --primary-text: var(--palette-oxblood);
+  --primary-foreground: var(--palette-white);
+  --secondary: var(--palette-paper-sunken);
+  --secondary-foreground: var(--palette-off-black);
+  --muted: var(--palette-paper-sunken);
+  --muted-foreground: var(--palette-mid-black);
+  --accent: var(--palette-paper-sunken);
+  --accent-foreground: var(--palette-off-black);
+  --surface-raised: var(--palette-white);
   --destructive: hsl(351.7303 123.6748% 40.5257%);
   --destructive-foreground: hsl(223.8136 -172.5242% 100.0000%);
-  --border: hsl(40 8% 59%);
-  --input: hsl(223.8136 0.0001% 89.8161%);
-  --ring: hsl(223.8136 0.0000% 63.0163%);
+  --border: var(--palette-paper-rule);
+  --input: var(--palette-mid-white);
+  --ring: var(--primary);
   --chart-1: hsl(211.788 101.9718% 78.6759%);
   --chart-2: hsl(217.4076 91.3672% 59.5787%);
   --chart-3: hsl(221.4336 86.3731% 54.0624%);
@@ -64,7 +94,7 @@
   --sidebar-border: hsl(223.8136 0.0001% 89.8161%);
   --sidebar-ring: hsl(223.8136 0.0000% 63.0163%);
   --font-sans: var(--font-manrope), sans-serif;
-  --font-serif: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-cardo), Georgia, serif;
   --font-mono: var(--font-dm-mono), monospace;
   --radius: 0.375rem;
   --shadow-x: 0;
@@ -92,26 +122,28 @@
 }
 
 .dark {
-  --background: var(--dark-background);
-  --foreground: hsl(42 24% 93%);
-  --card: hsl(223.8136 0.0000% 9.0527%);
-  --card-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --popover: hsl(223.8136 0.0000% 14.9382%);
-  --popover-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --primary: hsl(72 88% 61%);
-  --primary-text: var(--primary);
-  --primary-foreground: hsl(60 6% 9%);
-  --secondary: hsl(223.8136 0.0000% 14.9382%);
-  --secondary-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --muted: hsl(223.8136 0.0000% 14.9382%);
-  --muted-foreground: hsl(223.8136 0.0000% 83.0163%);
-  --accent: hsl(223.8136 0.0000% 25.0471%);
-  --accent-foreground: hsl(223.8136 0.0004% 98.0256%);
+  --dark-background: var(--palette-graphite-900);
+  --background: var(--palette-graphite-900);
+  --foreground: var(--palette-graphite-fg);
+  --card: var(--palette-graphite-800);
+  --card-foreground: var(--palette-graphite-fg);
+  --popover: var(--palette-graphite-800);
+  --popover-foreground: var(--palette-graphite-fg);
+  --primary: var(--palette-oxblood-light);
+  --primary-text: var(--palette-oxblood-light);
+  --primary-foreground: var(--palette-graphite-900);
+  --secondary: var(--palette-graphite-700);
+  --secondary-foreground: var(--palette-graphite-fg);
+  --muted: var(--palette-graphite-700);
+  --muted-foreground: var(--palette-graphite-muted);
+  --accent: var(--palette-graphite-700);
+  --accent-foreground: var(--palette-graphite-fg);
+  --surface-raised: var(--palette-graphite-800);
   --destructive: hsl(358.7594 101.8439% 69.8357%);
   --destructive-foreground: hsl(223.8136 0.0004% 98.0256%);
-  --border: hsl(223.8136 0.0000% 15.5096%);
-  --input: hsl(223.8136 0.0000% 20.3885%);
-  --ring: hsl(223.8136 0.0000% 45.1519%);
+  --border: var(--palette-graphite-600);
+  --input: var(--palette-graphite-500);
+  --ring: var(--primary);
   --chart-1: hsl(211.788 101.9718% 78.6759%);
   --chart-2: hsl(217.4076 91.3672% 59.5787%);
   --chart-3: hsl(221.4336 86.3731% 54.0624%);
@@ -136,7 +168,7 @@
   --sidebar-border: hsl(223.8136 0.0000% 15.5096%);
   --sidebar-ring: hsl(223.8136 0.0000% 32.1993%);
   --font-sans: var(--font-manrope), sans-serif;
-  --font-serif: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-cardo), Georgia, serif;
   --font-mono: var(--font-dm-mono), monospace;
   --radius: 0.375rem;
   --shadow-x: 0;
@@ -169,6 +201,7 @@
   --color-primary: var(--primary);
   --color-primary-text: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
+  --color-surface-raised: var(--surface-raised);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -234,6 +267,57 @@
   --radius: var(----radius);
 }
 
+/* ---------------------------------------------------------------------------
+   Portfolio scale. Each step generates a Tailwind utility:
+   text-display, text-title, text-heading, text-lead, text-body, text-small,
+   text-caption, text-label — with line-height and letter-spacing per role.
+   Display sizes (Cardo) tighten; small and uppercase sizes open up.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-display: var(--font-cardo), Georgia, serif;
+
+  --text-display: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.015em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.7;
+  --text-lead--letter-spacing: -0.005em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: 0em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-small--letter-spacing: 0.003em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.01em;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.1em;
+
+  /* Vertical rhythm. page-top: space above a page's first title.
+     block: between major blocks. stack-*: inside a block. */
+  --spacing-page-top: clamp(7rem, 2rem + 13vw, 16rem);
+  --spacing-block: clamp(4rem, 2.5rem + 4vw, 6.5rem);
+  --spacing-gallery-row: clamp(3rem, 2rem + 2vw, 4.5rem);
+  --spacing-stack-lg: 2.5rem;
+  --spacing-stack: 1.5rem;
+  --spacing-stack-sm: 0.75rem;
+
+  /* Reading measure for body copy (~65 characters). */
+  --container-measure: 40rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-hover: 200ms;
+  --duration-reveal: 550ms;
+}
+
 html,
 body {
   background-color: var(--background);
@@ -276,7 +360,7 @@ html.theme-changing *::after {
   }
 
   .editorial-label {
-    @apply font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em];
+    @apply font-mono text-label font-medium uppercase;
   }
 
   .editorial-section {
@@ -844,4 +928,371 @@ html.theme-changing *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Transparent side rails remain in view without framing the page. */
+.portfolio-layout {
+  --portfolio-rail-width: clamp(14rem, 20vw, 22rem);
+  min-height: 100svh;
+  margin-inline: var(--portfolio-rail-width);
+}
+header.portfolio-header {
+  position: static;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.portfolio-left-rail,
+.portfolio-right-rail {
+  position: fixed;
+  top: 0;
+  height: 100svh;
+  z-index: 40;
+  background: transparent;
+  border: 0;
+  /* The rails span the full viewport height over the footer; only their
+     own content takes clicks. */
+  pointer-events: none;
+}
+.portfolio-left-rail *,
+.portfolio-right-rail * {
+  pointer-events: auto;
+}
+.portfolio-left-rail {
+  left: 0;
+  width: var(--portfolio-rail-width, clamp(14rem, 20vw, 22rem));
+  padding: 2.5rem 0 2.5rem 2rem;
+}
+.portfolio-name {
+  display: block;
+  width: fit-content;
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.portfolio-side-nav {
+  position: absolute;
+  top: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.portfolio-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: .875rem;
+  color: var(--muted-foreground);
+  transition: color 160ms;
+}
+.portfolio-nav-link:hover {
+  color: var(--foreground);
+}
+.portfolio-nav-marker {
+  position: absolute;
+  left: -1rem;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  opacity: 0;
+}
+.portfolio-nav-link.is-active .portfolio-nav-marker {
+  opacity: 1;
+}
+.portfolio-name:focus-visible,
+.portfolio-nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.portfolio-right-rail {
+  right: 0;
+  width: var(--portfolio-rail-width, clamp(14rem, 20vw, 22rem));
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: 2rem 2rem 2rem 0;
+}
+.portfolio-right-rail button {
+  font-size: .75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 79.99rem) {
+  .portfolio-layout {
+    --portfolio-rail-width: 10rem;
+  }
+  .portfolio-left-rail {
+    padding: 2.5rem 0 2.5rem 1.5rem;
+  }
+  .portfolio-right-rail {
+    padding-right: 1.5rem;
+  }
+  .portfolio-nav-link {
+    font-size: .8125rem;
+  }
+}
+@media (max-width: 1024px) {
+  .portfolio-layout {
+    --portfolio-rail-width: 0rem;
+    margin-inline: 0;
+  }
+  .portfolio-left-rail {
+    padding: 1.5rem 0 1.5rem .75rem;
+  }
+  .portfolio-name {
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+  .portfolio-nav-link {
+    font-size: .6875rem;
+    max-width: 4rem;
+    line-height: 1.4;
+  }
+  .portfolio-nav-marker {
+    left: -.5rem;
+    width: 3px;
+    height: 3px;
+  }
+  .portfolio-right-rail {
+    padding: 1rem 0;
+    gap: 0;
+  }
+  .portfolio-right-rail button {
+    font-size: .6875rem;
+    padding-inline: .25rem;
+  }
+  .portfolio-layout .editorial-shell {
+    padding-inline: 1.25rem; /* matches the mobile header inset */
+  }
+  .portfolio-layout main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .portfolio-layout footer a {
+    overflow-wrap: anywhere;
+  }
+}
+
+.portfolio-layout main :is(h1, h2):not(.editorial-label) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.portfolio-story-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .5rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.portfolio-story-breadcrumb .portfolio-name {
+  font-size: inherit;
+}
+.portfolio-side-nav {
+  left: 2rem;
+  right: 0;
+  max-height: calc(100svh - 15rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-left: 1rem;
+  margin-left: -1rem;
+}
+.portfolio-side-nav .portfolio-nav-link {
+  flex-shrink: 0;
+  padding-block: .2rem;
+  line-height: 1.4;
+}
+@media (max-width: 79.99rem) {
+  .portfolio-side-nav {
+    left: 1.5rem;
+    right: 0;
+  }
+}
+@media (max-width: 1024px) {
+  .portfolio-story-breadcrumb {
+    font-size: .625rem;
+    gap: .25rem;
+    overflow-wrap: anywhere;
+  }
+  .portfolio-side-nav {
+    left: .75rem;
+    right: 0;
+    top: 11rem;
+    max-height: calc(100svh - 12rem);
+  }
+}
+
+:root {
+  --portfolio-label-color: var(--muted-foreground);
+}
+.portfolio-name,
+.portfolio-nav-link,
+.portfolio-story-breadcrumb,
+.portfolio-right-rail button,
+.portfolio-layout .portfolio-meta-label,
+.portfolio-layout .editorial-label,
+.portfolio-layout dt {
+  color: var(--portfolio-label-color);
+}
+
+.portfolio-left-rail {
+  padding-right: 0;
+}
+.portfolio-side-nav {
+  right: 0;
+}
+.portfolio-right-rail {
+  padding-left: 0;
+}
+
+.portfolio-nav-link.is-active {
+  color: var(--primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Polish layer: inline links, paper grain, blend cursor, image lens.
+   --------------------------------------------------------------------------- */
+
+/* Inline text link: underline draws in from the left, colour shifts to the
+   accent. Used inside running copy. */
+.inline-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    color var(--duration-hover) ease-out,
+    background-size 350ms var(--ease-out-expo);
+}
+.inline-link:hover {
+  color: var(--primary-text);
+  background-size: 100% 1px;
+}
+.inline-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+/* Standalone link (résumé, back): a faint resting rule, the accent line
+   draws over it on hover. */
+.inline-link-ruled {
+  padding-bottom: 0.125rem;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--border), var(--border));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+}
+.inline-link-ruled:hover {
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Paper grain: a static noise tile painted into the page background. No JS,
+   no GPU, nothing moves. Media and surfaces sit above it untouched. */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .045 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media print {
+  body,
+  .dark body {
+    background-image: none;
+  }
+}
+
+/* Blend cursor. Position is written straight from pointer events (no
+   easing); only the size eases. */
+html.has-blend-cursor,
+html.has-blend-cursor * {
+  cursor: none !important;
+}
+html.has-blend-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+.blend-cursor {
+  --cursor-scale: 0.114; /* 10px of the 88px disc */
+  --cursor-press: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+  will-change: transform;
+}
+.blend-cursor[data-visible="true"] {
+  opacity: 1;
+}
+.blend-cursor[data-state="text"] {
+  opacity: 0;
+}
+.blend-cursor[data-state="link"] {
+  --cursor-scale: 0.41; /* 36px */
+}
+.blend-cursor[data-state="view"] {
+  --cursor-scale: 1;
+}
+.blend-cursor[data-pressed="true"] {
+  --cursor-press: 0.82;
+}
+.blend-cursor-dot {
+  position: absolute;
+  top: -2.75rem;
+  left: -2.75rem;
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: #fff;
+  transform: scale(calc(var(--cursor-scale) * var(--cursor-press)));
+  transition: transform 320ms var(--ease-out-expo);
+}
+.blend-cursor-label {
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--text-label--letter-spacing);
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.blend-cursor[data-state="view"] .blend-cursor-label {
+  opacity: 1;
+  transition-delay: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blend-cursor-dot,
+  .blend-cursor-label {
+    transition: none;
+  }
+}
+@media print {
+  .blend-cursor {
+    display: none;
+  }
+}
+
+/* Image lens canvas sits exactly over its image and only shows while the
+   effect is running. */
+.lens-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
 }

@@ -11,7 +11,7 @@ export function ManageCookiesButton({
       onClick={() =>
         window.dispatchEvent(new CustomEvent(SHOW_COOKIE_BANNER_EVENT))
       }
-      className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
+      className="inline-flex min-h-11 items-center text-left text-caption text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
       {children}
     </button>

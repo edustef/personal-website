@@ -1,10 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Link } from "@/i18n/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
@@ -88,133 +87,106 @@ export function CookieBanner() {
     setIsVisible(false);
   };
 
+  const reduceMotion = useReducedMotion();
+  const actionClass =
+    "min-h-11 flex-1 border border-border px-4 py-2.5 text-sm font-normal text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none";
+
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
+        <motion.aside
+          aria-labelledby="cookie-banner-title"
+          initial={{ y: reduceMotion ? 0 : 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-4 left-4 right-4 z-[9999] mx-auto max-w-4xl"
+          exit={{ y: reduceMotion ? 0 : 8, opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
+          className="fixed bottom-4 left-4 right-4 z-[9999] max-h-[calc(100svh-2rem)] overflow-y-auto border border-border bg-background p-5 text-foreground sm:left-auto sm:w-[30rem] sm:p-6"
         >
-          <div className="overflow-hidden rounded-2xl border border-border bg-card/95 p-6 backdrop-blur-md shadow-2xl">
-            <div className="flex flex-col gap-6">
-              {isExpanded && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  className="space-y-6"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="space-y-4 w-full">
-                      {/* Essential storage */}
-                      <div className="flex flex-col gap-2">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <Switch disabled checked id="necessary" />
-                            <Label
-                              htmlFor="necessary"
-                              className="text-sm font-semibold text-foreground/60"
-                            >
-                              {t("essential.title")}
-                            </Label>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {t("essential.description")}
-                        </p>
-                      </div>
+          <h2
+            id="cookie-banner-title"
+            className="font-serif text-2xl font-normal leading-tight tracking-[-0.025em]"
+          >
+            {t("title")}
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            {t("description")}{" "}
+            <Link
+              href="/privacy-policy"
+              className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            >
+              {t("privacyLink")}
+            </Link>
+            .
+          </p>
 
-                      {/* Optional analytics and marketing */}
-                      <div className="flex flex-col gap-2">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <Switch
-                              id="tracking"
-                              checked={trackingConsent}
-                              onCheckedChange={setTrackingConsent}
-                              className="data-[state=checked]:bg-primary"
-                            />
-                            <Label
-                              htmlFor="tracking"
-                              className="text-sm font-semibold text-primary"
-                            >
-                              {t("optional.title")}
-                            </Label>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {t("optional.description")}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <h3 className="text-lg font-bold tracking-tight">
-                    {t("title")}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t("description")}{" "}
-                    <Link
-                      href="/privacy-policy"
-                      className="transition-colors hover:text-foreground"
-                    >
-                      {t("privacyLink")}
-                    </Link>
-                    .
-                  </p>
+          {isExpanded && (
+            <div className="mt-5 divide-y divide-border border-y border-border">
+              <div className="py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <Label htmlFor="necessary" className="text-sm font-normal">
+                    {t("essential.title")}
+                  </Label>
+                  <Switch
+                    disabled
+                    checked
+                    id="necessary"
+                    className="data-[state=checked]:bg-foreground [&_[data-slot=switch-thumb]]:bg-background"
+                  />
                 </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 min-w-fit">
-                  {!isExpanded ? (
-                    <>
-                      <Button
-                        variant="outline"
-                        onClick={() => setIsExpanded(true)}
-                        className="border-border text-foreground hover:bg-muted"
-                      >
-                        {t("manage")}
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={handleRejectOptional}
-                        className="border-border text-foreground hover:bg-muted"
-                      >
-                        {t("reject")}
-                      </Button>
-                      <Button
-                        onClick={handleAcceptAll}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8"
-                      >
-                        {t("accept")}
-                      </Button>
-                    </>
-                  ) : (
-                    <>
-                      <Button
-                        variant="outline"
-                        onClick={() => setIsExpanded(false)}
-                        className="border-border text-foreground hover:bg-muted"
-                      >
-                        {t("close")}
-                      </Button>
-                      <Button
-                        onClick={handleSaveSettings}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8"
-                      >
-                        {t("save")}
-                      </Button>
-                    </>
-                  )}
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("essential.description")}
+                </p>
+              </div>
+              <div className="py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <Label htmlFor="tracking" className="text-sm font-normal">
+                    {t("optional.title")}
+                  </Label>
+                  <Switch
+                    id="tracking"
+                    checked={trackingConsent}
+                    onCheckedChange={setTrackingConsent}
+                    className="data-[state=checked]:bg-foreground data-[state=unchecked]:bg-muted [&_[data-slot=switch-thumb]]:bg-background"
+                  />
                 </div>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t("optional.description")}
+                </p>
               </div>
             </div>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            {isExpanded ? (
+              <>
+                <button type="button" onClick={() => setIsExpanded(false)} className={actionClass}>
+                  {t("close")}
+                </button>
+                <button type="button" onClick={handleSaveSettings} className={actionClass}>
+                  {t("save")}
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" onClick={handleRejectOptional} className={actionClass}>
+                  {t("reject")}
+                </button>
+                <button type="button" onClick={handleAcceptAll} className={actionClass}>
+                  {t("accept")}
+                </button>
+              </>
+            )}
           </div>
-        </motion.div>
+          {!isExpanded && (
+            <button
+              type="button"
+              onClick={() => setIsExpanded(true)}
+              className="mt-2 min-h-11 text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            >
+              {t("manage")}
+            </button>
+          )}
+        </motion.aside>
       )}
     </AnimatePresence>
   );
