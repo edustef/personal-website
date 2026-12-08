@@ -1,6 +1,7 @@
 "use client";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { turnPage } from "@/components/route-transition";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
@@ -20,6 +21,7 @@ export function LanguageToggle({
 }) {
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const t = useTranslations("portfolioSite.language");
   const destinations =
     hrefs ??
@@ -55,6 +57,21 @@ export function LanguageToggle({
                 lang={id}
                 title={title}
                 aria-label={t("switchTo", { language: title })}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                  )
+                    return;
+                  // The switch gets the page transition too (React doesn't
+                  // animate a change of locale by itself).
+                  event.preventDefault();
+                  turnPage(() =>
+                    router.push(destination.href as "/", { locale: id })
+                  );
+                }}
                 className="inline-switch-option"
               >
                 {id.toUpperCase()}

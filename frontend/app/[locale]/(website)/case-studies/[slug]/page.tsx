@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/portfolio/back-link";
 import { CaseStudyCard } from "@/components/portfolio/case-study-card";
 import { DraftMedia } from "@/components/portfolio/draft-media";
 import { LensImage } from "@/components/portfolio/lens-image";
@@ -12,6 +13,7 @@ import { getBaseUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export function generateStaticParams() {
@@ -86,7 +88,32 @@ export default async function CaseStudyPage({ params }: Props) {
             : "Local draft — content under review"}
         </p>
       ) : null}
-      <header className="pb-stack-lg">
+      <BackLink storyId={story.id} label={t("back")} />
+      {/* Same name as the story's card: the card's image morphs into this one and back. */}
+      <ViewTransition
+        name={`case-image-${locale}-${story.id}`}
+        share="case-morph"
+        default="none"
+      >
+        <div className="group relative aspect-[1.6/1] overflow-hidden bg-muted">
+          {story.images ? (
+            <LensImage
+              src={story.images.desktop}
+              alt={
+                story.placeholderMedia ? "" : (story.imageAlt ?? story.title)
+              }
+              fill
+              priority
+              placeholder="blur"
+              sizes="(min-width: 1440px) 1344px, 94vw"
+              className="object-cover object-top"
+            />
+          ) : (
+            <DraftMedia title={story.title} locale={locale} />
+          )}
+        </div>
+      </ViewTransition>
+      <header className="pt-stack-lg">
         <p className="editorial-label text-muted-foreground">
           {t(`context.${story.context}`)} / {t(`lifecycle.${story.lifecycle}`)}
         </p>
@@ -115,21 +142,6 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </dl>
       </header>
-      <div className="group relative aspect-[1.6/1] overflow-hidden bg-muted">
-        {story.images ? (
-          <LensImage
-            src={story.images.desktop}
-            alt={story.placeholderMedia ? "" : (story.imageAlt ?? story.title)}
-            fill
-            priority
-            placeholder="blur"
-            sizes="(min-width: 1440px) 1344px, 94vw"
-            className="object-cover object-top"
-          />
-        ) : (
-          <DraftMedia title={story.title} locale={locale} />
-        )}
-      </div>
       <div className="mt-block">
         <div className="space-y-block">
           {story.sections.map((section) => (
