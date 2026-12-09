@@ -6,10 +6,12 @@ import {
   useActiveStorySection,
   useStoryNavigation,
 } from "@/components/portfolio/story-navigation";
+import { riseIn } from "@/components/route-transition";
 import { ModeToggle } from "@/components/theme-toggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useLayoutEffect, useRef } from "react";
 import styles from "./header.module.css";
 
 type HeaderProps = { className?: string; languageToggle?: React.ReactNode };
@@ -18,6 +20,23 @@ export function Header({ className, languageToggle }: HeaderProps) {
   const pathname = usePathname();
   const story = useStoryNavigation();
   const activeSection = useActiveStorySection(story?.sections);
+  const leftRail = useRef<HTMLDivElement>(null);
+  const shownStory = useRef(story?.id);
+
+  // Entering or leaving a case study changes the side nav (the name becomes
+  // a breadcrumb, the links become the story's contents), so its text rises
+  // in with the page's (route-transition.tsx). Not on first load.
+  useLayoutEffect(() => {
+    if (shownStory.current === story?.id) return;
+    shownStory.current = story?.id;
+    const rail = leftRail.current;
+    if (!rail) return;
+    riseIn(
+      rail.querySelectorAll<HTMLElement>(
+        ".portfolio-name:not(.portfolio-story-breadcrumb *), .portfolio-story-breadcrumb, .portfolio-nav-link"
+      )
+    );
+  }, [story?.id]);
   const primaryNavigation = (["/", "/about"] as const).map((href) => {
     const active =
       href === "/"
@@ -46,7 +65,10 @@ export function Header({ className, languageToggle }: HeaderProps) {
       >
         {t("skip")}
       </a>
-      <div className={cn("portfolio-left-rail", styles.leftRail)}>
+      <div
+        ref={leftRail}
+        className={cn("portfolio-left-rail", styles.leftRail)}
+      >
         {story ? (
           <div className={cn("portfolio-story-breadcrumb", styles.identity)}>
             <Link

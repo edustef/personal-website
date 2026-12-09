@@ -28,9 +28,84 @@ function keepPageSnapshot() {
   }
   const root = document.documentElement;
   root.dataset.routeVt = "";
+  staggerIn();
   return () => {
     delete root.dataset.routeVt;
   };
+}
+
+/** The text blocks that rise in one after another on a new page. */
+const STAGGERED =
+  "h1:not(.sr-only), h2, h3, h4, p, li, dt, dd, figcaption, blockquote, .editorial-label, .back-link";
+/**
+ * How long the old page takes to fade out (route-fade-out in globals.css).
+ * Nothing of the new page shows before it is gone.
+ */
+const OLD_PAGE_FADE = 200;
+/** Delay between two blocks, and how many blocks get a later start. */
+const STAGGER_STEP = 55;
+const STAGGER_MAX_STEPS = 9;
+
+/** When the current page's stagger started, for `riseIn` calls that come later. */
+let staggerStartedAt = Number.NEGATIVE_INFINITY;
+
+/**
+ * Makes each block rise a little and come into focus, one after another in
+ * reading order (rows top to bottom, then left to right), starting once the
+ * old page has faded out. Blocks outside the viewport, or not shown, are
+ * left alone. Used for the page's text (`staggerIn`) and for the side nav
+ * when it changes with the page (header.tsx), which can happen a little after
+ * the page itself: those then keep to the same start.
+ */
+export function riseIn(elements: Iterable<HTMLElement>) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sinceStart = performance.now() - staggerStartedAt;
+  const start =
+    sinceStart < 1000 ? Math.max(0, OLD_PAGE_FADE - sinceStart) : OLD_PAGE_FADE;
+  const viewport = window.innerHeight;
+  const blocks = [...elements]
+    .map((el) => ({ el, box: el.getBoundingClientRect() }))
+    .filter(({ box }) => box.height > 0 && box.bottom > 0 && box.top < viewport)
+    .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left);
+  blocks.forEach(({ el }, i) => {
+    el.animate(
+      [
+        { opacity: 0, transform: "translateY(0.9rem)", filter: "blur(6px)" },
+        { opacity: 1, transform: "none", filter: "blur(0)" },
+      ],
+      {
+        duration: 620,
+        delay: start + Math.min(i, STAGGER_MAX_STEPS) * STAGGER_STEP,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      }
+    );
+  });
+}
+
+/**
+ * Brings the new page in once the old one has faded out: images and rules
+ * fade in, and the text rises in block by block (`riseIn`). These animations
+ * run on the live page (both Chrome and Safari show it live under the
+ * transition). A block inside another one (a <p> in an <li>) moves with its
+ * parent. Shared case-study images morph on their own.
+ */
+function staggerIn() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const main = document.getElementById("main-content");
+  if (!main) return;
+  staggerStartedAt = performance.now();
+  main.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 360,
+    delay: OLD_PAGE_FADE,
+    easing: "cubic-bezier(0, 0, 0.2, 1)",
+    fill: "backwards",
+  });
+  riseIn(
+    [...main.querySelectorAll<HTMLElement>(STAGGERED)].filter(
+      (el) => !el.parentElement?.closest(STAGGERED)
+    )
+  );
 }
 
 /** Called when a new page has mounted, for `turnPage`. */

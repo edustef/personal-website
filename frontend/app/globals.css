@@ -1473,7 +1473,9 @@ html.has-blend-cursor :is(input, textarea, [contenteditable="true"]) {
    Run by the browser's View Transitions; route-transition.tsx starts one per
    route and sets `data-route-vt` on <html> while it runs. The page itself
    only fades; a case study's image grows out of its card into the hero (and
-   shrinks back into the card on the way back). `html:not([data-sweep])`
+   shrinks back into the card on the way back). Once the old page has faded
+   out, the new page's text rises in block by block (staggerIn in
+   route-transition.tsx). `html:not([data-sweep])`
    keeps these rules out of the theme sweep, which runs its own transition.
    Chrome keeps no picture of the new page here (React leaves the live page
    showing underneath), so the old picture fading out is the whole effect;
@@ -1503,10 +1505,10 @@ html[data-route-vt]::view-transition-group(root) {
   animation: none;
 }
 html[data-route-vt]::view-transition-old(root) {
-  animation: route-fade-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: route-fade-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 html[data-route-vt]::view-transition-new(root) {
-  animation: route-fade-in 300ms cubic-bezier(0, 0, 0.2, 1) 60ms both;
+  animation: route-fade-in 300ms cubic-bezier(0, 0, 0.2, 1) 200ms both;
 }
 /* A card image whose partner is off screen just fades with the old page. */
 html:not([data-sweep])::view-transition-old(.case-morph):only-child {
