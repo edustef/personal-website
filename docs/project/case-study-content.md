@@ -4,16 +4,16 @@ One collection combines employment, independent, personal and experimental proje
 
 Store locale-specific `.mdx` files under `frontend/content/portfolio/en` and `ro`. Frontmatter contains the structured story, including a `sections` array of `{id, title, body}`. Body text is rendered as plain paragraphs, not executable JSX. This first flow does not execute arbitrary MDX components.
 
-Required fields are defined by `caseStudySchema` in `frontend/lib/case-study-content.ts`: stable ID, title/description, explicit numeric order, publication state, project context/lifecycle, personal role, year, registered image ID/alt text, technologies and narrative sections with unique anchors. Translations share the stable ID and may have different filename slugs.
+Required fields are defined by `caseStudySchema` in `frontend/lib/case-study-content.ts`: stable ID, title/description, explicit numeric order, project context/lifecycle, personal role, year, technologies and narrative sections with unique anchors. A registered image ID and alt text are optional. Translations share the stable ID and may have different filename slugs.
 
-- `publication: draft` is locally previewable only when development preview is enabled. Editorial drafts under `frontend/content/drafts/case-studies/{locale}` are included in this preview; the directory is excluded from production and discovery. Drafts may omit registered images and alt text and render a neutral project-title placeholder instead. Published stories still require both media fields.
-- `publication: published` requires `approval.facts: true`, `approval.media: true`, and a nonempty internal `approval.evidence` reference. Keep sensitive source material in its approved private location; only the reference belongs in content.
-- Lifecycle (`shipped`, `in-progress`, `concept`) is separate from approval. An approved experiment can publish honestly as an experiment.
-- Legacy files without the new publication contract remain unpublished. Do not copy their existing outcome claims without reviewing evidence and permissions.
-- Unknown media, invalid published fields, duplicate story identities/slugs/section anchors and placeholder published copy fail with useful validation errors.
+- There are no drafts or publication states. Every `.mdx` file in `frontend/content/portfolio/{locale}` is live on the homepage, its own page and the sitemap. To take a case study down, move or delete its file.
+- A file that doesn't match the schema fails the build with a useful error (unknown media, duplicate IDs/slugs/section anchors, invalid fields). Nothing is hidden silently.
+- Case studies without registered media use generated placeholder art from `frontend/lib/placeholder-images.ts`, or a title card if there is none.
+- Lifecycle (`shipped`, `in-progress`, `concept`) describes the project, so an experiment can be shown honestly as an experiment.
 - Missing translations do not produce fake alternates or silently translated narratives.
+- `frontend/content/archive/old-portfolio` holds the old site's portfolio files in their old format. They aren't loaded. Rewrite one in the current format and move it to `content/portfolio` to show it.
 
-Use `frontend/content/templates/case-study.{en,ro}.mdx` and the development-only fixture as format examples, not as approved client content. The production gallery stays empty until real approved stories are published; that work is tracked in [#12](https://github.com/edustef/personal-website/issues/12). A working preview does not mean the content is approved.
+Use `frontend/content/templates/case-study.{en,ro}.mdx` as format examples.
 
 ## Appearance
 

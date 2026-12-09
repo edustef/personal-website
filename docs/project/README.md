@@ -17,7 +17,7 @@ Decided 18 October 2026, confirmed 6 December 2026: the site is a **personal por
 Related docs:
 
 - `routes.md`: route inventory, retired URLs and verification commands.
-- `case-study-content.md`: case-study format and publication rules.
+- `case-study-content.md`: case-study format and content rules.
 - `frontend/GLOSSARY.md`: shared terms.
 
 ## Code

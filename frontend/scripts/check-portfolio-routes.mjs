@@ -53,25 +53,22 @@ for (const token of [
   "/programari",
   "/schedule",
   "/blog",
-  "/drafts/",
-  "wavenote",
 ])
   assert.ok(!sitemap.includes(token), `Sitemap leaks ${token}`);
 assert.ok(sitemap.includes("/ro/despre"));
+assert.ok(sitemap.includes("/en/case-studies/wavenote"), "Sitemap lists case studies");
 checks++;
 const { response: pdf } = await read("/files/eduard-stefan-resume.pdf");
 assert.equal(pdf.status, 200);
 assert.match(pdf.headers.get("content-type"), /pdf/);
 checks++;
 for (const path of [
-  // Editorial drafts: previewable in development, never in production.
   "/en/case-studies/wavenote",
   "/ro/studii-de-caz/plinket",
 ]) {
   const { response, body } = await read(path);
-  assert.equal(response.status, production ? 404 : 200, path);
-  if (!production)
-    assert.match(body, /<meta name="robots" content="noindex, nofollow"/);
+  assert.equal(response.status, 200, path);
+  assert.doesNotMatch(body, /<meta name="robots" content="noindex/, path);
   checks++;
 }
 for (const path of [
@@ -86,11 +83,8 @@ for (const path of [
 const { body: home } = await read("/en");
 assert.ok(!home.includes('"@type":"FAQPage"'));
 assert.ok(!home.includes('"@type":"Service"'));
-if (production) {
-  assert.ok(!home.includes("/case-studies/wavenote"));
-  assert.ok(!home.includes("Development preview"));
-}
+assert.ok(home.includes("/case-studies/wavenote"), "Homepage lists case studies");
 checks++;
 console.log(
-  `${checks} HTTP route, discovery, asset, and publication checks passed (${production ? "production" : "development"}).`
+  `${checks} HTTP route, discovery, asset, and content checks passed (${production ? "production" : "development"}).`
 );

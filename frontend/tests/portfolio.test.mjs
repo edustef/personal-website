@@ -15,7 +15,6 @@ const valid = {
   title: "A reviewed story",
   description: "Project context",
   order: 1,
-  publication: "published",
   context: "employment",
   lifecycle: "shipped",
   role: "Frontend developer",
@@ -23,55 +22,30 @@ const valid = {
   imageId: "barbershop",
   imageAlt: "A project interface",
   technologies: ["TypeScript"],
-  sections: [{ id: "context", title: "Context", body: "Approved narrative." }],
-  approval: {
-    facts: true,
-    media: true,
-    evidence: "Internal approval reference",
-  },
+  sections: [{ id: "context", title: "Context", body: "Narrative." }],
 };
 function workspace(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-test-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const contentRoot = path.join(directory, "content");
-  const fixtureRoot = path.join(directory, "fixtures");
-  function write(data, filename = "story", locale = "en", fixture = false) {
-    const dir = path.join(fixture ? fixtureRoot : contentRoot, locale);
+  function write(data, filename = "story", locale = "en") {
+    const dir = path.join(contentRoot, locale);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
       path.join(dir, `${filename}.mdx`),
       `---\n${JSON.stringify(data)}\n---\n`
     );
   }
-  return {
-    write,
-    options: {
-      contentRoot,
-      fixtureRoot,
-      environment: "production",
-      preview: false,
-    },
-  };
+  return { write, options: { contentRoot } };
 }
-test("published stories require explicit facts, media permission and evidence", () => {
+test("a story parses without media, and duplicate section anchors fail", () => {
   assert.equal(parseCaseStudy(valid, "story.mdx").id, "first-story");
-  assert.throws(
-    () => parseCaseStudy({ ...valid, approval: undefined }, "bad.mdx"),
-    /bad.mdx: approval/
-  );
-  assert.throws(
-    () =>
-      parseCaseStudy(
-        { ...valid, approval: { ...valid.approval, media: false } },
-        "bad.mdx"
-      ),
-    /media/
-  );
-});
-test("a published narrative cannot contain placeholders or duplicate section anchors", () => {
-  assert.throws(
-    () => parseCaseStudy({ ...valid, title: "TODO write title" }, "bad"),
-    /placeholder/
+  assert.equal(
+    parseCaseStudy(
+      { ...valid, imageId: undefined, imageAlt: undefined },
+      "story.mdx"
+    ).id,
+    "first-story"
   );
   assert.throws(
     () =>
@@ -82,52 +56,16 @@ test("a published narrative cannot contain placeholders or duplicate section anc
     /unique/
   );
 });
-test("production excludes legacy content, drafts, and fixture content even with preview requested", (t) => {
+test("every file in the content folder is listed, in order", (t) => {
   const { write, options } = workspace(t);
-  write({ title: "Legacy case with unreviewed results" }, "legacy");
-  write(
-    { ...valid, id: "draft", publication: "draft", approval: undefined },
-    "draft"
-  );
-  write(
-    { ...valid, id: "fixture", publication: "draft", approval: undefined },
-    "fixture",
-    "en",
-    true
-  );
-  write(valid);
+  write({ ...valid, id: "second", order: 2 }, "second");
+  write({ ...valid, id: "first", order: 1 }, "first");
   assert.deepEqual(
-    readCaseStudies("en", { ...options, preview: true }).map((s) => s.id),
-    ["first-story"]
+    readCaseStudies("en", options).map((s) => s.id),
+    ["first", "second"]
   );
 });
-test("development preview includes valid drafts and fixtures, always labelled preview", (t) => {
-  const { write, options } = workspace(t);
-  write({ ...valid, publication: "draft", approval: undefined });
-  write(
-    { ...valid, id: "fixture", publication: "draft", approval: undefined },
-    "fixture",
-    "en",
-    true
-  );
-  assert.equal(readCaseStudies("en", options).length, 0);
-  const stories = readCaseStudies("en", {
-    ...options,
-    environment: "development",
-    preview: true,
-  });
-  assert.equal(stories.length, 2);
-  assert.ok(stories.every((s) => s.preview));
-});
-test("discovery remains published-only during development", (t) => {
-  const { write, options } = workspace(t);
-  write({ ...valid, publication: "draft" });
-  assert.deepEqual(
-    readCaseStudies("en", { ...options, environment: "development" }),
-    []
-  );
-});
-test("an invalid published story fails rather than silently disappearing", (t) => {
+test("an invalid story fails the build rather than silently disappearing", (t) => {
   const { write, options } = workspace(t);
   write({ ...valid, order: -1 });
   assert.throws(() => readCaseStudies("en", options), /en\/story.mdx: order/);
@@ -186,7 +124,7 @@ test("retained and unknown routes are not redirected or treated as legacy locale
   assert.equal(isSiteLocale("es"), false);
 });
 
-test("invalid published filenames cannot become route slugs", (t) => {
+test("invalid filenames cannot become route slugs", (t) => {
   const { write, options } = workspace(t);
   write(valid, "Unsafe Name");
   assert.throws(
@@ -195,24 +133,9 @@ test("invalid published filenames cannot become route slugs", (t) => {
   );
 });
 
- test("selected editorial drafts preview without media and never enter production or discovery", () => {
-  const options = { contentRoot: path.resolve("content/portfolio"), draftRoot: path.resolve("content/drafts/case-studies"), environment: "development", preview: true };
-  const ids = ["tuck", "sake", "ivana-psychology", "plinket", "wireframe"];
-  for (const locale of ["en", "ro"]) {
-    const stories = readCaseStudies(locale, options);
-    for (const id of ids) {
-      const story = stories.find(item => item.id === id);
-      assert.ok(story, `${locale}/${id} must be previewable`);
-      assert.equal(story.preview, true);
-      assert.equal(story.publication, "draft");
-    }
-    for (const override of [{ environment: "production" }, { preview: false }]) {
-      const visible = readCaseStudies(locale, { ...options, ...override });
-      assert.ok(visible.every(story => !ids.includes(story.id)));
-    }
-  }
- });
- test("published stories still require project media", () => {
-   assert.throws(() => parseCaseStudy({ ...valid, imageId: undefined }, "missing-media"), /registered media/);
-   assert.throws(() => parseCaseStudy({ ...valid, imageAlt: undefined }, "missing-alt"), /registered media/);
- });
+test("the real content folder lists every case study in both locales", () => {
+  const options = { contentRoot: path.resolve("content/portfolio") };
+  const ids = (locale) => readCaseStudies(locale, options).map((s) => s.id).sort();
+  assert.deepEqual(ids("en"), ["ivana-psychology", "plinket", "sake", "tuck", "wavenote", "wireframe"]);
+  assert.deepEqual(ids("ro"), ["ivana-psychology", "plinket", "sake", "tuck", "wireframe"]);
+});

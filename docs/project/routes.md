@@ -6,7 +6,7 @@ Only English (`/en`) and Romanian (`/ro`) are active. Primary navigation is Case
 | --- | --- | --- | --- |
 | Homepage/gallery | `/en` | `/ro` | Public, indexed; noindex in development |
 | About | `/en/about` | `/ro/despre` | Public, indexed |
-| Case-study detail | `/en/case-studies/:slug` | `/ro/studii-de-caz/:slug` | Published content only; local draft previews are noindex |
+| Case-study detail | `/en/case-studies/:slug` | `/ro/studii-de-caz/:slug` | Public, indexed; every file in `content/portfolio` |
 | Privacy | `/en/privacy-policy` | `/ro/politica-de-confidentialitate` | Footer, public/indexed |
 | Résumé | `/files/eduard-stefan-resume.pdf` | Same asset | About/footer download |
 
@@ -24,16 +24,16 @@ Known Spanish static URLs map to their English equivalent, and Spanish retired U
 
 Unknown URLs stay not-found rather than all redirecting to home.
 
-## Publication boundaries
+## Case-study content
 
-Homepage, case-study pages and the sitemap read the same validated content resolver. Legacy portfolio MDX without publication approval is excluded. Editorial drafts can be previewed locally in development. They are noindexed, left out of the sitemap and never load in production. A production build shows an empty gallery until approved stories are published ([#12](https://github.com/edustef/personal-website/issues/12)).
+Homepage, case-study pages and the sitemap read the same validated content resolver, and show every file in `frontend/content/portfolio/{locale}`. There are no drafts or publication states.
 
-Missing project translations are unavailable rather than silently substituted; locale controls disable them. Robots/noindex are discovery controls, not authorization.
+Missing project translations are unavailable rather than silently substituted; locale controls disable them.
 
 ## Verification
 
-- `npm run test:portfolio --workspace=frontend`: content/publication and route-policy tests.
+- `npm run test:portfolio --workspace=frontend`: content and route-policy tests.
 - `npm run test:routes --workspace=frontend`: live development HTTP route, metadata and discovery checks against `http://127.0.0.1:3000`.
-- `PORTFOLIO_TEST_URL=http://127.0.0.1:3001 npm run test:routes --workspace=frontend -- --production`: the same checks against a production build, including draft 404s.
+- `PORTFOLIO_TEST_URL=http://127.0.0.1:3001 npm run test:routes --workspace=frontend -- --production`: the same checks against a production build.
 
 Browser checks also cover card → story → gallery, copied URLs, locale switching, Back/Forward, keyboard focus, mobile, themes and reduced motion.

@@ -1,6 +1,6 @@
 import { BackLink } from "@/components/portfolio/back-link";
 import { CaseStudyCard } from "@/components/portfolio/case-study-card";
-import { DraftMedia } from "@/components/portfolio/draft-media";
+import { PlaceholderMedia } from "@/components/portfolio/placeholder-media";
 import { LensImage } from "@/components/portfolio/lens-image";
 import { RegisterStoryNavigation } from "@/components/portfolio/story-navigation";
 import { Link, getPathname } from "@/i18n/navigation";
@@ -23,7 +23,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const story = getCaseStudy(locale, slug, true);
+  const story = getCaseStudy(locale, slug);
   if (!story) notFound();
   const url = (loc: string, value: string) =>
     getBaseUrl() +
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: loc,
       href: { pathname: "/case-studies/[slug]", params: { slug: value } },
     });
-  const translations = getCaseStudyTranslations(story, true);
+  const translations = getCaseStudyTranslations(story);
   const languages = Object.fromEntries(
     translations.map((item) => [item.locale, url(item.locale, item.slug)])
   );
@@ -39,7 +39,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: story.title,
     description: story.description,
-    robots: story.preview ? { index: false, follow: false } : undefined,
     alternates: { canonical: url(locale, slug), languages },
     openGraph: {
       type: "article",
@@ -62,10 +61,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CaseStudyPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const story = getCaseStudy(locale, slug, true);
+  const story = getCaseStudy(locale, slug);
   if (!story) notFound();
   const t = await getTranslations({ locale, namespace: "portfolioSite" });
-  const stories = getCaseStudies(locale, true);
+  const stories = getCaseStudies(locale);
   // The two stories after this one, wrapping, so every page shows others.
   const index = stories.findIndex((item) => item.id === story.id);
   const more = stories
@@ -102,7 +101,7 @@ export default async function CaseStudyPage({ params }: Props) {
               className="object-cover object-top"
             />
           ) : (
-            <DraftMedia title={story.title} locale={locale} />
+            <PlaceholderMedia title={story.title} />
           )}
         </div>
       </ViewTransition>
