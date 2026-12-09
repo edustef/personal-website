@@ -5,8 +5,8 @@ export default async function CaseStudyLanguageToggle({
   params,
 }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
-  const story = getCaseStudy(locale, slug, true);
-  const translations = story ? getCaseStudyTranslations(story, true) : [];
+  const story = getCaseStudy(locale, slug);
+  const translations = story ? getCaseStudyTranslations(story) : [];
   return (
     <LanguageToggle
       hrefs={translations.map((item) => ({

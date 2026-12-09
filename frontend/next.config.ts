@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.tail5b0ee7.ts.net", "100.*.*.*"],
   reactCompiler: true,
   skipProxyUrlNormalize: true,
-  outputFileTracingExcludes: { "/*": ["./content/fixtures/**/*"] },
 
   turbopack: {
     root: path.join(__dirname, ".."),

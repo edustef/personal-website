@@ -33,8 +33,7 @@ The site is available at [http://localhost:3000](http://localhost:3000).
 
 Localized content lives in the frontend workspace:
 
-- `frontend/content/portfolio/{locale}` — published case studies
-- `frontend/content/drafts/case-studies/{locale}` — draft case studies (development preview only)
+- `frontend/content/portfolio/{locale}` — case studies (every file here is live)
 - `frontend/messages/{locale}.json` — interface copy
 
 Supported locales are `en` and `ro`. See `docs/project/case-study-content.md` for the case-study format.

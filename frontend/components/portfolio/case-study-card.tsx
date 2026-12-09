@@ -2,8 +2,8 @@ import { Link } from "@/i18n/navigation";
 import type { getCaseStudies } from "@/lib/case-studies";
 import { getTranslations } from "next-intl/server";
 import { ViewTransition } from "react";
-import { DraftMedia } from "./draft-media";
 import { LensImage } from "./lens-image";
+import { PlaceholderMedia } from "./placeholder-media";
 
 type Story = ReturnType<typeof getCaseStudies>[number];
 
@@ -46,17 +46,12 @@ export async function CaseStudyCard({
               className="object-cover object-top"
             />
           ) : (
-            <DraftMedia title={story.title} locale={locale} />
+            <PlaceholderMedia title={story.title} />
           )}
         </div>
       </ViewTransition>
       <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-body">
         <h3 className="font-normal">{story.title}</h3>
-        {story.preview ? (
-          <span className="border border-border px-1.5 py-px text-caption text-muted-foreground">
-            {locale === "ro" ? "Schiță" : "Draft"}
-          </span>
-        ) : null}
         <span aria-hidden="true" className="text-muted-foreground/50">
           /
         </span>

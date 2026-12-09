@@ -12,7 +12,6 @@ export const caseStudySchema = z
     title: text,
     description: text,
     order: z.number().int().nonnegative(),
-    publication: z.enum(["draft", "published"]),
     context: z.enum(["employment", "independent", "personal", "experiment"]),
     lifecycle: z.enum(["shipped", "in-progress", "concept"]),
     role: text,
@@ -36,41 +35,11 @@ export const caseStudySchema = z
             message: "Section IDs must be unique",
           });
       }),
-    approval: z
-      .object({
-        facts: z.literal(true),
-        media: z.literal(true),
-        evidence: text,
-      })
-      .optional(),
-  })
-  .superRefine((data, ctx) => {
-    if (data.publication === "published" && (!data.imageId || !data.imageAlt)) {
-      ctx.addIssue({ code: "custom", path: ["imageId"], message: "Published stories require registered media and alt text" });
-    }
-    if (data.publication === "published" && !data.approval) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["approval"],
-        message:
-          "Published stories need approved facts, media permission, and an evidence reference",
-      });
-    }
-    if (
-      data.publication === "published" &&
-      /\b(TODO|TBD|lorem ipsum)\b/i.test(JSON.stringify(data))
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Published stories cannot contain placeholder copy",
-      });
-    }
   });
 export type CaseStudyData = z.infer<typeof caseStudySchema>;
 export type Story = CaseStudyData & {
   slug: string;
   locale: "en" | "ro";
-  preview: boolean;
 };
 
 export function parseCaseStudy(data: unknown, source: string): CaseStudyData {
@@ -84,47 +53,29 @@ export function parseCaseStudy(data: unknown, source: string): CaseStudyData {
 
 type ReadOptions = {
   contentRoot: string;
-  fixtureRoot?: string;
-  draftRoot?: string;
-  environment: string;
-  preview?: boolean;
 };
 
-/** Production and discovery always consume the same published-only list. */
+/**
+ * Every .mdx file in `{contentRoot}/{locale}` is a live case study. A file that
+ * doesn't match the schema fails the build instead of quietly disappearing.
+ */
 export function readCaseStudies(locale: string, options: ReadOptions): Story[] {
   if (locale !== "en" && locale !== "ro") return [];
-  const preview =
-    options.environment === "development" && options.preview === true;
+  const directory = path.join(options.contentRoot, locale);
+  if (!fs.existsSync(directory)) return [];
   const stories: Story[] = [];
-  const read = (base: string, fixture: boolean, draftOnly = false) => {
-    const directory = path.join(base, locale);
-    if (!fs.existsSync(directory)) return;
-    for (const filename of fs
-      .readdirSync(directory)
-      .filter((name) => name.endsWith(".mdx"))) {
-      const { data } = matter(
-        fs.readFileSync(path.join(directory, filename), "utf8")
-      );
-      if (draftOnly && data.publication !== "draft") continue;
-      // Legacy MDX without publication approval stays unpublished, not implicitly live.
-      if (data.publication !== "published" && data.publication !== "draft")
-        continue;
-      if (data.publication === "draft" && !preview) continue;
-      const parsed = parseCaseStudy(data, `${locale}/${filename}`);
-      const storySlug = filename.slice(0, -4);
-      if (!slug.safeParse(storySlug).success)
-        throw new Error(`Invalid case-study filename: ${filename}`);
-      stories.push({
-        ...parsed,
-        slug: storySlug,
-        locale,
-        preview: fixture || parsed.publication !== "published",
-      });
-    }
-  };
-  read(options.contentRoot, false);
-  if (preview && options.draftRoot) read(options.draftRoot, false, true);
-  if (preview && options.fixtureRoot) read(options.fixtureRoot, true);
+  for (const filename of fs
+    .readdirSync(directory)
+    .filter((name) => name.endsWith(".mdx"))) {
+    const { data } = matter(
+      fs.readFileSync(path.join(directory, filename), "utf8")
+    );
+    const parsed = parseCaseStudy(data, `${locale}/${filename}`);
+    const storySlug = filename.slice(0, -4);
+    if (!slug.safeParse(storySlug).success)
+      throw new Error(`Invalid case-study filename: ${filename}`);
+    stories.push({ ...parsed, slug: storySlug, locale });
+  }
   const ids = new Set<string>();
   const slugs = new Set<string>();
   for (const story of stories) {

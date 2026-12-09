@@ -4,7 +4,7 @@ import { CaseStudyCard } from "./case-study-card";
 
 export async function CaseStudyGallery({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "portfolioSite" });
-  const stories = getCaseStudies(locale, true);
+  const stories = getCaseStudies(locale);
   return (
     <section
       id="case-studies"
