@@ -27,11 +27,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60,
   },
   experimental: {
-    // Route changes run inside a React <ViewTransition> (see route-transition.tsx).
-    viewTransition: true,
     optimizePackageImports: [
-      "@splinetool/react-spline",
-      "@rive-app/react-canvas",
       "motion",
     ],
   },

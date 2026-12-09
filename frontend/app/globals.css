@@ -1,7 +1,5 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-@import "tw-animate-css";
-@plugin "@tailwindcss/typography";
 
 /* Editorial portfolio system — 2026 redesign. */
 
