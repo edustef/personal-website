@@ -4,7 +4,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Cardo, DM_Mono, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
-import { Toaster } from "sonner";
 
 import { CookieBanner } from "@/components/cookie-banner";
 import { FacebookPixel } from "@/components/facebook-pixel";
@@ -195,7 +194,6 @@ export default async function LocaleLayout(props: Props) {
         <MobileProvider>
           <NextIntlClientProvider messages={clientMessages}>
             <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-              <Toaster />
               <FacebookPixel />
               <CookieBanner />
               {props.children}
