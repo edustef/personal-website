@@ -114,6 +114,11 @@
   --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px
     hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  /* Floating layer (cookie banner): soft layers that double in size, tinted
+     with warm ink. Reads as lifted with no edge or border. */
+  --shadow-overlay: 0 1px 1px rgb(42 37 33 / 0.03), 0 2px 2px rgb(42 37 33 / 0.03),
+    0 4px 4px rgb(42 37 33 / 0.03), 0 8px 8px rgb(42 37 33 / 0.03),
+    0 16px 16px rgb(42 37 33 / 0.03), 0 32px 32px rgb(42 37 33 / 0.04);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   --font-geist-sans: "Geist Sans", sans-serif;
@@ -188,6 +193,10 @@
   --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px
     hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-overlay: 0 1px 1px rgb(0 0 0 / 0.12),
+    0 2px 2px rgb(0 0 0 / 0.12), 0 4px 4px rgb(0 0 0 / 0.12),
+    0 8px 8px rgb(0 0 0 / 0.12), 0 16px 16px rgb(0 0 0 / 0.12),
+    0 32px 32px rgb(0 0 0 / 0.16);
 }
 
 @theme inline {
@@ -254,6 +263,7 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+  --shadow-overlay: var(--shadow-overlay);
 
   --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
   --tracking-tight: calc(var(--tracking-normal) - 0.025em);
@@ -302,7 +312,7 @@
 
   /* Vertical rhythm. page-top: space above a page's first title.
      block: between major blocks. stack-*: inside a block. */
-  --spacing-page-top: clamp(7rem, 2rem + 13vw, 16rem);
+  --spacing-page-top: clamp(4rem, -2rem + 17vw, 16rem);
   --spacing-block: clamp(4rem, 2.5rem + 4vw, 6.5rem);
   --spacing-gallery-row: clamp(3rem, 2rem + 2vw, 4.5rem);
   --spacing-stack-lg: 2.5rem;

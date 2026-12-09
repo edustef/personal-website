@@ -102,7 +102,7 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
           transition={{ duration: reduceMotion ? 0 : 0.42, ease }}
-          className="fixed inset-x-3 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[9999] max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[2px] border border-border bg-card text-body sm:inset-x-auto sm:text-small sm:right-6 sm:bottom-6 sm:w-[24rem]"
+          className="fixed inset-x-5 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[9999] max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[2px] bg-card text-body shadow-overlay sm:inset-x-auto sm:text-small sm:right-6 sm:bottom-6 sm:w-[28rem]"
         >
           <div className="px-6 pt-6 sm:px-6 sm:pt-5">
             <p

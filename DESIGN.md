@@ -184,6 +184,10 @@ A static SVG noise tile painted into the `body` background (multiply-dark on lig
 - Effects: `components/portfolio/blend-cursor.tsx`, `components/portfolio/lens-image.tsx`.
 - Placeholder art: `lib/placeholder-images.ts`.
 
+## 11a. Floating layers
+
+The cookie banner is the only layer that floats over the page. It has no border or edge of any kind; it lifts off the page with `shadow-overlay`, a stack of very faint warm-ink layers that double in size (1, 2, 4, 8, 16, 32px). Dark mode uses the same stack in black at a higher opacity. Corners stay square (2px), no glow.
+
 ## 12. Banned patterns
 
 - Arrows of any kind (↗ → ← or arrow icons) on links, buttons, cards or breadcrumbs.
