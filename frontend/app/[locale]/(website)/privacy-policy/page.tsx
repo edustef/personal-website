@@ -38,7 +38,7 @@ export default async function PrivacyPolicyPage(props: Props) {
   const t = await getTranslations({ locale, namespace: "privacyPolicy" });
 
   return (
-    <div className="editorial-shell pb-block pt-page-top">
+    <div className="privacy-policy-page editorial-shell pb-block pt-page-top">
       <article className="max-w-measure">
         <h1 className="text-balance text-display">{t("title")}</h1>
         <p className="mt-stack text-caption text-muted-foreground">{t("lastUpdated")}</p>

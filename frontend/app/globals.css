@@ -1206,7 +1206,9 @@ header.portfolio-header {
    capitals start about 0.7rem into the nav and 0.153em into the headline's
    line). Below 1024px the nav moves into the top bar. */
 @media (min-width: 1025px) {
-  .portfolio-intro {
+  /* The privacy policy's display title lines up the same way. */
+  .portfolio-intro,
+  .privacy-policy-page {
     padding-top: calc(
       var(--portfolio-nav-top) + 0.7rem - 0.153 * var(--text-display)
     );
@@ -1215,6 +1217,13 @@ header.portfolio-header {
      capitals sit 1px lower in their line than the nav's do). */
   .case-study-page {
     padding-top: calc(var(--portfolio-nav-top) - 1px);
+  }
+  /* On About the intro paragraph's capitals sit 2px higher in their line.
+     The page is short, and main centres short pages vertically; the auto
+     margin keeps it at the top instead. */
+  .about-page {
+    margin-bottom: auto;
+    padding-top: calc(var(--portfolio-nav-top) + 2px);
   }
 }
 .portfolio-side-nav .portfolio-nav-link {

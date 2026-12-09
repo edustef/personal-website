@@ -21,7 +21,7 @@ export default async function AboutPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "portfolioSite" });
   return (
-    <div className="editorial-shell pb-block pt-page-top">
+    <div className="about-page editorial-shell pb-block pt-page-top">
       <h1 className="sr-only">{t("about")}</h1>
       <p className="max-w-measure text-pretty text-lead">{t("aboutIntro")}</p>
       <p className="mt-stack max-w-measure text-pretty text-body text-muted-foreground">
