@@ -22,7 +22,7 @@ Related docs:
 
 ## Code
 
-The portfolio rework lives on the `portfolio-first` branch until launch. It is based on `develop` at `dc69251`.
+`develop` is the source of truth for the portfolio. The `portfolio-first` branch was merged into it and deleted on 9 December 2026. Launching means merging `develop` into `main`, which Vercel deploys to production.
 
 ## Active work
 
