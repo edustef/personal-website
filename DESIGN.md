@@ -29,6 +29,7 @@ All colours are tokens in `globals.css`. Use semantic tokens (`background`, `for
 | --- | --- | --- |
 | Background | `--background` | `#f8f8f7` |
 | Raised surface | `--surface-raised` | `#ffffff` |
+| Floating layer | `--surface-overlay`, `--border-overlay` | `#ffffff`, `#dddcd5` |
 | Sunken / media well | `--muted` | `#f0efeb` |
 | Rule | `--border` | `#dddcd5` |
 | Text | `--foreground` | warm ink `#2a2521` (14.3:1) |
@@ -42,6 +43,7 @@ All colours are tokens in `globals.css`. Use semantic tokens (`background`, `for
 | --- | --- | --- |
 | Background | `--background` | `#1c1b19` |
 | Raised surface | `--surface-raised`, `--card` | `#242320` |
+| Floating layer | `--surface-overlay`, `--border-overlay` | `#2a2926`, `#4a4843` |
 | Sunken / media well | `--muted` | `#2a2926` |
 | Rule | `--border` | `#3a3834` |
 | Input rule | `--input` | `#4a4843` |
@@ -54,7 +56,7 @@ Dark mode is lifted, not black: three warm steps (background → raised → sunk
 
 ### Rules
 
-- One accent. It marks the active nav item, link hover, focus rings and the privacy note rule. The light value is bright enough to read as colour next to ink, not as a second dark tone.
+- One accent. It marks the active nav item, link hover, focus rings, the privacy note rule and the cookie banner's top rule. The light value is bright enough to read as colour next to ink, not as a second dark tone.
 - Accent text always uses `text-primary-text`; both theme values pass WCAG AA for body text.
 - Do not encode meaning by colour alone: active nav also has a marker, links also underline.
 - No gradients in the interface. Gradients only appear inside project imagery.
@@ -183,6 +185,14 @@ A static SVG noise tile painted into the `body` background (multiply-dark on lig
 - Gallery: `components/portfolio/gallery.tsx`, cards in `components/portfolio/case-study-card.tsx`.
 - Effects: `components/portfolio/blend-cursor.tsx`, `components/portfolio/lens-image.tsx`.
 - Placeholder art: `lib/placeholder-images.ts`.
+
+## 11a. Floating layers
+
+The cookie banner is the only layer that floats over the page. It must read as on top, not as part of the page:
+
+- `bg-surface-overlay`, `border-border-overlay` and `shadow-overlay` (a warm-ink shadow in light, a deep shadow on a lifted surface in dark). Still square (2px radius), no glass or glow.
+- A 2px accent rule on its top edge.
+- Entrance, once: when it opens on page load it waits ~600ms for the page to settle, rises 24px and fades in (450ms, `ease-out-expo`), then the accent rule draws in from the left (500ms). Reopened from "Manage cookies" it appears without the wait. Reduced motion shows it in place with no movement.
 
 ## 12. Banned patterns
 
