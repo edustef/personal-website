@@ -21,9 +21,6 @@ export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [trackingConsent, setTrackingConsent] = useState(false);
-  // True when the banner opened by itself on load (not from "Manage cookies"),
-  // so it waits for the page to settle and arrives as its own event.
-  const [arrivesOnLoad, setArrivesOnLoad] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -33,14 +30,12 @@ export function CookieBanner() {
     };
 
     const handleShowBanner = () => {
-      setArrivesOnLoad(false);
       setIsVisible(true);
       setIsExpanded(false);
       setTrackingConsent(posthog.has_opted_in_capturing());
     };
 
     if (!localStorage.getItem(COOKIE_CONSENT_KEY)) {
-      setArrivesOnLoad(true);
       setIsVisible(true);
       setIsExpanded(false);
     } else {
@@ -95,16 +90,6 @@ export function CookieBanner() {
     closed: { opacity: 0, y: reduceMotion ? 0 : -6 },
   };
 
-  // Entrance: the card rises in quickly, then the accent rule draws across its
-  // top edge. Plays once; nothing moves after it lands.
-  const enterDelay = reduceMotion || !arrivesOnLoad ? 0 : 0.6;
-  const enter = { duration: reduceMotion ? 0 : 0.45, ease, delay: enterDelay };
-  const rule = {
-    duration: reduceMotion ? 0 : 0.5,
-    ease,
-    delay: reduceMotion ? 0 : enterDelay + 0.2,
-  };
-
   const link =
     "inline-flex min-h-11 items-center transition-colors duration-200 hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
@@ -113,22 +98,12 @@ export function CookieBanner() {
       {isVisible && (
         <motion.aside
           aria-labelledby="cookie-banner-text"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-          animate={{ opacity: 1, y: 0, transition: enter }}
-          exit={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 16,
-            transition: { duration: reduceMotion ? 0 : 0.3, ease },
-          }}
-          className="fixed inset-x-3 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[9999] max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[2px] border border-t-0 border-border-overlay bg-surface-overlay text-body shadow-overlay sm:inset-x-auto sm:text-small sm:right-6 sm:bottom-6 sm:w-[24rem]"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+          transition={{ duration: reduceMotion ? 0 : 0.42, ease }}
+          className="fixed inset-x-5 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[9999] max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-[2px] bg-card text-body shadow-overlay sm:inset-x-auto sm:text-small sm:right-6 sm:bottom-6 sm:w-[28rem]"
         >
-          {/* Accent rule on the top edge; sticky so it stays put if the preferences scroll. */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: reduceMotion ? 1 : 0 }}
-            animate={{ scaleX: 1, transition: rule }}
-            className="sticky top-0 h-0.5 origin-left bg-primary"
-          />
           <div className="px-6 pt-6 sm:px-6 sm:pt-5">
             <p
               id="cookie-banner-text"

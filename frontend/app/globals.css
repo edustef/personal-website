@@ -64,9 +64,6 @@
   --accent: var(--palette-paper-sunken);
   --accent-foreground: var(--palette-off-black);
   --surface-raised: var(--palette-white);
-  /* Floating layers (cookie banner) sit one step above raised surfaces. */
-  --surface-overlay: var(--palette-white);
-  --border-overlay: var(--palette-paper-rule);
   --destructive: hsl(351.7303 123.6748% 40.5257%);
   --destructive-foreground: hsl(223.8136 -172.5242% 100.0000%);
   --border: var(--palette-paper-rule);
@@ -117,9 +114,11 @@
   --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px
     hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  /* Floating layers (cookie banner): warm-ink shadow so the card sits above the page. */
-  --shadow-overlay: 0 1px 2px rgb(42 37 33 / 0.1),
-    0 8px 20px -6px rgb(42 37 33 / 0.18), 0 28px 56px -12px rgb(42 37 33 / 0.38);
+  /* Floating layer (cookie banner): soft layers that double in size, tinted
+     with warm ink. Reads as lifted with no edge or border. */
+  --shadow-overlay: 0 1px 1px rgb(42 37 33 / 0.03), 0 2px 2px rgb(42 37 33 / 0.03),
+    0 4px 4px rgb(42 37 33 / 0.03), 0 8px 8px rgb(42 37 33 / 0.03),
+    0 16px 16px rgb(42 37 33 / 0.03), 0 32px 32px rgb(42 37 33 / 0.04);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   --font-geist-sans: "Geist Sans", sans-serif;
@@ -144,8 +143,6 @@
   --accent: var(--palette-graphite-700);
   --accent-foreground: var(--palette-graphite-fg);
   --surface-raised: var(--palette-graphite-800);
-  --surface-overlay: var(--palette-graphite-700);
-  --border-overlay: var(--palette-graphite-500);
   --destructive: hsl(358.7594 101.8439% 69.8357%);
   --destructive-foreground: hsl(223.8136 0.0004% 98.0256%);
   --border: var(--palette-graphite-600);
@@ -196,8 +193,10 @@
   --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px
     hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 16px -4px rgb(0 0 0 / 0.4),
-    0 24px 48px -12px rgb(0 0 0 / 0.7);
+  --shadow-overlay: 0 1px 1px rgb(0 0 0 / 0.12),
+    0 2px 2px rgb(0 0 0 / 0.12), 0 4px 4px rgb(0 0 0 / 0.12),
+    0 8px 8px rgb(0 0 0 / 0.12), 0 16px 16px rgb(0 0 0 / 0.12),
+    0 32px 32px rgb(0 0 0 / 0.16);
 }
 
 @theme inline {
@@ -211,8 +210,6 @@
   --color-primary-text: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-surface-raised: var(--surface-raised);
-  --color-surface-overlay: var(--surface-overlay);
-  --color-border-overlay: var(--border-overlay);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -315,7 +312,7 @@
 
   /* Vertical rhythm. page-top: space above a page's first title.
      block: between major blocks. stack-*: inside a block. */
-  --spacing-page-top: clamp(7rem, 2rem + 13vw, 16rem);
+  --spacing-page-top: clamp(4rem, -2rem + 17vw, 16rem);
   --spacing-block: clamp(4rem, 2.5rem + 4vw, 6.5rem);
   --spacing-gallery-row: clamp(3rem, 2rem + 2vw, 4.5rem);
   --spacing-stack-lg: 2.5rem;
