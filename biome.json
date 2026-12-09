@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,16 +7,17 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": [
-      "node_modules/**",
-      ".next/**",
-      ".sanity/**",
-      "dist/**",
-      "build/**",
-      ".github/**",
-      "frontend/sanity.types.ts",
-      "**/convex/_generated/**",
-      "**/components/liquid-glass/**"
+    "includes": [
+      "**",
+      "!**/node_modules/**",
+      "!**/.next/**",
+      "!**/.sanity/**",
+      "!**/dist/**",
+      "!**/build/**",
+      "!**/.github/**",
+      "!**/frontend/sanity.types.ts",
+      "!**/convex/_generated/**",
+      "!**/components/liquid-glass/**"
     ]
   },
   "formatter": {
@@ -26,13 +27,17 @@
     "lineWidth": 80,
     "lineEnding": "lf"
   },
-  "organizeImports": {
-    "enabled": true
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "useExhaustiveDependencies": "warn"
       },
@@ -61,6 +66,11 @@
   "json": {
     "formatter": {
       "enabled": true
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   }
 }
