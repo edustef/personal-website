@@ -65,6 +65,15 @@ export function Header({ className, languageToggle }: HeaderProps) {
       >
         {t("skip")}
       </a>
+      {/* Below 1024px the side rail's name is hidden; this one heads the
+          top bar instead, on every page. */}
+      <Link
+        href={{ pathname: "/", hash: "portfolio-top" }}
+        aria-label={t("home")}
+        className={cn("portfolio-name", styles.mobileName)}
+      >
+        Eduard Stefan
+      </Link>
       <div
         ref={leftRail}
         className={cn("portfolio-left-rail", styles.leftRail)}
