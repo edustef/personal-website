@@ -84,23 +84,48 @@ export function riseIn(elements: Iterable<HTMLElement>) {
 }
 
 /**
+ * The parts of `root` that can fade without touching a shared case-study
+ * image: a faded ancestor would fade the image too while it grows into place.
+ * React names those images (inline) only while the transition runs.
+ */
+function aroundMorphs(root: HTMLElement): HTMLElement[] {
+  const morphs = [
+    ...root.querySelectorAll<HTMLElement>('[style*="view-transition-name"]'),
+  ];
+  if (!morphs.length) return [root];
+  const parts: HTMLElement[] = [];
+  const visit = (el: HTMLElement) => {
+    for (const child of el.children) {
+      if (!(child instanceof HTMLElement)) continue;
+      if (morphs.includes(child)) continue;
+      if (morphs.some((morph) => child.contains(morph))) visit(child);
+      else parts.push(child);
+    }
+  };
+  visit(root);
+  return parts;
+}
+
+/**
  * Brings the new page in once the old one has faded out: images and rules
  * fade in, and the text rises in block by block (`riseIn`). These animations
  * run on the live page (both Chrome and Safari show it live under the
  * transition). A block inside another one (a <p> in an <li>) moves with its
- * parent. Shared case-study images morph on their own.
+ * parent. Shared case-study images morph on their own, so they are left
+ * out of the fade (`aroundMorphs`).
  */
 function staggerIn() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const main = document.getElementById("main-content");
   if (!main) return;
   staggerStartedAt = performance.now();
-  main.animate([{ opacity: 0 }, { opacity: 1 }], {
-    duration: 360,
-    delay: OLD_PAGE_FADE,
-    easing: "cubic-bezier(0, 0, 0.2, 1)",
-    fill: "backwards",
-  });
+  for (const el of aroundMorphs(main))
+    el.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 360,
+      delay: OLD_PAGE_FADE,
+      easing: "cubic-bezier(0, 0, 0.2, 1)",
+      fill: "backwards",
+    });
   riseIn(
     [...main.querySelectorAll<HTMLElement>(STAGGERED)].filter(
       (el) => !el.parentElement?.closest(STAGGERED)
