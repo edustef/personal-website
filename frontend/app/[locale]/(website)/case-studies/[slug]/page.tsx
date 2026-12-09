@@ -73,7 +73,7 @@ export default async function CaseStudyPage({ params }: Props) {
     .map((_, offset) => stories[(index + 1 + offset) % stories.length])
     .slice(0, 2);
   return (
-    <article className="editorial-shell pb-block pt-page-top">
+    <article className="case-study-page editorial-shell pb-block pt-page-top">
       <RegisterStoryNavigation
         story={{
           id: story.id,
@@ -81,13 +81,6 @@ export default async function CaseStudyPage({ params }: Props) {
           sections: story.sections.map(({ id, title }) => ({ id, title })),
         }}
       />
-      {story.preview ? (
-        <p className="mb-stack text-caption text-muted-foreground">
-          {locale === "ro"
-            ? "Schiță locală — conținut în curs de revizuire"
-            : "Local draft — content under review"}
-        </p>
-      ) : null}
       <BackLink storyId={story.id} label={t("back")} />
       {/* Same name as the story's card: the card's image morphs into this one and back. */}
       <ViewTransition

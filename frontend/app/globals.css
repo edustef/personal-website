@@ -1034,6 +1034,10 @@ header.portfolio-header {
   background: currentColor;
   pointer-events: none;
 }
+/* How far down the side nav starts; the home headline lines up with it. */
+:root {
+  --portfolio-nav-top: 11rem;
+}
 .portfolio-left-rail,
 .portfolio-right-rail {
   position: fixed;
@@ -1064,7 +1068,7 @@ header.portfolio-header {
 }
 .portfolio-side-nav {
   position: absolute;
-  top: 8rem;
+  top: var(--portfolio-nav-top);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1191,11 +1195,27 @@ header.portfolio-header {
 .portfolio-side-nav {
   left: 2rem;
   right: 0;
-  max-height: calc(100svh - 15rem);
+  max-height: calc(100svh - var(--portfolio-nav-top) - 7rem);
   overflow-y: auto;
   overflow-x: hidden;
   padding-left: 1rem;
   margin-left: -1rem;
+}
+/* On the home page the headline starts level with the side nav: the top of
+   its capitals lines up with the top of the first nav item's (the
+   capitals start about 0.7rem into the nav and 0.153em into the headline's
+   line). Below 1024px the nav moves into the top bar. */
+@media (min-width: 1025px) {
+  .portfolio-intro {
+    padding-top: calc(
+      var(--portfolio-nav-top) + 0.7rem - 0.153 * var(--text-display)
+    );
+  }
+  /* On a case study the back link starts level with the section nav (its
+     capitals sit 1px lower in their line than the nav's do). */
+  .case-study-page {
+    padding-top: calc(var(--portfolio-nav-top) - 1px);
+  }
 }
 .portfolio-side-nav .portfolio-nav-link {
   flex-shrink: 0;
