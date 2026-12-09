@@ -7,9 +7,6 @@ type CursorState = "default" | "link" | "view" | "text" | "input";
 
 const INTERACTIVE = 'a, button, [role="button"], label, select, summary';
 const TEXT_ENTRY = 'input, textarea, [contenteditable="true"]';
-/** The disc's full size in px (7rem); the line's height is a share of it. */
-const DISC = 112;
-
 /** Text of its own (not just whitespace) directly inside the element. */
 const hasOwnText = (element: Element) => {
   for (const node of element.childNodes)
@@ -21,8 +18,8 @@ const hasOwnText = (element: Element) => {
 /**
  * A small solid dot that replaces the system cursor on devices
  * with a precise pointer. It is pinned to the pointer with no smoothing, so
- * it never feels laggy; only its size animates. It grows on interactive
- * elements and becomes a labelled disc on elements with data-cursor="view".
+ * it never feels laggy; only its size animates. It shrinks on interactive
+ * elements and shows a label beside it on elements with data-cursor="view".
  * Touch, pen and keyboard users keep the native behaviour.
  */
 export function BlendCursor() {
@@ -67,13 +64,6 @@ export function BlendCursor() {
         return setState("view", view.getAttribute("data-cursor-label") ?? "");
       if (target.closest(INTERACTIVE)) return setState("link");
       if (hasOwnText(target)) {
-        const size = Number.parseFloat(getComputedStyle(target).fontSize) || 16;
-        cursor.style.setProperty("--cursor-line", String((size * 1.15) / DISC));
-        // A stroke in proportion to the text: about a 16th of its size, 1.5px at the least.
-        cursor.style.setProperty(
-          "--cursor-line-width",
-          String(Math.max(1.5, size / 16) / DISC)
-        );
         return setState("text");
       }
       setState("default");
@@ -166,9 +156,8 @@ export function BlendCursor() {
       data-state="default"
       data-visible="false"
     >
-      <span className="blend-cursor-dot">
-        <span ref={labelRef} className="blend-cursor-label" />
-      </span>
+      <span className="blend-cursor-dot" />
+      <span ref={labelRef} className="blend-cursor-label" />
     </div>
   );
 }
